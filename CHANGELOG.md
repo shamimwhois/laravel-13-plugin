@@ -6,6 +6,29 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [3.3.0] - 2026-12-04
+
+### Added
+- **Enterprise Database Schema Design, Mermaid ERDs, MySQL 8.4 LTS & 4-Tier Polyglot AI Overhaul**:
+  - Overhauled `skills/laravel-database-architecture/SKILL.md` and Master Architectural Guide `docs/architecture/database-schema-design-and-indexing.md` covering:
+    - **InnoDB Clustered Storage Physics vs PostgreSQL Heap**: Primary Key Strategy Matrix comparing Dual-Key Hybrid (`BIGINT UNSIGNED AUTO_INCREMENT` internal PK + `BINARY(16)` `public_uuid` / `CHAR(26)` `public_ulid`), Direct ULID PK, RFC 9562 UUIDv7 (`UUID_TO_BIN($v7, 0)` vs UUIDv1 `swap_flag = 1`), Composite Partition PK `PRIMARY KEY (id, created_at)`, and banning random `CHAR(36)` UUIDv4 PKs in MySQL InnoDB.
+    - **Physical Mermaid `erDiagram` Blueprints & 5 ERD Invariants**: Added two complete production ERDs (Multi-Tenant SaaS Commerce & SHA-256 Hash-Sharded Media; 4-Tier Real-Time AI Polyglot & Transactional Outbox), tenant-scoped uniqueness, soft-delete unique constraint patterns (PostgreSQL partial unique index `WHERE deleted_at IS NULL` & MySQL `VIRTUAL` `active_flag` generated column), MySQL partitioned-table `ERROR 1506` FK boundary notation, and 3NF + bounded denormalization rules.
+    - **Zero-Downtime Online DDL & PostgreSQL → MySQL 8.4 Migration Playbook**: 4 mandatory PostgreSQL → MySQL 8.4 shifts, `Expand → Migrate → Contract` protocol, `ALGORITHM=INSTANT` and `ALGORITHM=INPLACE, LOCK=NONE`, **Error 1553-free FK composite index swap** (add composite index with FK column leftmost first, then drop legacy single-column index), and Virtual Generated JSON column B-Tree indexing.
+    - **Sargability, 1M+ Row Pagination & Tenant-Scoped Hash-Sharded Media**: Strict sargability rule banning `whereDate()`/`whereYear()` in favor of immutable half-open ranges (`>= $start` and `< $start->addDay()`), Keyset Cursor Pagination (`cursorPaginate()`) vs Deferred Join pagination for 1M+ rows, and production `StoreHashedMediaAction` with `finfo` magic-byte verification, tenant-scoped `UNIQUE (tenant_id, content_hash)` deduplication, 2-level sharded object paths (`tenants/{tid}/a4/f9/{sha256}.{ext}`), `Content-Disposition` filename sanitization, and `UniqueConstraintViolationException` race handling.
+    - **4-Tier Polyglot AI Persistence, Partitioning, Pooling & Diagnostics**: Production MySQL 8.4 DDL (`ai_conversations`, monthly `RANGE COLUMNS(created_at)` partitioned `ai_messages` with `INT UNSIGNED` token counters, `ai_tool_executions`, `outbox_events` with `published_at`, `media_files`), dedicated `pgvector` HNSW sidecar schema with mandatory `tenant_id` pre-filters, 16 GB RAM `my.cnf` baseline, ProxySQL Hostgroup 10/20 + Laravel `'sticky' => true` Read/Write split, 3-tier Redis DB isolation (`allkeys-lru` DB 0, `volatile-ttl` DB 1, `noeviction` DB 2) + `DB::afterCommit()`, lock-free `MassPrunable` `OutboxEvent` pruning, Laravel 13 `AppServiceProvider::boot()` guards (`Model::shouldBeStrict()`, production `Model::automaticallyEagerLoadRelationships()`, cumulative `DB::whenQueryingForLongerThan(500, ...)`), and `EXPLAIN ANALYZE` / `performance_schema` / `sys.schema_unused_indexes` / `mysqlsh util.dumpInstance()` runbook.
+  - Upgraded `rules/AGENTS.md` (Section 23), `agents/laravel-architect.md` (Section 3), `plugin.json` (`3.3.0`), `README.md`, and refreshed `assets/banner.png` (`v3.3.0`, `ERD, MySQL 8.4 & Payments`).
+
+### Fixed
+- Removed `'tenant_id'` from `#[Fillable([...])]` in `Order` (`skills/laravel-database-architecture/SKILL.md`) and `Invoice` (`docs/architecture/database-schema-design-and-indexing.md`) to enforce Laravel Security Guard Rule #8 (mass-assignment protection).
+- Changed `prompt_tokens` and `output_tokens` on `ai_messages` from `SMALLINT UNSIGNED` (65,535 cap) to `INT UNSIGNED` to prevent integer overflow on modern 128k–1M token LLM context windows.
+- Added `public const ?string UPDATED_AT = null;` and `published_at` filtering to `OutboxEvent` (`MassPrunable`) so nightly pruning aligns with the DDL schema and never deletes unpublished outbox events.
+
+### Hardened (CodeRabbit CLI Review Findings Resolved — 2/2)
+- Split `OutboxEvent::prunable()` in `docs/architecture/database-schema-design-and-indexing.md` into explicit **Variant A (Horizon / Polling Relay)** (`published_at`) and **Variant B (Debezium MySQL Binlog CDC)** (`created_at` beyond verified binlog retention & lag window) implementations so CDC deployments where `published_at` remains `NULL` prune cleanly without unbounded table growth.
+- Verified `public const ?string UPDATED_AT = null;` live on PHP 8.5.12 against an untyped parent `const UPDATED_AT = 'updated_at'` (covariant narrowing valid in PHP 8.3+ / 8.5+ and forward-compatible if parent adds `?string`), and documented the rationale inline.
+
+---
+
 ## [3.2.0] - 2026-11-28
 
 ### Added
