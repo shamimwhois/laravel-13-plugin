@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/shamimwhois/laravel-13-plugin"><img src="https://img.shields.io/badge/GitHub-shamimwhois%2Flaravel--13--plugin-181717?style=flat&logo=github" alt="GitHub Repository" /></a>
+  <a href="https://github.com/shamimwhois/laravel-13-plugin/actions/workflows/ci.yml"><img src="https://github.com/shamimwhois/laravel-13-plugin/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
   <a href="https://github.com/shamimwhois/laravel-13-plugin/releases"><img src="https://img.shields.io/badge/version-3.3.0-FF2D20.svg" alt="Version 3.3.0" /></a>
   <a href="https://laravel.com"><img src="https://img.shields.io/badge/Laravel-13.x-FF2D20?logo=laravel&logoColor=white" alt="Laravel 13" /></a>
   <a href="https://php.net"><img src="https://img.shields.io/badge/PHP-8.5%2B%20%2F%208.6%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.5+ / 8.6+" /></a>
@@ -347,12 +348,17 @@ graph TD
 ├── README.md
 ├── CHANGELOG.md
 ├── .github/
-│   └── pull_request_template.md
+│   ├── dependabot.yml
+│   ├── pull_request_template.md
+│   └── workflows/
+│       ├── ci.yml
+│       └── release.yml
 ├── assets/
 │   ├── banner.png
 │   └── logo.svg
 ├── scripts/
-│   └── pre-write-guard.mjs
+│   ├── pre-write-guard.mjs
+│   └── validate-plugin.mjs
 ├── agents/
 │   ├── laravel-architect.md
 │   └── laravel-security-auditor.md
