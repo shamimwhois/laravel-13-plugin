@@ -606,47 +606,35 @@ All payment processing code written or audited under this plugin must strictly a
 
 ---
 
-## 23. Database Schema Design, Eloquent Attributes, Indexing & FK Architecture Rules
+## 23. Database Schema Design, ERD, MySQL 8.4 LTS, Indexing & FK Architecture Rules
 
-All database migrations, Eloquent models, and schema designs must strictly comply with the following architectural rules:
+All database migrations, ERDs, Eloquent models, and schema designs must strictly comply with the following architectural rules:
 
+- **Physical ERD Modeling & Polyglot 4-Tier Boundaries**:
+  - Model domain tables, cardinalities, tenant keys, and partition boundaries in a Mermaid `erDiagram` before authoring complex migrations.
+  - Enforce a 4-tier polyglot persistence split for real-time AI workloads: **Redis 7+** (3 isolated DBs: `DB 0` `allkeys-lru` cache, `DB 1` `volatile-ttl` sessions, `DB 2` `noeviction` queues/checkpoints/Streams), **MySQL 8.4 LTS / PostgreSQL** (ACID source-of-truth + `outbox_events`), **PostgreSQL `pgvector` HNSW / Pinecone** (mandatory `tenant_id` & `user_id` pre-filters), and **Horizon / RabbitMQ / Kafka + Debezium CDC** (`binlog_format = ROW`) for async tools & embeddings.
+  - Handle soft-delete uniqueness safely: never rely on `UNIQUE (tenant_id, email, deleted_at)` (`NULL != NULL`); use PostgreSQL partial unique indexes (`WHERE deleted_at IS NULL`) or MySQL Virtual Generated Column unique flags (`active_flag`).
 - **Mandatory Native PHP 8 Attributes on Eloquent Models**:
-  - Models MUST declare table names, fillable attributes, hidden attributes, custom query builders, and global scopes using native PHP 8 attributes:
-    ```php
-    #[Table('orders')]
-    #[Fillable(['tenant_id', 'status', 'total_amount_cents'])]
-    #[Hidden(['gateway_secret'])]
-    #[UseEloquentBuilder(OrderQueryBuilder::class)]
-    #[ScopedBy([TenantScope::class])]
-    class Order extends Model
-    ```
-  - Prohibit legacy protected property arrays (`protected $fillable`, `protected $hidden`, `protected $table`).
-  - Attribute casts MUST be declared inside the `casts(): array` method using backed enums, `AsFluent::class`, integer cents, or `immutable_datetime`.
-- **Relationship Type-Safety & PHPStan Level 8 Generics**:
-  - Every Eloquent relationship method MUST declare a native return type and a PHPStan generic docblock indicating related model and owner:
-    ```php
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\OrderItem, $this>
-     */
-    public function items(): HasMany
-    ```
-  - Enforce global strictness in `AppServiceProvider::boot()`:
-    - `Model::preventLazyLoading(! app()->isProduction())`
-    - `Model::preventSilentlyDiscardingAttributes(! app()->isProduction())`
-    - `Model::preventAccessingMissingAttributes(! app()->isProduction())`
-- **Primary Key (PK) Architecture Standard**:
-  - Modern public and multi-tenant SaaS tables MUST use ULIDs (`$table->ulid('id')->primary();`) with `HasUlids` trait to prevent sequential ID harvesting.
-  - Inter-service integrations with Kafka/Snowflake may use UUIDv7 (`$table->uuid('id')->primary();`).
-  - Auto-incrementing BigInts (`$table->id();`) are strictly reserved for high-throughput, internal-only append tables (e.g. log streams, internal ledger lines).
-- **Foreign Key (FK) Integrity & Cascades**:
-  - All foreign keys MUST declare explicit cascades:
-    - `cascadeOnDelete()` for tightly-bound child items (e.g. `order_items`).
-    - `restrictOnDelete()` for master entities referenced in financial transactions (e.g. `products`, `customers`).
-    - `nullOnDelete()` for optional associations.
-  - Foreign key columns must always be indexed to prevent full table lock escalation during parent row deletions.
-- **Indexing Standards & The Leftmost Prefix Rule**:
-  - Multi-column indexes MUST adhere to the Equality-then-Range (ESR) rule: high-cardinality equality columns first, range/sort columns last (e.g. `index(['tenant_id', 'status', 'created_at'])`).
-  - NEVER create standalone indexes on low-cardinality boolean columns. Combine them into composite indexes or use partial indexes (`WHERE deleted_at IS NULL`).
+  - Models MUST declare table names, fillable attributes, hidden attributes, custom query builders, and global scopes using native PHP 8 attributes (`#[Table]`, `#[Fillable]`, `#[Hidden]`, `#[UseEloquentBuilder]`, `#[ScopedBy]`); prohibit legacy protected property arrays.
+  - Attribute casts MUST be declared inside `casts(): array` using backed enums, `AsFluent::class`, integer cents, or `immutable_datetime`.
+- **Relationship Type-Safety, Generics & Laravel 13 Strictness**:
+  - Every Eloquent relationship method MUST declare a native return type and a PHPStan Level 8 generic docblock (`@return HasMany<OrderItem, $this>`).
+  - Enforce `Model::shouldBeStrict(! app()->isProduction())`, production `Model::automaticallyEagerLoadRelationships()`, and `DB::whenQueryingForLongerThan(500, ...)` in `AppServiceProvider::boot()`.
+- **Primary Key (PK) Architecture & InnoDB Clustered Storage Physics**:
+  - **High-Write MySQL 8.4 LTS InnoDB tables** (3+ secondary indexes): prefer the **Dual-Key Hybrid** (`BIGINT UNSIGNED AUTO_INCREMENT` internal PK + unique `public_uuid BINARY(16)` or `public_ulid CHAR(26)`) to keep secondary index leaves compact (8 bytes) and prevent B-Tree page splits. NEVER use random `CHAR(36)` UUIDv4 as an InnoDB PK.
+  - **PostgreSQL & standard multi-tenant SaaS tables**: use ULIDs (`$table->ulid('id')->primary();` + `HasUlids`) or RFC 9562 UUIDv7 for cross-service event meshes.
+  - **MySQL Partitioned Tables**: MUST declare composite `PRIMARY KEY (id, created_at)` including the `RANGE COLUMNS(created_at)` partition key and MUST omit SQL `FOREIGN KEY` constraints (`ERROR 1506` — enforce logically via transactions + `outbox_events`).
+- **Zero-Downtime Online DDL, Foreign Key Cascades & Error 1553 Safety**:
+  - Follow **Expand → Migrate → Contract** for live schema evolution; use `ALGORITHM=INSTANT` for additive columns and `ALGORITHM=INPLACE, LOCK=NONE` for secondary index operations.
+  - Replace single-column MySQL FK indexes without triggering `ERROR 1553` by adding the new composite index FIRST (FK column leftmost, `LOCK=NONE`), then dropping the legacy single-column index.
+  - All non-partitioned foreign keys MUST declare explicit cascades (`cascadeOnDelete()`, `restrictOnDelete()`, `nullOnDelete()`) and be indexed.
+- **Indexing Standards, Sargability, 1M+ Row Pagination & Hash-Sharded Media**:
+  - Composite indexes MUST follow **Equality → Range → Sort (ESR / Leftmost Prefix)** and never standalone-index low-cardinality booleans. Promote filtered MySQL JSON fields to `VIRTUAL` generated columns with B-Tree indexes.
+  - **Strict Sargability**: NEVER wrap indexed columns in SQL functions (`whereDate()`, `whereYear()`, `DATE(col)`); always query with half-open bounds (`>= start` and `< nextStart`).
+  - For 1M+ row tables, use Keyset Cursor Pagination (`cursorPaginate()`) or Deferred Joins (`INNER JOIN (SELECT id ... LIMIT N OFFSET M) USING (id)`), never raw deep `OFFSET` over wide rows or `SELECT *`.
+  - Store uploaded media via tenant-scoped SHA-256 `BINARY(32)` digests (`UNIQUE (tenant_id, content_hash)`), 2-level sharded storage paths (`tenants/{tid}/a4/f9/{hash}.{ext}`), `finfo` magic-byte verification, and `(is_attached, created_at)` orphan cleanup indexes.
+- **Lifecycle Pruning, ProxySQL Pooling & Diagnostics**:
+  - Prune high-churn logs/outbox/orphan rows lock-free via Laravel `MassPrunable` (`model:prune --chunk=5000`); pool MySQL via ProxySQL with Laravel `'sticky' => true` Read/Write split; validate hot queries with `EXPLAIN ANALYZE`, audit `performance_schema` digests & `sys.schema_unused_indexes`, and run parallel backups with `mysqlsh util.dumpInstance()`.
 
 ---
 
