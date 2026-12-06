@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Laravel 13 &amp; PHP 8.5 / 8.6, Inertia v3, ERD &amp; MySQL 8.4 Enterprise Architecture &amp; Security Plugin Overview (v3.3.0)" width="100%" />
+  <img src="assets/banner.png" alt="Laravel 13 · PHP 8.5 / 8.6 · Go 1.27 · Rust 2024 · Modern TS &amp; Security Plugin Overview (v4.1.0)" width="100%" />
 </p>
 
-<h1 align="center">Laravel 13 &amp; Modern PHP 8.5+ / 8.6+ Antigravity Plugin</h1>
+<h1 align="center">Laravel 13 &amp; Polyglot PHP · Go · Rust · TS Antigravity Plugin</h1>
 
 <p align="center">
   <a href="https://github.com/shamimwhois/laravel-13-plugin"><img src="https://img.shields.io/badge/GitHub-shamimwhois%2Flaravel--13--plugin-181717?style=flat&logo=github" alt="GitHub Repository" /></a>
@@ -12,6 +12,7 @@
   <a href="https://php.net"><img src="https://img.shields.io/badge/PHP-8.5%2B%20%2F%208.6%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.5+ / 8.6+" /></a>
   <a href="https://go.dev"><img src="https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white" alt="Go 1.27" /></a>
   <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/Rust-2024%20(1.99)-EA580C?logo=rust&logoColor=white" alt="Rust 2024 Edition" /></a>
+  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TS-React%2019%20%7C%20Next%2016%20%7C%20Vue%20%7C%20Nest%2012%20%7C%20T3-3178C6?logo=typescript&logoColor=white" alt="Modern TypeScript Stack" /></a>
   <a href="https://inertiajs.com"><img src="https://img.shields.io/badge/Inertia.js-v3-8B5CF6" alt="Inertia.js v3" /></a>
   <a href="https://pestphp.com"><img src="https://img.shields.io/badge/Pest-4%20%2F%203-9333EA" alt="Pest 4 / 3" /></a>
   <a href="https://phpstan.org"><img src="https://img.shields.io/badge/PHPStan-Level%208%20%2F%20Max-10B981" alt="PHPStan Level 8 / Max" /></a>
@@ -20,7 +21,7 @@
 </p>
 
 <p align="center">
-  An enterprise-grade architecture toolkit, autonomous agent skill pack, and real-time 19-point AppSec guard for building, modernizing, and auditing <strong>Laravel 13</strong>, <strong>PHP 8.5 / 8.6</strong>, and <strong>Inertia.js v3</strong> applications with Antigravity.
+  An enterprise polyglot architecture toolkit, autonomous 5-role engineering skill pack, SHA-pinned GitHub All-Loop suite, and real-time 19-point AppSec guard for building, testing, and auditing <strong>Laravel 13 (PHP 8.5 / 8.6)</strong>, <strong>Official Laravel for Go &amp; Rust</strong>, <strong>Laravel AI SDK 1.x</strong>, <strong>Inertia.js v3</strong>, and <strong>Modern TypeScript (React 19.3, Next.js 16, Vue, Nuxt 4, NestJS 12 &amp; T3 Stack)</strong> applications with Antigravity.
 </p>
 
 <p align="center">
@@ -28,11 +29,12 @@
   <a href="#core-capabilities">Capabilities</a> ·
   <a href="#the-36-registered-skills">36 Skills</a> ·
   <a href="#the-30-always-on-rules">30 Rules</a> ·
-  <a href="#the-33-master-architectural-guides">33 Guides</a> ·
+  <a href="#the-33-master-architectural-guides">33+3 Guides</a> ·
   <a href="#polyglot-ecosystem-mindmap">Mindmap</a> ·
-  <a href="#full-stack-frontend-architecture">Frontend</a> ·
+  <a href="#full-stack-frontend-architecture">Frontend &amp; TS</a> ·
   <a href="#ai-sdk--model-context-protocol">AI &amp; MCP</a> ·
-  <a href="#engineering-roles--active-security-hook">5 Roles &amp; Security</a> ·
+  <a href="#engineering-roles--active-security-hook">5 Roles</a> ·
+  <a href="#github-all-loop-workflows">GitHub Loops</a> ·
   <a href="#directory-tree">Directory Tree</a> ·
   <a href="CHANGELOG.md">Changelog</a>
 </p>
@@ -87,7 +89,7 @@ Commit into your repository so every engineer and agent shares the exact same ru
 mkdir -p .agents/plugins
 git clone https://github.com/shamimwhois/laravel-13-plugin.git .agents/plugins/laravel
 git add .agents/plugins/laravel
-git commit -m "chore: add Laravel 13 & Modern PHP 8.5+/8.6+ Antigravity plugin"
+git commit -m "chore: add Laravel 13 & Polyglot PHP/Go/Rust/TS Antigravity plugin"
 ```
 
 ### 3. Run the Bundled 19-Point Static Security Scanner
@@ -104,12 +106,12 @@ node ~/.gemini/config/plugins/laravel/skills/laravel-security-guard/scripts/lara
 | Pillar | What the Plugin Enforces & Scaffolds |
 | :--- | :--- |
 | **Modern PHP 8.5 & 8.6 GA** | `declare(strict_types=1);`, zero inline leading backslashes, version-gated PHP 8.6 PFA (`?`/`...`), `clamp()`, Readonly defaults, `#[Override]` on props/constants/enum cases, `Time\Duration`, `SortDirection`, `Io\Poll\*`, `StreamErrorMode::Exception`, PHP 8.5 `|>`, `clone($obj, [...])`, `#[NoDiscard]` + `(void)`, `Uri\*`, and `8.4 → 8.5 → 8.6` deprecation hygiene. |
-| **Inertia.js v3, Livewire & Design Craft** | Inertia v3 (`@inertiajs/vite` Dev SSR, built-in XHR, `useHttp()`, Optimistic Updates, Instant Visits, Layout Props, `<Form>` Precognition, Live Props), Blade/Livewire v3–v4 (`#[Locked]`, `wire:stream`), strict **4-tier frontend directory scoping**, and anti-AI-slop design craft (Impeccable, Taste Skill, Hallmark). |
+| **Inertia.js v3, Modern TS & Design Craft** | Inertia v3 (`@inertiajs/vite` Dev SSR, built-in XHR, `useHttp()`, Optimistic Updates, Instant Visits, Layout Props, `<Form>` Precognition, Live Props), strict top-level TS imports (zero inline `import()` types) & typed routing (**Laravel Wayfinder**, React 19.3 + Compiler 1.0, Next.js 16.4 `proxy.ts`/`'use cache'`, Vue 3.5+/3.6 & Nuxt 4, Svelte 5, NestJS 12 ESM, T3 Stack `tRPC v11` + `Drizzle` + `Tailwind v4`, TanStack Router/Start, Astro 5+), Blade/Livewire v3–v4 (`#[Locked]`, `wire:stream`), **4-tier frontend directory scoping**, and anti-AI-slop design craft. |
 | **19-Point Security Guard, Testing & Resilience** | Active `PreToolUse` write guard (`hooks.json`, including Laravel 13 `PreventRequestForgery`), static scanner, `laravel-security-auditor`, complete **Pest 4 / Pest 3 testing & OWASP ASVS defensive verification suite** (Browser/Playwright `visit()`, Mutation `--mutate`, Arch Presets, Stressless, `expectsDatabaseQueryCount()`, Type Coverage & 19-point regression tests), unified `bootstrap/app.php` + `Inertia::handleExceptionsUsing()`, RFC 7807 Problem Details, `400`–`504` error pages, `Idempotency-Key`, Circuit Breakers, and `failover` cache stores. |
 | **First-Party AI SDK `1.x` & MCP** | Complete `laravel/ai` `1.x` kit (all 14 attributes, provider failover chains, `AnonymousAgent`, `Embeddings`/`Reranking`/`Classification`/`Image`/`Audio`/`Transcription`, `SimilaritySearch`, `McpServerTool`, `AgentTool`, `HasSkills`, `Approvable`, `HasMiddleware`, Vercel/SSE streaming, `AgentPrompt` fakes) and `laravel/mcp` servers. |
 | **Polyglot Go, Rust, System Design & Loops** | Official **Laravel for Go** (`go.laravel.com v0.2` / Go 1.27), Official **Laravel for Rust** (`laravel-rust 0.2` / Rust 2024 `1.99`), System Design Mindmaps, Distributed Database Mesh (OLTP + `pgvector` + ClickHouse OLAP + Debezium CDC), Kubernetes HPA/PDB + OpenTelemetry, 5 Engineering Role Subagents, and 4 SHA-pinned GitHub All-Loop CI/CD workflows. |
-| **ERD, MySQL 8.4 & Fintech Payments** | Physical Mermaid ERDs, MySQL 8.4 LTS InnoDB Dual-Key PKs (`BIGINT` + `BINARY(16)` UUID) vs PostgreSQL ULID/UUIDv7, zero-downtime Online DDL (`INSTANT`/`INPLACE`, Error 1553 FK swap), Virtual JSON B-Tree indexes, strict sargability, 1M+ Keyset/Deferred Join pagination, SHA-256 hash-sharded media, `RANGE COLUMNS` partitioning, 4-Tier Polyglot AI + Outbox, `pgvector` HNSW, ProxySQL + Multi-DB Redis, plus Top 10 payment gateways (Stripe, bKash, Binance Pay, PayPal, Razorpay, Paddle, Mollie, Adyen, Square, SSLCommerz) with HMAC replay defense, double-entry ledgers & payment FSMs. |
-| **Architecture, Performance & Hygiene** | 6 base directory tree blueprints (Action-Driven, Service-Oriented, Modular Monolith, DDD, Hexagonal, CQRS), $O(1)$ `cursor()`/`chunkById()` memory safety, Octane concurrency safety, `#[WithQueue]`/`#[RetryFor]`, `Cache::flexible()`, and Rector/Pint/Pest 3 dead-code elimination. |
+| **ERD, MySQL 8.4 & Fintech Payments** | Physical Mermaid ERDs, MySQL 8.4 LTS InnoDB Dual-Key PKs (`BIGINT` + `BINARY(16)` UUID) vs PostgreSQL ULID/UUIDv7, zero-downtime Online DDL (`INSTANT`/`INPLACE`, Error 1553 FK swap), Virtual JSON B-Tree indexes, strict sargability, 1M+ Keyset/Deferred Join pagination, SHA-256 hash-sharded media, `RANGE COLUMNS` partitioning, 4-Tier Polyglot AI + Outbox, `pgvector` HNSW, ProxySQL + Separate-Instance Redis, plus Top 10 payment gateways (Stripe, bKash, Binance Pay, PayPal, Razorpay, Paddle, Mollie, Adyen, Square, SSLCommerz) with HMAC replay defense, double-entry ledgers & payment FSMs. |
+| **Architecture, Performance & Hygiene** | 6 base directory tree blueprints (Action-Driven, Service-Oriented, Modular Monolith, DDD, Hexagonal, CQRS), $O(1)$ `cursor()`/`chunkById()` memory safety, Octane concurrency safety, `#[WithQueue]`/`#[RetryFor]`, `Cache::flexible()`, and Rector/Pint/Pest 4 dead-code elimination. |
 
 ---
 
@@ -122,7 +124,7 @@ Every skill follows progressive disclosure — loaded on demand only when releva
 | # | Skill | Purpose |
 | :-: | :--- | :--- |
 | 1 | [`php-modern-syntax`](skills/php-modern-syntax/SKILL.md) | Verified PHP 8.5.0 GA & PHP 8.6.0 GA syntax, standard library APIs, and `8.4 → 8.5 → 8.6` deprecation checklists. |
-| 2 | [`laravel-best-practices`](skills/laravel-best-practices/SKILL.md) | Request lifecycle, thin invokable controllers, Form Requests, Actions, API Resources, and Pest 3 testing. |
+| 2 | [`laravel-best-practices`](skills/laravel-best-practices/SKILL.md) | Request lifecycle, thin invokable controllers, Form Requests, Actions, API Resources, and Pest 4 / 3 testing. |
 | 3 | [`laravel-controllers-and-middleware`](skills/laravel-controllers-and-middleware/SKILL.md) | Single-action `__invoke` controllers, fluent `bootstrap/app.php` middleware, and terminable middleware. |
 | 4 | [`laravel-routing`](skills/laravel-routing/SKILL.md) | Canonical kebab-case URLs, dot-notation names, scoped bindings, `whereUlid`, and burst rate limiting. |
 | 5 | [`laravel-api-design`](skills/laravel-api-design/SKILL.md) | RESTful HTTP semantics, RFC 7807 Problem Details, Sanctum token abilities, and `Idempotency-Key` protection. |
@@ -139,49 +141,49 @@ Every skill follows progressive disclosure — loaded on demand only when releva
 | 11 | [`laravel-frontend-blade-livewire`](skills/laravel-frontend-blade-livewire/SKILL.md) | Atomic Blade components (`@props`, slots), Alpine.js, Livewire v3/v4 (`#[Locked]`, `#[Computed]`, Form Objects, `wire:stream`). |
 | 12 | [`laravel-frontend-layouts-and-pages`](skills/laravel-frontend-layouts-and-pages/SKILL.md) | Canonical 4-tier directory scoping (`layouts/`, `components/app/*`, `components/ui/*`, `components/error/*`, `errors/`, `pages/*`). |
 | 13 | [`laravel-frontend-design-craft`](skills/laravel-frontend-design-craft/SKILL.md) | Anti-AI-slop design craft (Impeccable, Taste Skill, Hallmark), Hero viewport invariant, asymmetric Bento grids & themed native surfaces. |
-| 36 | [`modern-frontend-and-fullstack-ts`](skills/modern-frontend-and-fullstack-ts/SKILL.md) | Strict top-level TS imports (zero inline `import()` types), centralized typed routing & **Laravel Wayfinder** across **React 19.3**, **Next.js 16.4+**, **Vue 3.5+/3.6**, **Nuxt 4**, **Svelte 5**, **NestJS 12 ESM**, **T3 Stack (tRPC v11 + Drizzle + Tailwind v4)**, **TanStack Router/Start** & **Astro 5+**. |
+| 14 | [`modern-frontend-and-fullstack-ts`](skills/modern-frontend-and-fullstack-ts/SKILL.md) | Strict top-level TS imports (zero inline `import()` types), centralized typed routing & **Laravel Wayfinder** across **React 19.3**, **Next.js 16.4+**, **Vue 3.5+/3.6**, **Nuxt 4**, **Svelte 5**, **NestJS 12 ESM**, **T3 Stack (tRPC v11 + Drizzle + Tailwind v4)**, **TanStack Router/Start** & **Astro 5+**. |
 
 ### 19-Point Security Guard, Error Handling & Resilience (7 Skills)
 
 | # | Skill | Purpose |
 | :-: | :--- | :--- |
-| 14 | [`laravel-security-guard`](skills/laravel-security-guard/SKILL.md) | Master 19-point AppSec audit & hardening runbook with bundled static scanner (`laravel-security-scan.mjs`) and Pest 3 security tests. |
-| 15 | [`laravel-injection-and-input-guard`](skills/laravel-injection-and-input-guard/SKILL.md) | Deep-dive defenses for SQLi, XSS, Path Traversal & Zip Slip, Command Injection, Deserialization/`phar://`, XXE, and SSTI. |
-| 16 | [`laravel-auth-and-access-guard`](skills/laravel-auth-and-access-guard/SKILL.md) | Deep-dive defenses for CSRF, Broken Access Control / IDOR, Livewire `#[Locked]`, Mass Assignment, Open Redirect, and Broken Auth. |
-| 17 | [`laravel-edge-and-supply-chain-guard`](skills/laravel-edge-and-supply-chain-guard/SKILL.md) | Deep-dive defenses for SSRF (DNS A+AAAA + IP pinning), Leaked Secrets, CVEs, Debug Mode, Clickjacking CSP, CORS, and HTTP Smuggling. |
-| 18 | [`laravel-security-and-hardening`](skills/laravel-security-and-hardening/SKILL.md) | OWASP Top 10 hardening, `hash_equals()`, safe binary uploads, and cross-linked 19-point guard workflows. |
-| 19 | [`laravel-error-handling-and-pages`](skills/laravel-error-handling-and-pages/SKILL.md) | `bootstrap/app.php` + `Inertia::handleExceptionsUsing()`, RFC 7807, `400`–`504` error pages, UI error components, and HTTP/HTTPS transport hooks (`networkError` / `httpException`). |
-| 20 | [`laravel-request-and-cache-handling`](skills/laravel-request-and-cache-handling/SKILL.md) | `X-Request-Id` Context, `Idempotency-Key`, outbound `Http::` Circuit Breakers, `failover` cache store, `LockTimeoutException`, and HTTP cache headers. |
+| 15 | [`laravel-security-guard`](skills/laravel-security-guard/SKILL.md) | Master 19-point AppSec audit & hardening runbook with bundled static scanner (`laravel-security-scan.mjs`) and Pest 4 / 3 security tests. |
+| 16 | [`laravel-injection-and-input-guard`](skills/laravel-injection-and-input-guard/SKILL.md) | Deep-dive defenses for SQLi, XSS, Path Traversal & Zip Slip, Command Injection, Deserialization/`phar://`, XXE, and SSTI. |
+| 17 | [`laravel-auth-and-access-guard`](skills/laravel-auth-and-access-guard/SKILL.md) | Deep-dive defenses for CSRF (`PreventRequestForgery`), Broken Access Control / IDOR, Livewire `#[Locked]`, Mass Assignment, Open Redirect, and Broken Auth. |
+| 18 | [`laravel-edge-and-supply-chain-guard`](skills/laravel-edge-and-supply-chain-guard/SKILL.md) | Deep-dive defenses for SSRF (DNS A+AAAA + IP pinning), Leaked Secrets, CVEs, Debug Mode, Clickjacking CSP, CORS, and HTTP Smuggling. |
+| 19 | [`laravel-security-and-hardening`](skills/laravel-security-and-hardening/SKILL.md) | OWASP Top 10 hardening, `hash_equals()`, safe binary uploads, and cross-linked 19-point guard workflows. |
+| 20 | [`laravel-error-handling-and-pages`](skills/laravel-error-handling-and-pages/SKILL.md) | `bootstrap/app.php` + `Inertia::handleExceptionsUsing()`, RFC 7807, `400`–`504` error pages, UI error components, and HTTP/HTTPS transport hooks (`networkError` / `httpException`). |
+| 21 | [`laravel-request-and-cache-handling`](skills/laravel-request-and-cache-handling/SKILL.md) | `X-Request-Id` Context, `Idempotency-Key`, outbound `Http::` Circuit Breakers, `failover` cache store, `LockTimeoutException`, and HTTP cache headers. |
 
 ### AI SDK, Model Context Protocol & Console (3 Skills)
 
 | # | Skill | Purpose |
 | :-: | :--- | :--- |
-| 21 | [`laravel-ai-sdk`](skills/laravel-ai-sdk/SKILL.md) | Complete **`laravel/ai` `1.x`** kit: 14 Agent Attributes, Provider Failover, `AnonymousAgent`, Embeddings/Reranking/Classification/Image/Audio/Transcription, `SimilaritySearch`, `McpServerTool`, `AgentTool`, `HasSkills`, `Approvable`, `HasMiddleware`, SSE/Vercel streaming & `AgentPrompt` fakes. |
-| 22 | [`laravel-mcp`](skills/laravel-mcp/SKILL.md) | Official `laravel/mcp` server architecture: Tools, Resources, Prompts, Web SSE (`routes/ai.php`), Sanctum auth, and stdio transport. |
-| 23 | [`laravel-console-and-scheduling`](skills/laravel-console-and-scheduling/SKILL.md) | `#[AsCommand]`, `Isolatable` overlap prevention, Laravel Prompts, `DB::disableQueryLog()`, and `routes/console.php` schedules. |
+| 22 | [`laravel-ai-sdk`](skills/laravel-ai-sdk/SKILL.md) | Complete **`laravel/ai` `1.x`** kit: 14 Agent Attributes, Provider Failover, `AnonymousAgent`, Embeddings/Reranking/Classification/Image/Audio/Transcription, `SimilaritySearch`, `McpServerTool`, `AgentTool`, `HasSkills`, `Approvable`, `HasMiddleware`, SSE/Vercel streaming & `AgentPrompt` fakes. |
+| 23 | [`laravel-mcp`](skills/laravel-mcp/SKILL.md) | Official `laravel/mcp` server architecture: Tools, Resources, Prompts, Web SSE (`routes/ai.php`), Sanctum auth, and stdio transport. |
+| 24 | [`laravel-console-and-scheduling`](skills/laravel-console-and-scheduling/SKILL.md) | `#[AsCommand]`, `Isolatable` overlap prevention, Laravel Prompts, `DB::disableQueryLog()`, and `routes/console.php` schedules. |
 
 ### Architecture, Database, Payments, Performance & Hygiene (8 Skills)
 
 | # | Skill | Purpose |
 | :-: | :--- | :--- |
-| 24 | [`architectural-decision-matrix`](skills/architectural-decision-matrix/SKILL.md) | Evaluates Top 10 architecture patterns (Action-Driven, Service-Oriented, Modular Monolith, DDD, Hexagonal, CQRS). |
-| 25 | [`laravel-project-structure`](skills/laravel-project-structure/SKILL.md) | Canonical folder blueprints, namespace mappings, and Pest 3 `tests/Arch/` boundary suites across 6 architectures. |
-| 26 | [`laravel-database-architecture`](skills/laravel-database-architecture/SKILL.md) | Physical Mermaid ERDs, MySQL 8.4 LTS InnoDB PK physics, zero-downtime Online DDL (`INSTANT`/`INPLACE`, Error 1553), ESR/Virtual JSON indexes, sargability, 1M+ pagination, SHA-256 hash-sharded media, `RANGE COLUMNS` partitioning, 4-tier Polyglot AI + Outbox, ProxySQL & `EXPLAIN ANALYZE`. |
-| 27 | [`laravel-eloquent-orm`](skills/laravel-eloquent-orm/SKILL.md) | `#[Table]`, `#[Fillable]`, `#[Hidden]`, `#[UseEloquentBuilder]`, typed relationship generics, strict eager loading, and vector search. |
-| 28 | [`laravel-payment-gateways`](skills/laravel-payment-gateways/SKILL.md) | Multi-driver fintech architecture for Top 10 gateways (Stripe, bKash, Binance Pay, PayPal, Razorpay, etc.), double-entry ledgers, FSMs & PCI-DSS. |
-| 29 | [`laravel-performance-and-caching`](skills/laravel-performance-and-caching/SKILL.md) | Redis/Valkey `igbinary` + `zstd` compression, `Cache::flexible()` SWR, `Cache::touch()`, atomic locks, and cached repositories. |
-| 30 | [`laravel-memory-safety`](skills/laravel-memory-safety/SKILL.md) | Octane concurrency safety, $O(1)$ `cursor()` streaming, `chunkById()` mutations, `WeakMap` caches, and worker recycling. |
-| 31 | [`laravel-dead-code-elimination`](skills/laravel-dead-code-elimination/SKILL.md) | Eradicating unused imports, dead classes, commented-out code, unused Composer packages, and legacy Laravel skeleton files. |
+| 25 | [`architectural-decision-matrix`](skills/architectural-decision-matrix/SKILL.md) | Evaluates Top 10 architecture patterns (Action-Driven, Service-Oriented, Modular Monolith, DDD, Hexagonal, CQRS). |
+| 26 | [`laravel-project-structure`](skills/laravel-project-structure/SKILL.md) | Canonical folder blueprints, namespace mappings, and Pest 4 / 3 `tests/Arch/` boundary suites across 6 architectures. |
+| 27 | [`laravel-database-architecture`](skills/laravel-database-architecture/SKILL.md) | Physical Mermaid ERDs, MySQL 8.4 LTS InnoDB PK physics, zero-downtime Online DDL (`INSTANT`/`INPLACE`, Error 1553), ESR/Virtual JSON indexes, sargability, 1M+ pagination, SHA-256 hash-sharded media, `RANGE COLUMNS` partitioning, 4-tier Polyglot AI + Outbox, ProxySQL & `EXPLAIN ANALYZE`. |
+| 28 | [`laravel-eloquent-orm`](skills/laravel-eloquent-orm/SKILL.md) | `#[Table]`, `#[Fillable]`, `#[Hidden]`, `#[UseEloquentBuilder]`, typed relationship generics, strict eager loading, and vector search. |
+| 29 | [`laravel-payment-gateways`](skills/laravel-payment-gateways/SKILL.md) | Multi-driver fintech architecture for Top 10 gateways (Stripe, bKash, Binance Pay, PayPal, Razorpay, etc.), double-entry ledgers, FSMs & PCI-DSS. |
+| 30 | [`laravel-performance-and-caching`](skills/laravel-performance-and-caching/SKILL.md) | Redis/Valkey `igbinary` + `zstd` compression, `Cache::flexible()` SWR, `Cache::touch()`, atomic locks, and cached repositories. |
+| 31 | [`laravel-memory-safety`](skills/laravel-memory-safety/SKILL.md) | Octane concurrency safety, $O(1)$ `cursor()` streaming, `chunkById()` mutations, `WeakMap` caches, and worker recycling. |
+| 32 | [`laravel-dead-code-elimination`](skills/laravel-dead-code-elimination/SKILL.md) | Eradicating unused imports, dead classes, commented-out code, unused Composer packages, and legacy Laravel skeleton files. |
 
 ### Polyglot Go & Rust, System Design, Mindmaps & GitHub Loop Systems (4 Skills)
 
 | # | Skill | Purpose |
 | :-: | :--- | :--- |
-| 32 | [`laravel-for-go`](skills/laravel-for-go/SKILL.md) | Official **Laravel for Go** (`go.laravel.com v0.2.0` / Go `1.25`–`1.27`): `net/http` goroutines, `bootstrap/app.go`, `services.From(ctx)`, durable workflows, `tests.New(t)`, `testing/synctest`, generic methods, `new(expr)`, `encoding/json/v2`, `crypto/mldsa` & stdlib `uuid`. |
-| 33 | [`laravel-for-rust`](skills/laravel-for-rust/SKILL.md) | Official **Laravel for Rust** (`laravel-rust 0.2` / Rust `2024 Edition` `1.99`): Tokio + Axum `0.8`, `mimalloc`, `Application::configure()`, `#[model]`/`#[factory]`/`#[policy]`, `Valid<T>`, Inertia v3 SSR, `async ||` closures, `let` chains & `#[laravel::test]`. |
-| 34 | [`system-design-mindmaps-and-infrastructure`](skills/system-design-mindmaps-and-infrastructure/SKILL.md) | Polyglot architecture mindmaps, capacity/SLO modeling, 4-tier Distributed Database Mesh (OLTP + `pgvector` + ClickHouse/DuckDB OLAP + CDC), K8s HPA/PDB, OpenTelemetry `traceparent` & multi-region RPO/RTO DR. |
-| 35 | [`github-loop-workflows`](skills/github-loop-workflows/SKILL.md) | 6 closed engineering feedback loops, bounded Ralph iterative agent loops, SHA-pinned least-privilege GitHub Actions (CI, PR Triage, Release CD, Weekly Self-Healing Audit), fork safety & 5-role delegation. |
+| 33 | [`laravel-for-go`](skills/laravel-for-go/SKILL.md) | Official **Laravel for Go** (`go.laravel.com v0.2.0` / Go `1.25`–`1.27`): `net/http` goroutines, `bootstrap/app.go`, `services.From(ctx)`, durable workflows, `tests.New(t)`, `testing/synctest`, generic methods, `new(expr)`, `encoding/json/v2`, `crypto/mldsa` & stdlib `uuid`. |
+| 34 | [`laravel-for-rust`](skills/laravel-for-rust/SKILL.md) | Official **Laravel for Rust** (`laravel-rust 0.2` / Rust `2024 Edition` `1.99`): Tokio + Axum `0.8`, `mimalloc`, `Application::configure()`, `#[model]`/`#[factory]`/`#[policy]`, `Valid<T>`, Inertia v3 SSR, `async ||` closures, `let` chains & `#[laravel::test]`. |
+| 35 | [`system-design-mindmaps-and-infrastructure`](skills/system-design-mindmaps-and-infrastructure/SKILL.md) | Polyglot architecture mindmaps, capacity/SLO modeling, 4-tier Distributed Database Mesh (OLTP + `pgvector` + ClickHouse/DuckDB OLAP + CDC), K8s HPA/PDB, OpenTelemetry `traceparent` & multi-region RPO/RTO DR. |
+| 36 | [`github-loop-workflows`](skills/github-loop-workflows/SKILL.md) | 6 closed engineering feedback loops, bounded Ralph iterative agent loops, SHA-pinned least-privilege GitHub Actions (CI, PR Triage, Release CD, Weekly Self-Healing Audit), fork safety & 5-role delegation. |
 
 ---
 
@@ -192,7 +194,7 @@ Automatically enforced across every generation, edit, and code review via [`rule
 | Group | Rules Enforced |
 | :--- | :--- |
 | **1–11 · PHP Typing, Laravel Core & Testing** | **1.** Strict typing (`declare(strict_types=1);`), zero inline backslashes, version-gated PHP 8.5/8.6 syntax · **2.** Thin controllers, mandatory Form Requests (`JsonSchema::rules()`), `JsonResource` · **3.** Canonical kebab-case/dot-notation routing · **4.** Strict RESTful HTTP semantics + RFC 7807 · **5.** Eloquent PHP 8 attributes & `casts(): array` · **6.** Anonymous typed migrations, ULIDs, explicit FKs · **7.** Idempotent factories & seeders · **8.** Strict eager loading (`preventLazyLoading`) · **9.** PHPStan Level 8 / `max` · **10.** Declarative `#[WithQueue]`, `#[RetryFor]`, `Cache::flexible()` & atomic locks · **11.** Pest 4 / Pest 3 full-stack testing (`LazilyRefreshDatabase`, `expectsDatabaseQueryCount()`, Arch Presets, Playwright Browser, Mutation `--mutate`, `--type-coverage`, Stressless & 19-point defensive security regression suite). |
-| **12–17 · Memory, Security, AI, CLI & ACID** | **12.** $O(1)$ `cursor()` / `chunkById()` & Octane state safety · **13.** 19-point Laravel Security Guard + strict outbound TLS · **14.** `laravel/ai` encapsulated agents, `<user_input>` boundaries & `Agent::fake()` · **15.** `laravel/mcp` canonical `app/Mcp/` & Sanctum-guarded SSE · **16.** `#[AsCommand]`, `Isolatable`, `DB::disableQueryLog()` · **17.** `DB::transaction(..., attempts: 3)`, `lockForUpdate()`, zero external HTTP inside transactions, `DB::afterCommit()`. |
+| **12–17 · Memory, Security, AI, CLI & ACID** | **12.** $O(1)$ `cursor()` / `chunkById()` & Octane state safety · **13.** 19-point Laravel Security Guard (`PreventRequestForgery`) + strict outbound TLS · **14.** `laravel/ai` `1.x` encapsulated agents (14 attributes, failover), `<user_input>` mitigation + `conversationBelongsTo()`, `Approvable` tools & `AgentPrompt` fakes · **15.** `laravel/mcp` canonical `app/Mcp/` & Sanctum-guarded SSE · **16.** `#[AsCommand]`, `Isolatable`, `DB::disableQueryLog()` · **17.** `DB::transaction(..., attempts: 3)`, `lockForUpdate()`, zero external HTTP inside transactions, `DB::afterCommit()`. |
 | **18–20 · Frontend, Directory Scoping & Hygiene** | **18.** Blade `@props`, Livewire v3/v4 `#[Locked]`/`wire:stream`, **Inertia.js v3** (`@inertiajs/vite` Dev SSR, built-in XHR, `useHttp()`, Optimistic UI, `<Form>` Precognition, `Inertia::optional()`/`live()`, Vue 3 / React 19+ / Svelte 5+) · **19.** 4-tier frontend directory organization (`layouts/`, `components/app/*`, `components/ui/*`, `pages/*`) · **20.** Zero dead code, zero commented-out code, delete legacy `Kernel.php`/`Handler.php` skeletons. |
 | **21–30 · Architecture, Fintech, DB, Polyglot, TS & Loops** | **21.** Standardized architectural directory trees + `tests/Arch/` · **22.** Fintech payment security (`hash_equals()`, $\pm 300\text{s}$ replay guard, integer cents, ledger & FSM) · **23.** Physical Mermaid ERDs, MySQL 8.4 LTS InnoDB Dual-Key PKs / PostgreSQL ULIDs, zero-downtime Online DDL (`INSTANT`/`INPLACE`, Error 1553), Virtual JSON & ESR indexes, strict sargability, 1M+ pagination, SHA-256 hash-sharded media, `RANGE COLUMNS` partitioning, 4-tier Polyglot AI + Outbox, `pgvector`, ProxySQL & `MassPrunable` · **24.** Anti-AI-slop craft · **25.** Unified error handling (`withExceptions()` + `Inertia::handleExceptionsUsing()`), `400`–`504` pages & HTTP/HTTPS transport components · **26.** Inbound `X-Request-Id`/`Idempotency-Key`, outbound `Http::` Circuit Breakers, authoritative idempotency store & `failover` cache · **27.** Official Laravel for Go (`go 1.27`) & Laravel for Rust (`Rust 2024`) architecture rules · **28.** System Design mindmaps, capacity/SLO math, Distributed DB Mesh & K8s/OTel infrastructure · **29.** SHA-pinned GitHub Loop workflows, bounded Ralph agent loops & 5-role engineering delegation · **30.** Strict top-level TS/JS imports (zero inline `import()` types), centralized typed frontend routing & Laravel Wayfinder across React 19.3, Next.js 16.4, Vue 3.5+/3.6, Nuxt 4, Svelte 5, NestJS 12 ESM & T3 Stack. |
 
@@ -208,7 +210,7 @@ Located in [`docs/architecture/`](docs/architecture/) (plus [`docs/Route.md`](do
 | 1 | [`php-8-6-modern-syntax-and-migration.md`](docs/architecture/php-8-6-modern-syntax-and-migration.md) | Complete PHP 8.5.0 GA & PHP 8.6.0 GA syntax, standard library synopses, engine optimizations & `8.4 → 8.5 → 8.6` runbook. |
 | 2 | [`Architectural.md`](docs/architecture/Architectural.md) | Executive decision matrix across Top 10 software architecture patterns. |
 | 3 | [`patterns.md`](docs/architecture/patterns.md) | Deep blueprints for Action-Driven, Service-Oriented, Modular Monolith, DDD, Hexagonal & CQRS. |
-| 4 | [`project-directory-tree-patterns.md`](docs/architecture/project-directory-tree-patterns.md) | Canonical directory trees, namespace maps, and Pest 3 boundary suites. |
+| 4 | [`project-directory-tree-patterns.md`](docs/architecture/project-directory-tree-patterns.md) | Canonical directory trees, namespace maps, and Pest 4 / 3 boundary suites. |
 | 5 | [`controllers-and-middleware.md`](docs/architecture/controllers-and-middleware.md) | Single-action invokables (`__invoke`), fluent `bootstrap/app.php` middleware & terminables. |
 | 6 | [`routing.md`](docs/architecture/routing.md) | Master Laravel 13 routing styles, prefixes, constraints & throttling. |
 | 7 | [`enums.md`](docs/architecture/enums.md) | Domain backed enums, PHP 8.6 global `SortDirection`, `__debugInfo(): array`, `#[Override]` & FSMs. |
@@ -223,33 +225,40 @@ Located in [`docs/architecture/`](docs/architecture/) (plus [`docs/Route.md`](do
 | 12 | [`blade-and-livewire.md`](docs/architecture/blade-and-livewire.md) | Blade components, slots, Alpine.js, Livewire v3/v4 & `wire:stream` AI streaming. |
 | 13 | [`frontend-layouts-components-and-pages.md`](docs/architecture/frontend-layouts-components-and-pages.md) | 4-tier frontend hierarchy, multi-tenant layout isolation & SVG icon primitives. |
 | 14 | [`frontend-design-craft-and-anti-ai-slop.md`](docs/architecture/frontend-design-craft-and-anti-ai-slop.md) | Anti-AI-slop rules, surface modes (`Persuade`/`Operate`/`Read`/`Experience`), Hero invariant & Impeccable CLI audits. |
-| 33 | [`modern-frontend-and-fullstack-ts-frameworks.md`](docs/architecture/modern-frontend-and-fullstack-ts-frameworks.md) | Strict `tsconfig.json` & ESLint top-level import hygiene, typed frontend route registries & **Laravel Wayfinder**, React 19.3, Next.js 16.4 (`proxy.ts`/`use cache`), Vue 3.5+/3.6 + Nuxt 4, NestJS 12 ESM + Standard Schema & T3 Stack (`tRPC v11` + `Drizzle` + `Tailwind v4`). |
+| 15 | [`modern-frontend-and-fullstack-ts-frameworks.md`](docs/architecture/modern-frontend-and-fullstack-ts-frameworks.md) | Strict `tsconfig.json` & ESLint top-level import hygiene, typed frontend route registries & **Laravel Wayfinder**, React 19.3, Next.js 16.4 (`proxy.ts`/`use cache`), Vue 3.5+/3.6 + Nuxt 4, NestJS 12 ESM + Standard Schema & T3 Stack (`tRPC v11` + `Drizzle` + `Tailwind v4`). |
 
 ### Security, Error Handling, Resilience & Maintenance (7 Guides)
 | # | Guide | Focus |
 | :-: | :--- | :--- |
-| 15 | [`error-handling-pages-and-components.md`](docs/architecture/error-handling-pages-and-components.md) | `bootstrap/app.php` + `Inertia::handleExceptionsUsing()`, RFC 7807, `400`–`504` pages & HTTP/HTTPS transport components. |
-| 16 | [`request-and-cache-resilience.md`](docs/architecture/request-and-cache-resilience.md) | Inbound `X-Request-Id` / `Idempotency-Key`, outbound `Http::` Circuit Breakers, `failover` cache & `LockTimeoutException`. |
-| 17 | [`security-and-hacker-protection.md`](docs/architecture/security-and-hacker-protection.md) | OWASP Top 10 defenses, SSRF IP pinning, constant-time crypto & hardened uploads. |
-| 18 | [`cve-management.md`](docs/architecture/cve-management.md) | Supply-chain scanning (`composer audit`, OSV-Scanner, Semgrep) & CVSS remediation SLAs. |
-| 19 | [`caching-and-performance.md`](docs/architecture/caching-and-performance.md) | Redis `igbinary` + `zstd` compression, `Cache::flexible()` SWR & Cached Repository Decorators. |
-| 20 | [`memory-safety-and-performance.md`](docs/architecture/memory-safety-and-performance.md) | Octane concurrency, $O(1)$ `cursor()` streaming, `WeakMap` caches & worker recycling. |
-| 21 | [`codebase-organization-and-maintenance.md`](docs/architecture/codebase-organization-and-maintenance.md) | Exception hierarchy, `app/Support/` replacing `helpers.php` & model pruning. |
+| 16 | [`error-handling-pages-and-components.md`](docs/architecture/error-handling-pages-and-components.md) | `bootstrap/app.php` + `Inertia::handleExceptionsUsing()`, RFC 7807, `400`–`504` pages & HTTP/HTTPS transport components. |
+| 17 | [`request-and-cache-resilience.md`](docs/architecture/request-and-cache-resilience.md) | Inbound `X-Request-Id` / `Idempotency-Key`, outbound `Http::` Circuit Breakers, `failover` cache & `LockTimeoutException`. |
+| 18 | [`security-and-hacker-protection.md`](docs/architecture/security-and-hacker-protection.md) | OWASP Top 10 defenses, SSRF IP pinning, constant-time crypto & hardened uploads. |
+| 19 | [`cve-management.md`](docs/architecture/cve-management.md) | Supply-chain scanning (`composer audit`, OSV-Scanner, Semgrep) & CVSS remediation SLAs. |
+| 20 | [`caching-and-performance.md`](docs/architecture/caching-and-performance.md) | Redis `igbinary` + `zstd` compression, `Cache::flexible()` SWR & Cached Repository Decorators. |
+| 21 | [`memory-safety-and-performance.md`](docs/architecture/memory-safety-and-performance.md) | Octane concurrency, $O(1)$ `cursor()` streaming, `WeakMap` caches & worker recycling. |
+| 22 | [`codebase-organization-and-maintenance.md`](docs/architecture/codebase-organization-and-maintenance.md) | Exception hierarchy, `app/Support/` replacing `helpers.php` & model pruning. |
 
 ### Database, Fintech, AI SDK, MCP, Polyglot Go/Rust, System Design & Loops (11 Guides)
 | # | Guide | Focus |
 | :-: | :--- | :--- |
-| 22 | [`database-schema-design-and-indexing.md`](docs/architecture/database-schema-design-and-indexing.md) | Physical Mermaid ERDs, MySQL 8.4 LTS InnoDB DDL blueprints, zero-downtime Online DDL (`INSTANT`/`INPLACE`, Error 1553), ESR/Virtual JSON indexes, SHA-256 `StoreHashedMediaAction`, `RANGE COLUMNS` partitioning, 4-tier Polyglot AI + Outbox, `pgvector` HNSW, 16 GB `my.cnf`, ProxySQL, `MassPrunable` & `performance_schema`. |
-| 23 | [`database-transactions-and-concurrency.md`](docs/architecture/database-transactions-and-concurrency.md) | ACID boundaries, deadlock retries (`attempts: 3`), canonical `lockForUpdate()` & `afterCommit`. |
-| 24 | [`payment-gateways-and-fintech-integrations.md`](docs/architecture/payment-gateways-and-fintech-integrations.md) | Top 10 payment gateways, HMAC replay defense, double-entry ledger, payment FSM & Pest 3 tests. |
-| 25 | [`ai-sdk-and-llm-integration.md`](docs/architecture/ai-sdk-and-llm-integration.md) | Complete **`laravel/ai` `1.x`** kit: 14 attributes, failover, multimodal APIs, RAG/Reranking, `Approvable`, `HasSkills`, `HasMiddleware` & `AgentPrompt` tests. |
-| 26 | [`mcp-and-ai-protocols.md`](docs/architecture/mcp-and-ai-protocols.md) | First-party Model Context Protocol (`laravel/mcp`) server & client architecture. |
-| 27 | [`console-commands-and-scheduling.md`](docs/architecture/console-commands-and-scheduling.md) | `Isolatable` commands, Laravel Prompts, memory protection & `routes/console.php`. |
-| 28 | [`senior-developer-code-review-and-refactoring.md`](docs/architecture/senior-developer-code-review-and-refactoring.md) | Dead code purging, guard-clause flattening, Rector automation & code smells. |
-| 29 | [`laravel-for-go-and-modern-go.md`](docs/architecture/laravel-for-go-and-modern-go.md) | Official Laravel for Go (`go.laravel.com v0.2` / Go `1.25`–`1.27`), durable workflows, `testing/synctest` & distroless containers. |
-| 30 | [`laravel-for-rust-and-modern-rust.md`](docs/architecture/laravel-for-rust-and-modern-rust.md) | Official Laravel for Rust (`laravel-rust 0.2` / Rust `2024` `1.99`), Axum `0.8`, `let` chains, `thiserror 2`, polyglot RPC & `cargo-chef` builds. |
-| 31 | [`system-design-mindmaps-and-infrastructure.md`](docs/architecture/system-design-mindmaps-and-infrastructure.md) | Polyglot architecture mindmaps, Distributed DB Mesh (OLTP + Vector + OLAP + CDC), capacity/SLO math, K8s HPA/PDB & OTel tracing. |
-| 32 | [`github-loop-systems-and-workflows.md`](docs/architecture/github-loop-systems-and-workflows.md) | 6 closed GitHub feedback loops, bounded Ralph agent loops, 5-role operating model, fork-safe PR triage & self-healing audit loops. |
+| 23 | [`database-schema-design-and-indexing.md`](docs/architecture/database-schema-design-and-indexing.md) | Physical Mermaid ERDs, MySQL 8.4 LTS InnoDB DDL blueprints, zero-downtime Online DDL (`INSTANT`/`INPLACE`, Error 1553), ESR/Virtual JSON indexes, SHA-256 `StoreHashedMediaAction`, `RANGE COLUMNS` partitioning, 4-tier Polyglot AI + Outbox, `pgvector` HNSW, 16 GB `my.cnf`, ProxySQL, `MassPrunable` & `performance_schema`. |
+| 24 | [`database-transactions-and-concurrency.md`](docs/architecture/database-transactions-and-concurrency.md) | ACID boundaries, deadlock retries (`attempts: 3`), canonical `lockForUpdate()` & `afterCommit`. |
+| 25 | [`payment-gateways-and-fintech-integrations.md`](docs/architecture/payment-gateways-and-fintech-integrations.md) | Top 10 payment gateways, HMAC replay defense, double-entry ledger, payment FSM & Pest 4 / 3 tests. |
+| 26 | [`ai-sdk-and-llm-integration.md`](docs/architecture/ai-sdk-and-llm-integration.md) | Complete **`laravel/ai` `1.x`** kit: 14 attributes, failover, multimodal APIs, RAG/Reranking, `Approvable`, `HasSkills`, `HasMiddleware` & `AgentPrompt` tests. |
+| 27 | [`mcp-and-ai-protocols.md`](docs/architecture/mcp-and-ai-protocols.md) | First-party Model Context Protocol (`laravel/mcp`) server & client architecture. |
+| 28 | [`console-commands-and-scheduling.md`](docs/architecture/console-commands-and-scheduling.md) | `Isolatable` commands, Laravel Prompts, memory protection & `routes/console.php`. |
+| 29 | [`senior-developer-code-review-and-refactoring.md`](docs/architecture/senior-developer-code-review-and-refactoring.md) | Dead code purging, guard-clause flattening, Rector automation & code smells. |
+| 30 | [`laravel-for-go-and-modern-go.md`](docs/architecture/laravel-for-go-and-modern-go.md) | Official Laravel for Go (`go.laravel.com v0.2` / Go `1.25`–`1.27`), durable workflows, `testing/synctest` & distroless containers. |
+| 31 | [`laravel-for-rust-and-modern-rust.md`](docs/architecture/laravel-for-rust-and-modern-rust.md) | Official Laravel for Rust (`laravel-rust 0.2` / Rust `2024` `1.99`), Axum `0.8`, `let` chains, `thiserror 2`, polyglot RPC & `cargo-chef` builds. |
+| 32 | [`system-design-mindmaps-and-infrastructure.md`](docs/architecture/system-design-mindmaps-and-infrastructure.md) | Polyglot architecture mindmaps, Distributed DB Mesh (OLTP + Vector + OLAP + CDC), capacity/SLO math, K8s HPA/PDB & OTel tracing. |
+| 33 | [`github-loop-systems-and-workflows.md`](docs/architecture/github-loop-systems-and-workflows.md) | 6 closed GitHub feedback loops, bounded Ralph agent loops, 5-role operating model, fork-safe PR triage & self-healing audit loops. |
+
+### Testing & Defensive Security Verification Guides (3 Guides)
+| # | Guide | Focus |
+| :-: | :--- | :--- |
+| T1 | [`assertions.md`](docs/testing/assertions.md) | Pest 4 / Pest 3 expectations, Fluent `AssertableJson`, RFC 7807, Security Headers, Inertia v3, Livewire, Playwright Browser, Stressless, `Process::fake()` & `AgentPrompt`. |
+| T2 | [`database-testing.md`](docs/testing/database-testing.md) | `LazilyRefreshDatabase`, `expectsDatabaseQueryCount()`, `Model::preventLazyLoading()`, `recycle()`, `DB::afterCommit()`, locks, PostgreSQL savepoints, Keyset pagination & `MassPrunable`. |
+| T3 | [`security-testing-and-verification.md`](docs/testing/security-testing-and-verification.md) | 6-stage authorized OWASP ASVS L2 self-verification runbook: route middleware audit, SAST/SCA, 19-point Pest matrix, Browser/cookie checks, local load checks & CI quality gates. |
 
 ---
 
@@ -257,16 +266,17 @@ Located in [`docs/architecture/`](docs/architecture/) (plus [`docs/Route.md`](do
 
 ```mermaid
 flowchart LR
-    Platform(["Laravel Polyglot Enterprise Platform v4.0"])
+    Platform(["Laravel Polyglot Enterprise Platform v4.1"])
     Platform --> Compute["Polyglot Compute"]
     Compute --> PHP["Laravel 13 (PHP 8.5/8.6)<br/>SaaS · Inertia v3 · AI SDK 1.x · Billing"]
     Compute --> Go["Laravel Go (go.laravel.com v0.2 / Go 1.27)<br/>net/http · Webhooks · Durable Workflows"]
     Compute --> Rust["Laravel Rust (laravel-rust 0.2 / Rust 2024)<br/>Tokio/Axum 0.8 · MiMalloc · Sub-ms Hot Paths"]
+    Compute --> TS["Modern TS & Frontends<br/>React 19.3 · Next 16 · Vue/Nuxt 4 · Nest 12 · T3 · Wayfinder"]
     Platform --> Data["Distributed Database Mesh"]
     Data --> OLTP["MySQL 8.4 LTS + ProxySQL / PostgreSQL"]
-    Data --> AI["pgvector HNSW + Redis 7+ 3-DB + Debezium CDC -> ClickHouse"]
+    Data --> AI["pgvector HNSW + Separate-Instance Redis + Debezium CDC -> ClickHouse"]
     Platform --> Quality["Testing, Security & GitHub Loops"]
-    Quality --> QA["Pest 4 Browser/Mutation/Stressless + 19-Point Guard + 4 GitHub Loops"]
+    Quality --> QA["Pest 4 Browser/Mutation/Stressless + 19-Point Guard + 5 Roles + 4 GitHub Loops"]
 ```
 
 ---
@@ -278,18 +288,20 @@ graph TD
     UI["Laravel 13 User Interface"] --> Choice{"Frontend Paradigm"}
 
     Choice -- Reactive PHP Full-Stack --> LivewireStack["Blade & Livewire (v3 & v4)"]
-    Choice -- Single-Page Application (SPA) --> InertiaStack["Inertia.js v3 Multi-Stack (v3.11 / v3.8)"]
+    Choice -- Monolith SPA --> InertiaStack["Inertia.js v3 + Laravel Wayfinder"]
+    Choice -- Decoupled / Full-Stack TS --> ModernTS["Next.js 16 · Nuxt 4 · NestJS 12 · T3 Stack · Astro"]
 
     LivewireStack --> BladeComponents["Atomic Blade Primitives (@props, slots)"]
     LivewireStack --> LivewireComponents["Livewire v3/v4 Components (#[Locked], #[Computed])"]
     LivewireStack --> AIStreaming["Livewire AI Streaming (wire:stream & laravel/ai)"]
-    LivewireStack --> AlpineJS["Alpine.js Client Micro-Interactions"]
 
-    InertiaStack --> VueStack["Vue 3 (<script setup lang='ts'>)"]
-    InertiaStack --> ReactStack["React 19+ (Strict TSX)"]
+    InertiaStack --> VueStack["Vue 3.5+/3.6 (SFC script setup TS / Vapor)"]
+    InertiaStack --> ReactStack["React 19.3 + Compiler 1.0 (Strict TSX)"]
     InertiaStack --> SvelteStack["Svelte 5+ (Runes: $props, $state, $derived)"]
-    InertiaStack --> InertiaV3Core["Built-in XHR, useHttp, Optimistic UI, Instant Visits, Live Props"]
-    InertiaStack --> ViteSSR["@inertiajs/vite Zero-Config & Dev SSR (Node 22+ Prod)"]
+    InertiaStack --> ViteSSR["@inertiajs/vite Dev SSR (Node 24+ Prod)"]
+
+    ModernTS --> TSHygiene["Strict Top-Level Imports · Zero Inline import() Types"]
+    ModernTS --> TSRoutes["Typed Routes (typedRoutes / TanStack / tRPC v11 / Standard Schema)"]
 ```
 
 ### Canonical 4-Tier Frontend Directory Standard
@@ -305,26 +317,25 @@ graph TD
 
 ## AI SDK & Model Context Protocol
 
-### First-Party AI SDK (`laravel/ai`) — 8 Core Pillars
+### First-Party AI SDK (`laravel/ai` `1.x`) — Attributes, Failover, RAG & Approvals
 
 ```mermaid
 graph TD
-    UserQuery["User Prompt / File"] --> Guard["PromptSanitizer (XML Boundary)"]
-    Guard --> Attachments["8. Multimodal Attachments (Image / Document / Audio)"]
-    Attachments --> AgentOrchestrator["Dedicated Agent Class (make:agent)"]
+    UserQuery["User Prompt / Attachments"] --> Guard["PromptSanitizer (&lt;user_input&gt; Mitigation) + Server Auth"]
+    Guard --> Middleware["HasMiddleware (PendingStep -> StepResponse Telemetry & Budget)"]
+    Middleware --> AgentOrchestrator["Dedicated / Anonymous Agent (14 Native PHP Attributes + Failover)"]
 
-    subgraph AgentCapabilities["Agent Capabilities"]
-        Prompts["1. Prompts & System Instructions"]
-        Context["2. Conversational Memory"]
-        Tools["3. Local Tools (make:tool)"]
-        ProviderTools["4. Provider Tools (WebSearch / FileSearch)"]
-        StructuredOutput["5. Structured Output DTO Schemas"]
+    subgraph AgentCapabilities["Tools, Skills, Approvals & Memory"]
+        Context["RemembersConversations + conversationBelongsTo()"]
+        Tools["SimilaritySearch (minSimilarity) · McpServerTool · AgentTool"]
+        ProviderTools["WebSearch · WebFetch · FileSearch · CodeExecution · ToolSearch"]
+        SkillsApprovals["HasSkills (Skill::fromDirectory) · Approvable Tools"]
     end
 
     AgentOrchestrator --> AgentCapabilities
-    AgentOrchestrator --> ExecutionFlow{"Execution Flow"}
-    ExecutionFlow -- Interactive UI --> Streaming["6. SSE / Livewire Streaming"]
-    ExecutionFlow -- Heavy / Batch --> Async["7. Async Queues (#[WithQueue] / #[RetryFor])"]
+    AgentOrchestrator --> ExecutionFlow{"Modalities & Execution"}
+    ExecutionFlow -- Interactive --> Streaming["SSE / Vercel / Livewire Streaming"]
+    ExecutionFlow -- Async / Multimodal --> Async["QueuedAgentPrompt · Embeddings · Reranking · Classification · Image · Audio"]
 ```
 
 ### Model Context Protocol (`laravel/mcp`) — Dual Transports
@@ -369,10 +380,24 @@ graph TD
 
 1. **[`laravel-architect`](agents/laravel-architect.md)**: Principal Laravel 13 & Modern PHP 8.5/8.6 architect auditing 6-layer feature harmony, ERD/MySQL 8.4 schemas, Inertia v3, error/request/cache resilience, `laravel/mcp`, `laravel/ai`, console concurrency, ACID transactions, and PHPStan Level 8 / `max`.
 2. **[`laravel-security-auditor`](agents/laravel-security-auditor.md)**: Dedicated AppSec auditor executing the 19-point vulnerability runbook, running the static scanner + `composer audit`, enforcing Laravel 13 `PreventRequestForgery`, and maintaining the OWASP ASVS Pest security regression suite.
-3. **[`polyglot-systems-architect`](agents/polyglot-systems-architect.md)**: Principal Polyglot Systems Architect covering Official **Laravel for Go** (`go.laravel.com v0.2` / Go 1.27), Official **Laravel for Rust** (`laravel-rust 0.2` / Rust 2024), System Design Mindmaps, Distributed Database Meshes, Kubernetes HPA/PDB, and OpenTelemetry tracing.
+3. **[`polyglot-systems-architect`](agents/polyglot-systems-architect.md)**: Principal Polyglot Systems Architect covering Official **Laravel for Go** (`go.laravel.com v0.2` / Go 1.27), Official **Laravel for Rust** (`laravel-rust 0.2` / Rust 2024), Modern Frontend & Full-Stack TypeScript Frameworks (strict top-level imports, typed routing & Laravel Wayfinder across React 19.3, Next.js 16.4, Vue/Nuxt 4, NestJS 12 & T3 Stack), System Design Mindmaps, Distributed Database Meshes, Kubernetes HPA/PDB, and OpenTelemetry tracing.
 4. **[`ai-ml-platform-engineer`](agents/ai-ml-platform-engineer.md)**: Staff AI/ML Platform Engineer specializing in **`laravel/ai` `1.x`** (14 attributes, failover, multimodal APIs, RAG/Reranking, `Approvable` tools, `HasSkills`, `HasMiddleware`, `AgentPrompt` testing) and `laravel/mcp`.
 5. **[`staff-qa-sre-engineer`](agents/staff-qa-sre-engineer.md)**: Staff QA, SRE & GitHub Loop Automation Engineer owning Pest 4 Browser/Mutation/Stressless/Type-Coverage gates, Go/Rust test harnesses, SLO error budgets, and SHA-pinned GitHub Loop workflows.
 6. **Active `PreToolUse` Security Write Guard** ([`hooks.json`](hooks.json) + [`scripts/pre-write-guard.mjs`](scripts/pre-write-guard.mjs)): Automatically inspects edits to Laravel `.php`, `.blade.php`, `.env*`, and proxy `.conf` files before writing and prompts on high-confidence hazards across all 19 vulnerability classes (including Laravel 13 `preventRequestForgery(except: ['*'])` and disabled TLS verification).
+
+---
+
+## GitHub All-Loop Workflows
+
+Every workflow in [`.github/workflows/`](.github/workflows/) enforces full 40-character commit SHA pinning, minimal top-level `permissions: contents: read`, and automated validation via [`scripts/validate-plugin.mjs`](scripts/validate-plugin.mjs) (paired with [`.github/dependabot.yml`](.github/dependabot.yml) for automated supply-chain freshness):
+
+| Workflow | Trigger | Closed-Loop Responsibility |
+| :--- | :--- | :--- |
+| [`ci.yml`](.github/workflows/ci.yml) | `push` (`main`), `pull_request` (`main`), `workflow_dispatch` | Continuous Validation Loop (manifests, SemVer parity, 36 skills, 36 guides, links, fences, PHP/TS import hygiene, SHA-pin enforcement & security smoke tests). |
+| [`pr-triage-loop.yml`](.github/workflows/pr-triage-loop.yml) | `pull_request` (`opened`, `synchronize`, `reopened`) | Fork-safe automated PR size (`size/XS`–`XL`) & domain area (`area/*`) labeling plus idempotent summary comment (`<!-- pr-triage-loop -->`). |
+| [`release.yml`](.github/workflows/release.yml) | `push` tags (`v*.*.*`), `workflow_dispatch` | Tag-verified Continuous Delivery Loop extracting release notes from `CHANGELOG.md` and publishing GitHub Releases idempotently. |
+| [`scheduled-audit-loop.yml`](.github/workflows/scheduled-audit-loop.yml) | Weekly cron (`17 3 * * 1`), `workflow_dispatch` | Self-healing drift & security self-audit opening/updating ONE deduplicated tracking issue on failure and auto-closing on recovery. |
+| [`dependabot.yml`](.github/dependabot.yml) | Monthly schedule | Automated supply-chain freshness loop updating SHA-pinned GitHub Actions. |
 
 ---
 

@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **[Laravel 13 & Modern PHP 8.6+ Antigravity Plugin](https://github.com/shamimwhois/laravel-13-plugin)** are documented in this file.
+All notable changes to **[Laravel 13 & Polyglot PHP · Go · Rust · TS Antigravity Plugin](https://github.com/shamimwhois/laravel-13-plugin)** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
@@ -14,7 +14,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   - Enforced strict **top-of-file grouped imports** (zero inline `import(...)` type annotations, `verbatimModuleSyntax: true`, ESLint `@typescript-eslint/consistent-type-imports` with `disallowTypeAnnotations: true`, dynamic `import()` restricted to top-level code-splitting route registries) and **centralized typed frontend route management** (zero hardcoded URL strings).
   - Covered latest verified 2026 stacks & Laravel 13 integrations: **Laravel Wayfinder** (type-safe TS route/controller actions), **React 19.3 + React Compiler 1.0** (`<ViewTransition>`, `<Activity />`, Fragment Refs, `useEffectEvent`), **Next.js 16.4+** (default Turbopack, Cache Components `'use cache'`, `proxy.ts`, `typedRoutes`), **Vue 3.5+/3.6** (Vapor Mode) & **Nuxt 4** (`app/`), **Svelte 5 + SvelteKit**, **NestJS 12** (native ESM + Standard Schema Zod/Valibot validation), **T3 Stack** (Next.js 16 + tRPC v11 + Drizzle ORM + Tailwind CSS v4 + TypeScript 5.9/6.0), **TanStack Router/Start**, and **Astro 5+**.
   - Added automated TypeScript inline `import(...)` type-annotation detection across all `ts`/`tsx`/`js`/`jsx`/`vue`/`svelte` code fences in `scripts/validate-plugin.mjs`.
-  - Cross-linked top-level import & Wayfinder routing standards in `skills/laravel-inertia-spa/SKILL.md`, `skills/laravel-frontend-layouts-and-pages/SKILL.md`, `agents/polyglot-systems-architect.md`, `plugin.json` (`4.1.0`), and `README.md`.
+  - Cross-linked top-level import & Wayfinder routing standards in `skills/laravel-inertia-spa/SKILL.md`, `skills/laravel-frontend-layouts-and-pages/SKILL.md`, `agents/polyglot-systems-architect.md`, `plugin.json` (`4.1.0` + polyglot `displayName`), and `README.md`.
+  - Refreshed `assets/banner.png` (`v4.1.0` dark Swiss bento poster showcasing `Laravel 13 · PHP · Go · Rust`, `36 Skills`, `36 Master Guides`, `30 Always-On Rules`, `19 Security Guards`, `Pest 4`, and `5 Eng Roles`), expanded `README.md` with Testing/Security Verification Guide & GitHub All-Loop Workflow showcase tables plus updated polyglot Mermaid diagrams, and updated `.github/pull_request_template.md`.
 
 ### Hardened (CodeRabbit CLI Review Findings Resolved — 8/8)
 - Registered `...tseslint.configs.recommended` and scoped TypeScript file patterns (`**/*.{ts,tsx,mts,cts}`) in the ESLint flat config blueprint in `docs/architecture/modern-frontend-and-fullstack-ts-frameworks.md`.
@@ -200,3 +201,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [2.14.0] - 2026-11-18
 - Added `laravel-payment-gateways` skill, Master Guide, and Rule Section 22 covering Top 10 payment gateways (Stripe, bKash Tokenized Checkout, Binance Pay Crypto, PayPal, Razorpay, Paddle, Mollie, Adyen, Square, SSLCommerz).
+
+---
+
+[4.1.0]: https://github.com/shamimwhois/laravel-13-plugin/compare/v3.3.0...v4.1.0
+[3.3.0]: https://github.com/shamimwhois/laravel-13-plugin/compare/v3.2.0...v3.3.0
+[3.2.0]: https://github.com/shamimwhois/laravel-13-plugin/compare/v3.1.0...v3.2.0
+[3.1.0]: https://github.com/shamimwhois/laravel-13-plugin/compare/v3.0.0...v3.1.0
+[3.0.0]: https://github.com/shamimwhois/laravel-13-plugin/releases/tag/v3.0.0
