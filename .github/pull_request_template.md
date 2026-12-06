@@ -5,16 +5,17 @@
 ## Key Changes
 
 - [ ] Skills (`skills/*/SKILL.md`)
-- [ ] Architectural Guides (`docs/architecture/*.md`)
+- [ ] Architectural & Testing Guides (`docs/architecture/*.md`, `docs/testing/*.md`)
 - [ ] Always-On Rules (`rules/AGENTS.md`)
-- [ ] Subagents (`agents/*.md`)
-- [ ] Hooks / Static Scanner (`hooks.json`, `scripts/`)
-- [ ] Manifest & Docs (`plugin.json`, `README.md`, `CHANGELOG.md`)
+- [ ] Engineering Role Subagents (`agents/*.md`)
+- [ ] Hooks, Validator & Static Scanner (`hooks.json`, `scripts/`)
+- [ ] GitHub All-Loop Workflows (`.github/workflows/*.yml`, `.github/dependabot.yml`)
+- [ ] Manifest, Banner & Docs (`plugin.json`, `assets/banner.png`, `README.md`, `CHANGELOG.md`)
 
 ## Security & Quality Checklist
 
-- [ ] All PHP examples include `declare(strict_types=1);` and explicit top-level imports (zero inline leading backslashes).
-- [ ] `plugin.json` and `hooks.json` validate cleanly as strict JSON.
-- [ ] Every skill has valid YAML frontmatter (`name`, `description`).
-- [ ] Bundled static scanner (`laravel-security-scan.mjs`) and `PreToolUse` hook (`pre-write-guard.mjs`) smoke tests pass.
-- [ ] CodeRabbit CLI review completed and all actionable findings resolved.
+- [ ] All PHP examples include `declare(strict_types=1);` and explicit sorted top-level imports (zero inline leading backslashes).
+- [ ] All TypeScript/JS/Vue/React/Nest examples keep imports strictly at the top of the file (zero inline `import(...)` type annotations) and use typed routes.
+- [ ] All GitHub Actions in `.github/workflows/*.yml` are pinned to full 40-character commit SHAs with explicit top-level `permissions:`.
+- [ ] `node scripts/validate-plugin.mjs` passes with **0 errors** (including `plugin.json`/`README.md`/`CHANGELOG.md` SemVer parity, links, fences, TS inline-import self-tests, and `PreToolUse` + 19-point scanner smoke tests).
+- [ ] Authenticated CodeRabbit CLI review completed and all actionable findings resolved.

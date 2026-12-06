@@ -1,8 +1,83 @@
 # Changelog
 
-All notable changes to **[Laravel 13 & Modern PHP 8.6+ Antigravity Plugin](https://github.com/shamimwhois/laravel-13-plugin)** are documented in this file.
+All notable changes to **[Laravel 13 & Polyglot PHP · Go · Rust · TS Antigravity Plugin](https://github.com/shamimwhois/laravel-13-plugin)** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [4.1.0] - 2026-12-06
+
+### Added
+- **Modern Frontend & Full-Stack TypeScript Clean Code, Top-Level Imports, Typed Routing & Latest 2026 Frameworks**:
+  - Added Skill #36 (`skills/modern-frontend-and-fullstack-ts/SKILL.md`), Master Guide #33 (`docs/architecture/modern-frontend-and-fullstack-ts-frameworks.md`), and Always-On Rule #30 in `rules/AGENTS.md` (**30 Always-On Rules**).
+  - Enforced strict **top-of-file grouped imports** (zero inline `import(...)` type annotations, `verbatimModuleSyntax: true`, ESLint `@typescript-eslint/consistent-type-imports` with `disallowTypeAnnotations: true`, dynamic `import()` restricted to top-level code-splitting route registries) and **centralized typed frontend route management** (zero hardcoded URL strings).
+  - Covered latest verified 2026 stacks & Laravel 13 integrations: **Laravel Wayfinder** (type-safe TS route/controller actions), **React 19.3 + React Compiler 1.0** (`<ViewTransition>`, `<Activity />`, Fragment Refs, `useEffectEvent`), **Next.js 16.4+** (default Turbopack, Cache Components `'use cache'`, `proxy.ts`, `typedRoutes`), **Vue 3.5+/3.6** (Vapor Mode) & **Nuxt 4** (`app/`), **Svelte 5 + SvelteKit**, **NestJS 12** (native ESM + Standard Schema Zod/Valibot validation), **T3 Stack** (Next.js 16 + tRPC v11 + Drizzle ORM + Tailwind CSS v4 + TypeScript 5.9/6.0), **TanStack Router/Start**, and **Astro 5+**.
+  - Added automated TypeScript inline `import(...)` type-annotation detection across all `ts`/`tsx`/`js`/`jsx`/`vue`/`svelte` code fences in `scripts/validate-plugin.mjs`.
+  - Cross-linked top-level import & Wayfinder routing standards in `skills/laravel-inertia-spa/SKILL.md`, `skills/laravel-frontend-layouts-and-pages/SKILL.md`, `agents/polyglot-systems-architect.md`, `plugin.json` (`4.1.0` + polyglot `displayName`), and `README.md`.
+  - Refreshed `assets/banner.png` (`v4.1.0` dark Swiss bento poster showcasing `Laravel 13 · PHP · Go · Rust`, `36 Skills`, `36 Master Guides`, `30 Always-On Rules`, `19 Security Guards`, `Pest 4`, and `5 Eng Roles`), expanded `README.md` with Testing/Security Verification Guide & GitHub All-Loop Workflow showcase tables plus updated polyglot Mermaid diagrams, and updated `.github/pull_request_template.md`.
+
+### Hardened (CodeRabbit CLI Review Findings Resolved — 8/8)
+- Registered `...tseslint.configs.recommended` and scoped TypeScript file patterns (`**/*.{ts,tsx,mts,cts}`) in the ESLint flat config blueprint in `docs/architecture/modern-frontend-and-fullstack-ts-frameworks.md`.
+- Added an explicit tenant predicate (`and(eq(orders.id, input.id), eq(orders.tenantId, ctx.session.user.tenantId))`) to the tRPC v11 `ordersRouter.byId` query to prevent cross-tenant IDOR.
+- Documented Next.js 16 `proxy.ts` cookie checks strictly as optimistic UX redirects and added an authoritative `requireAuthenticatedUser()` server-side verification helper calling Laravel's `/api/v1/auth/me` at the data boundary.
+- Refined the TypeScript inline `import()` type detector in `scripts/validate-plugin.mjs` with built-in self-tests to catch direct annotations, nested generic types (`Promise<import(...).User>`), type aliases, and `typeof import(...)` while permitting runtime code-splitting dynamic imports (`lazy(() => compact ? import(...) : import(...))`).
+- Updated the React 19.3 + Wayfinder example in `skills/modern-frontend-and-fullstack-ts/SKILL.md` to link "New Order" to `createOrder.url()`, place it outside `<Activity mode={showFilters ? 'visible' : 'hidden'}>`, and invoke `useEffectEvent` strictly inside `useEffect()`.
+
+---
+
+## [4.0.0] - 2026-12-06
+
+### Added
+- **Complete Laravel 13 Official AI SDK Kit (`laravel/ai` `1.x`, Verified Dec 2026)**:
+  - Overhauled `skills/laravel-ai-sdk/SKILL.md`, `docs/architecture/ai-sdk-and-llm-integration.md`, and `rules/AGENTS.md` (Section 14) directly against live `laravel/ai` `1.x`: verified `config/ai.php` (`providers`, per-modality defaults, `caching.embeddings`), all **14 native PHP attributes** (`#[Provider]` failover chains, `#[Model]`, `#[MaxSteps]`, `#[MaxTokens]`, `#[Temperature]`, `#[TopP]`, `#[Timeout]`, `#[UseCheapestModel]`, `#[UseSmartestModel]`, `#[CacheInstructions]`, `#[CacheToolDefinitions]`, `#[RepairToolCalls]`, `#[Strict]`, `#[WithoutBroadcasting]`), `AnonymousAgent`/`StructuredAnonymousAgent`, `Embeddings`, `Reranking`, `Classification`, `Image`, `Audio`, `Transcription`, `Files`/`Stores`, tenant-scoped `SimilaritySearch::usingModel(...)`, `McpServerTool`, `AgentTool` (`CanActAsTool`), `HasSkills` (`Skill::fromDirectory`), Human-in-the-Loop `Approvable` (`InteractsWithApprovals`), `HasMiddleware`, Vercel AI SDK / SSE streaming, and all 9 fakes with `Laravel\Ai\Prompts\AgentPrompt`.
+- **Official Laravel for Go (`go.laravel.com v0.2.0`) & Modern Go 1.25–1.27**:
+  - Added Skill #32 (`skills/laravel-for-go/SKILL.md`) and Master Guide #29 (`docs/architecture/laravel-for-go-and-modern-go.md`) verified directly against `laravel/go` & `laravel/go-framework` (announced Dec 2, 2026): canonical project layout, standard `net/http` + goroutines, `bootstrap/app.go`, `services.From(ctx)`, typed `[]models.T`, `auth.Session[models.User]`, Inertia v3 + Vite, durable workflows, automatic OpenTelemetry tracing, `tests.New(t)` + `testing/synctest`, Go 1.27 generic methods / `encoding/json/v2` / `crypto/mldsa` / stdlib `uuid`, Go 1.26 `new(expr)` / self-referential generics / `errors.AsType`, Go 1.25 container-aware `GOMAXPROCS`, and distroless Docker builds.
+- **Official Laravel for Rust (`laravel-rust 0.2`) & Modern Rust 2024 Edition (1.85–1.99+)**:
+  - Added Skill #33 (`skills/laravel-for-rust/SKILL.md`) and Master Guide #30 (`docs/architecture/laravel-for-rust-and-modern-rust.md`) verified directly against `laravel/rust` & `laravel/rust-framework`: `edition = "2024"`, `rust-version = "1.99"`, `mimalloc::MiMalloc`, Tokio + Axum 0.8+, `Application::configure()`, co-located `#[model]` / `#[derive(Authenticatable)]` / `#[factory]` / `#[policy]`, `Valid<T>` / `Query<T>`, Inertia v3 SSR, Rust 2024 `async ||` closures & `let` chains, `thiserror 2`, `#[laravel::test]`, and `cargo-chef` distroless builds.
+- **System Design, Architectural Mindmaps, Polyglot Infrastructure & Distributed Database Mesh**:
+  - Added Skill #34 (`skills/system-design-mindmaps-and-infrastructure/SKILL.md`) and Master Guide #31 (`docs/architecture/system-design-mindmaps-and-infrastructure.md`) with Mermaid polyglot platform mindmaps, end-to-end sequence diagrams, the 4-tier Distributed Database Mesh scaling ladder (OLTP MySQL 8.4/ProxySQL + PostgreSQL `pgvector` + Debezium CDC + ClickHouse/DuckDB OLAP + cell sharding), capacity/SLO math, Kubernetes `PodDisruptionBudget` & `HorizontalPodAutoscaler`, W3C `traceparent` OpenTelemetry propagation, and multi-region RPO/RTO DR; cross-linked in `skills/laravel-database-architecture/SKILL.md`.
+- **5 Specialized Engineering Role Subagents (`agents/`)**:
+  - Added `agents/polyglot-systems-architect.md`, `agents/ai-ml-platform-engineer.md`, and `agents/staff-qa-sre-engineer.md` alongside `agents/laravel-architect.md` and `agents/laravel-security-auditor.md`.
+- **GitHub All-Loop Systems & Live SHA-Pinned Loop Workflows**:
+  - Added Skill #35 (`skills/github-loop-workflows/SKILL.md`), Master Guide #32 (`docs/architecture/github-loop-systems-and-workflows.md`), and 2 new live SHA-pinned workflows: `.github/workflows/scheduled-audit-loop.yml` (weekly self-healing health audit with deduplicated issue auto-open/auto-close) and `.github/workflows/pr-triage-loop.yml` (fork-safe automated PR size/area labeling and idempotent summary comment).
+  - Upgraded `rules/AGENTS.md` with Rules #27–#29 (**29 Always-On Rules**), upgraded `scripts/validate-plugin.mjs` to enforce 5-agent README coverage and 40-char SHA pinning + top-level `permissions:` across all `.github/workflows/*.yml`, and updated `plugin.json` (`4.0.0`) and `README.md`.
+
+### Hardened (CodeRabbit CLI Review Findings Resolved — 11/11)
+- Added `'typesafe' => ['driver' => 'typesafe', 'key' => env('TYPESAFE_API_KEY')]` to `config/ai.php` in `docs/architecture/ai-sdk-and-llm-integration.md`.
+- Updated `TrackTenantTokenBudget` middleware in `docs/architecture/ai-sdk-and-llm-integration.md` to use the exact `laravel/ai` `PendingStep` + `$next($step)->then(fn (StepResponse $response) => ...)` contract.
+- Made `RefundInvoiceTool::handle()` verify tenant invoice ownership and dispatch `ProcessInvoiceRefundJob::dispatch(...)` before returning `status: queued`.
+- Replaced unsupported `threshold:` named argument with verified Laravel 13 `minSimilarity:` on `whereVectorSimilarTo()` in `docs/architecture/ai-sdk-and-llm-integration.md` and `skills/pest-testing/SKILL.md`.
+- Updated `Classification::of($ticketBody)` in `skills/laravel-ai-sdk/SKILL.md` to add a `Laravel\Ai\Classification\Boolean` question and call `->classify()` (instead of non-existent `->generate()`).
+- Clarified across `skills/laravel-ai-sdk/SKILL.md`, `docs/architecture/ai-sdk-and-llm-integration.md`, and `rules/AGENTS.md` that `<user_input>` XML tagging is a defense-in-depth mitigation (not a security boundary) and that callers MUST explicitly verify `conversationBelongsTo()` + tenant ownership before calling `RemembersConversations::continue()`.
+- Clarified in `docs/architecture/system-design-mindmaps-and-infrastructure.md` that different Redis `maxmemory-policy` workloads (`allkeys-lru` vs `volatile-ttl` vs `noeviction`) require separate Redis instances or clusters (DB 0 on Redis Cluster), not logical DB numbers on a single instance.
+- Added Node 24 Vite frontend build stages copying `/app/public` to both `laravel-for-go-and-modern-go.md` and `laravel-for-rust-and-modern-rust.md` Dockerfiles, and fixed the Rust release build target to match the scaffold's executable binary name (`laravel-rust-skeleton`).
+
+---
+
+## [3.4.0] - 2026-12-06
+
+### Added
+- **Complete Pest 4 / Pest 3 Full-Stack Testing & Defensive Security Verification Overhaul**:
+  - Overhauled `skills/pest-testing/SKILL.md` into a 16-pillar testing encyclopedia covering `tests/Pest.php` strict defaults (`LazilyRefreshDatabase`, `Model::preventLazyLoading()`, `Model::preventSilentlyDiscardingAttributes()`, `Http::preventStrayRequests()`), PHP 8.5+/8.6+ Unit/DTO/Property-Hook tests, RFC 7807 & `Idempotency-Key` Feature/API tests, **Pest Arch Presets** (`arch()->preset()->php()/security()/laravel()`), First-Party Fakes (`Process::fake()`, `Agent::fake()->preventStrayPrompts()`, `Http`, `Event`, `Queue`, `Storage`), **Inertia.js v3** (`loadDeferredProps()`, `assertInertiaFlash()`, `hasFlash()`) & **Livewire v3/v4** (`#[Locked]` immutability, `wire:stream`) & Blade tests, **Native Pest v4 Playwright Browser Testing** (`visit()`, `on()->mobile()`, `inDarkMode()`, `assertNoSmoke()`, `assertNoJavaScriptErrors()`, `assertNoConsoleLogs()`, `assertScreenshotMatches()`), `expectsDatabaseQueryCount()` N+1 query budgets, **Built-in Pest Mutation Testing** (`covers()`, `mutates()`, `--mutate --parallel --covered-only --min=80`), **Stressless Local/Staging Load Testing** (`stress()`, `$requests->failed->count`, `med`, `p95`), `--type-coverage --min=100`, and sharded CI pipelines (`--shard=1/4`).
+  - Added new Defensive Security Testing Master Runbook `docs/testing/security-testing-and-verification.md` covering a 6-stage authorized OWASP ASVS L2 self-verification pipeline: automated route surface & middleware inventory (`artisan route:list --json` + Pest `RouteSurfaceTest`), SAST/Arch/SCA gates (`laravel-security-scan.mjs`, `composer audit --abandoned=fail`, `npm audit`, `gitleaks`), complete 19-point + TLS + Fintech + AI verification matrix, Pest v4 Browser security checks, local/staging rate-limit load checks, and a ready-to-drop Laravel 13 GitHub Actions quality & security gate workflow.
+  - Expanded `skills/laravel-security-guard/references/pest-security-tests.md` to cover all **19/19** vulnerability classes + TLS + Livewire `#[Locked]` + Fintech HMAC/replay ($\pm 300\text{s}$) + Session Fixation regeneration + `Process::fake()` array-arg verification + `finfo` spoofed upload rejection + Monolog secret redaction + AI `<user_input>` boundary verification + `arch()->preset()->security()`.
+  - Upgraded `docs/testing/assertions.md` (adding `AssertableJson`, RFC 7807, Security Headers, Inertia v3, Livewire, Pest v4 Browser, Stressless, `Process::fake()`, and `Agent::fake()` assertions) and `docs/testing/database-testing.md` (adding `expectsDatabaseQueryCount()`, `Model::preventLazyLoading()`, `DB::afterCommit()`, MySQL 8.4 soft-delete uniqueness & tenant isolation, Keyset cursor pagination determinism, and `MassPrunable` pruning tests).
+  - Upgraded **Laravel 13 `PreventRequestForgery` CSRF Guard & Scanner**: updated `scripts/pre-write-guard.mjs` (`#3 CSRF Bypass`), `skills/laravel-security-guard/scripts/laravel-security-scan.mjs` (`CSRF-001` & `CSRF-002`), and `scripts/validate-plugin.mjs` smoke tests to detect wildcard CSRF exemptions in Laravel 13's `preventRequestForgery(except: ['*'])` and `PreventRequestForgery.php` alongside `validateCsrfTokens` / `VerifyCsrfToken.php`.
+  - Synced `rules/AGENTS.md` (Sections 11 & 13), `agents/laravel-architect.md` (Section 10), `agents/laravel-security-auditor.md`, `plugin.json` (`3.4.0`), and `README.md`.
+
+### Fixed
+- Replaced invalid `$this->withoutMiddleware([])` CSRF test pattern in `skills/laravel-security-guard/references/pest-security-tests.md` (Laravel skips CSRF during `runningUnitTests()`) with route middleware verification (`PreventRequestForgery::class`) plus direct `PreventRequestForgery` `TokenMismatchException` / cross-site `Sec-Fetch-Site` testing.
+- Fixed section numbering (missing Section 7), replaced hardcoded absolute `file:///` links with portable relative links, and added explicit top-level `use` imports across `skills/pest-testing/SKILL.md`.
+
+### Hardened (CodeRabbit CLI Review Findings Resolved — 10/10)
+- Updated `Agent::assertPrompted(...)` callbacks across `docs/testing/assertions.md`, `skills/pest-testing/SKILL.md`, and `skills/laravel-security-guard/references/pest-security-tests.md` to accept `Laravel\Ai\Prompts\AgentPrompt` and use `$prompt->contains(...)`.
+- Resolved route middleware groups via `app('router')->gatherRouteMiddleware($route)` before asserting `PreventRequestForgery::class` in `pest-security-tests.md`, `pest-testing/SKILL.md`, and `docs/testing/security-testing-and-verification.md`.
+- Updated `docs/testing/assertions.md` to fake both `SendEmailJob` and `DeleteAccountJob` when asserting `Queue::assertNotPushed(DeleteAccountJob::class)`.
+- Updated `docs/testing/database-testing.md` to hydrate a multi-record collection for `LazyLoadingViolationException` testing (avoiding recently-created model exemption) and wrapped duplicate-insert tests in a nested `DB::transaction()` savepoint so PostgreSQL does not abort the outer `LazilyRefreshDatabase` transaction.
+- Hardened `skills/laravel-security-guard/references/pest-security-tests.md` to pass `HTTP_STRIPE_SIGNATURE` and `CONTENT_TYPE` via `call()`'s `$server` argument (preserving raw webhook bytes) and reuse the pre-login session cookie via `withCookie(session()->getName(), $oldSessionId)` when verifying session fixation protection.
+- Separated the DB-writing `CreateOrderAction` test (`tests/Feature/Orders/CreateOrderActionTest.php`) from the pure in-memory property-hook test (`tests/Unit/Models/ArticleReadingMinutesTest.php`) in `skills/pest-testing/SKILL.md`.
+- Required both `SQLI-001` and `CSRF-001` explicitly in `scripts/validate-plugin.mjs` scanner smoke tests.
 
 ---
 
@@ -126,3 +201,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [2.14.0] - 2026-11-18
 - Added `laravel-payment-gateways` skill, Master Guide, and Rule Section 22 covering Top 10 payment gateways (Stripe, bKash Tokenized Checkout, Binance Pay Crypto, PayPal, Razorpay, Paddle, Mollie, Adyen, Square, SSLCommerz).
+
+---
+
+[4.1.0]: https://github.com/shamimwhois/laravel-13-plugin/compare/v3.3.0...v4.1.0
+[3.3.0]: https://github.com/shamimwhois/laravel-13-plugin/compare/v3.2.0...v3.3.0
+[3.2.0]: https://github.com/shamimwhois/laravel-13-plugin/compare/v3.1.0...v3.2.0
+[3.1.0]: https://github.com/shamimwhois/laravel-13-plugin/compare/v3.0.0...v3.1.0
+[3.0.0]: https://github.com/shamimwhois/laravel-13-plugin/releases/tag/v3.0.0

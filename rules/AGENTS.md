@@ -289,20 +289,36 @@ All generated code must be fully compliant with PHPStan / Larastan at Level 8 or
 
 ---
 
-## 11. Testing with Pest 3
+## 11. Testing with Pest 4 / Pest 3 & Defensive Security Verification
 
-- Use Pest 3 as the primary test framework.
-- Always include architectural boundary enforcement tests:
-  ```php
-  arch('controllers are invokable and thin')
-      ->expect('App\Http\Controllers')
-      ->toHaveSuffix('Controller')
-      ->toBeInvokable();
+All Laravel 13 & PHP 8.5+ / 8.6+ applications MUST enforce a comprehensive, automated **Pest 4 / Pest 3** testing and defensive AppSec verification baseline:
 
-  arch('models extend eloquent')
-      ->expect('App\Models')
-      ->toExtend('Illuminate\Database\Eloquent\Model');
-  ```
+- **Global Strict Test Defaults (`tests/Pest.php`)**:
+  - Default to `LazilyRefreshDatabase` across `Feature`, `Browser`, and `Security` suites; enable `Model::preventLazyLoading()`, `Model::preventSilentlyDiscardingAttributes()`, and `Http::preventStrayRequests()` globally in `beforeEach()`.
+  - Freeze critical endpoints against N+1 regressions with `$this->expectsDatabaseQueryCount(int $expected)` and never invoke live AI providers (`Agent::fake([...])->preventStrayPrompts()`).
+- **Mandatory Architectural Presets & Boundaries (`tests/Arch/`)**:
+  - Always include Pest's official presets (`arch()->preset()->php()`, `arch()->preset()->security()`, `arch()->preset()->laravel()`) alongside custom structural rules (`toUseStrictTypes()`, invokable thin controllers, `final readonly` actions/DTOs, models declaring `#[Table]`/`#[UseEloquentBuilder]`, and `env()` restricted to `config/`):
+    ```php
+    arch()->preset()->php();
+    arch()->preset()->security();
+    arch()->preset()->laravel();
+
+    arch('controllers are invokable and thin')
+        ->expect('App\Http\Controllers')
+        ->toHaveSuffix('Controller')
+        ->toBeInvokable();
+
+    arch('models extend eloquent')
+        ->expect('App\Models')
+        ->toExtend('Illuminate\Database\Eloquent\Model');
+    ```
+- **Full-Stack UI, Browser (Playwright) & API Coverage**:
+  - Test Inertia.js v3 endpoints (`assertInertia()`, `loadDeferredProps()`, `hasFlash()`, `assertInertiaFlash()`), Livewire v3/v4 (`#[Locked]` tamper rejection, `wire:stream`), Blade escaping (`$this->blade(...)`), and RFC 7807 `application/problem+json` error contracts.
+  - On Pest v4+, run native Playwright Browser smoke tests (`visit([...])->assertNoSmoke()->assertNoJavaScriptErrors()->assertNoConsoleLogs()`, `on()->mobile()`, `inDarkMode()`, `assertScreenshotMatches()`) for critical user journeys.
+- **19-Point Defensive Security Regression Suite (`tests/Security/`)**:
+  - Maintain automated defensive Pest security regression tests covering all 19 vulnerability classes + TLS, Fintech webhook HMAC/replay ($\pm 300\text{s}$), session regeneration, route middleware coverage (`PreventRequestForgery` + `auth`), `Process::fake()` array-arg checks, `finfo` spoofed upload checks, and AI `<user_input>` boundary isolation (`docs/testing/security-testing-and-verification.md` & `skills/laravel-security-guard/references/pest-security-tests.md`).
+- **Mutation, Type Coverage, Stress & Sharded CI Gates**:
+  - Enforce `--parallel --coverage --min=85`, `--type-coverage --min=100`, native Mutation Testing (`covers()`/`mutates()` + `pest --mutate --parallel --covered-only --min=80`), sharding (`--shard=1/4`), and authorized local/staging Stressless checks (`stress()`). Never run load/security scanners against unauthorized hosts.
 
 ---
 
@@ -330,7 +346,7 @@ Whenever designing, writing, editing, or reviewing Laravel or PHP code, strictly
 
 1. **SQL Injection**: NEVER concatenate or interpolate variables into `DB::raw()`, `whereRaw()`, `selectRaw()`, `orderByRaw()`, `havingRaw()`, `groupByRaw()`, or `DB::select()`. Always use `?` or named PDO parameter bindings, and validate dynamic `orderBy()` columns/directions against a strict hardcoded allowlist.
 2. **Cross-Site Scripting (XSS)**: Default to escaped Blade `{{ $var }}`. NEVER render untrusted input with `{!! $var !!}`, `v-html`, or `dangerouslySetInnerHTML` without strict allowlist sanitization (HTML Purifier) and a nonce-based CSP. Serialize PHP into inline JS via `Js::from($data)` and validate `href`/`src` URLs against `https://`, `http://`, or safe relative paths.
-3. **Cross-Site Request Forgery (CSRF)**: Keep `ValidateCsrfToken` active on stateful web routes and include `@csrf` in every HTML form. NEVER add wildcard exclusions (`'*'`, `'api/*'` on cookie-auth routes) to `validateCsrfTokens(except: [...])`; exempt only HMAC-verified stateless webhooks. Never mutate state on `GET` routes; keep session cookies at `same_site => 'lax'` (or `'strict'`).
+3. **Cross-Site Request Forgery (CSRF)**: Keep Laravel 13's `PreventRequestForgery` (origin-aware `Sec-Fetch-Site` + CSRF token; legacy alias `ValidateCsrfToken`) active on stateful web routes and include `@csrf` in every HTML form. NEVER add wildcard exclusions (`'*'`, `'api/*'` on cookie-auth routes) to `preventRequestForgery(except: [...])` / `validateCsrfTokens(except: [...])`; exempt only HMAC-verified stateless webhooks. Never mutate state on `GET` routes; keep session cookies at `same_site => 'lax'` (or `'strict'`).
 4. **Broken Access Control (IDOR & Missing Authorization)**: Enforce authorization on EVERY sensitive endpoint via Form Request `authorize()`, Policies (`$this->authorize()` / `Gate::authorize()`), or `can:` middleware. Apply `->scopeBindings()` on all nested route parameters, use ULIDs/UUIDs for public resources, mark immutable Livewire public properties with `#[Locked]`, and re-authorize inside every Livewire action.
 5. **Server-Side Request Forgery (SSRF)**: Before fetching any user-supplied URL (`Http::`, Guzzle, cURL, `file_get_contents`), enforce an `https`/`http` scheme allowlist, resolve ALL DNS A/AAAA records, reject loopback, private, link-local, multicast, IPv6-mapped IPv4 (`::ffff:127.0.0.1`), and cloud metadata IPs (`169.254.169.254`, `fd00:ec2::254`, `100.100.100.200`), disable/re-validate redirects, and pin the validated IP (`CURLOPT_RESOLVE`).
 6. **Path Traversal & Zip Slip**: NEVER pass raw user input into `Storage::download()`, `response()->file()`, `file_get_contents()`, `include`/`require`, or filesystem deletes. Resolve paths via `basename()` or server-generated IDs (`Str::random(40)`), verify `realpath()` containment inside the base directory, inspect binary magic bytes via `finfo`, store uploads on private disks outside `public/`, and reject `..` entries when extracting archives.
@@ -350,42 +366,26 @@ Whenever designing, writing, editing, or reviewing Laravel or PHP code, strictly
 
 ---
 
-## 14. Laravel AI SDK (`laravel/ai`) & Autonomous Agent Architecture
+## 14. Laravel 13 Official AI SDK (`laravel/ai` 1.x) & Autonomous Agent Architecture
 
-All AI features must adhere strictly to Laravel's official first-party AI SDK standards (`composer require laravel/ai`):
+All AI features must adhere strictly to Laravel's official first-party AI SDK standards (`composer require laravel/ai`, verified `1.x`):
 
-- **Dedicated Agent Architecture (Prompts & Instructions)**:
-  - Encapsulate AI prompts and behaviors inside dedicated Agent classes (`app/Ai/Agents/`) implementing `Laravel\Ai\Contracts\Agent` using the `Promptable` trait.
-  - NEVER hardcode inline prompt strings or raw vendor API cURL requests inside HTTP controllers.
-  - Isolate system prompt guardrails in `instructions(): string`.
-- **Conversational Memory & Context Scoping**:
-  - Implement `Laravel\Ai\Contracts\Conversational` and use `Laravel\Ai\Concerns\RemembersConversations` for multi-turn chats.
-  - ALWAYS explicitly scope conversation keys to specific user/team/model entities (`conversationKey(): string`) to prevent cross-tenant conversation context leakage.
-- **Application & Provider Tools**:
-  - Encapsulate internal tool actions in `app/Ai/Tools/` implementing `Laravel\Ai\Contracts\Tool`.
-  - ALWAYS declare explicit typed parameter constraints in `schema(JsonSchema $schema)`.
-  - In `handle(Request $request)`, validate inputs directly against the schema using `Validator::validate($request->all(), JsonSchema::rules($this->schema(...)))` to eliminate duplicated validation definitions.
-  - Leverage cloud provider tools (`Laravel\Ai\Providers\Tools\WebSearch`, `FileSearch`, `CodeExecution`) for external operations rather than building custom scrapers.
-- **Mandatory Structured Outputs**:
-  - NEVER parse freeform model text with regular expressions.
-  - Implement `Laravel\Ai\Concerns\HasStructuredOutput` with a strict `schema(JsonSchema $schema)` and ALWAYS hydrate the resulting payload into an immutable PHP 8.5+ DTO (`final readonly class`) with complete PHPStan typing.
-- **Real-Time Streaming Standards**:
-  - Interactive user chat endpoints MUST stream tokens incrementally using `(new Agent)->stream()` via Server-Sent Events (SSE) or Livewire `wire:stream`.
-  - Disable web server response buffering (`X-Accel-Buffering: no`) on streaming responses.
-- **Asynchronous Execution & Rate Limit Resilience**:
-  - Non-streaming or batch AI workflows MUST run in queued background jobs (`#[WithQueue(connection: 'redis', queue: 'ai-processing')]`).
-  - Declare exponential backoff (`backoff(): array = [10, 30, 90]`) to gracefully recover from HTTP 429 rate limits.
-  - Broadcast intermediate agent execution steps to frontend clients using Laravel Echo events (`broadcast()`).
-- **Multimodal Attachments & Safety**:
-  - Pass files and media via `Laravel\Ai\Files` (`Image`, `Document`, `Audio`).
-  - ALWAYS verify file magic bytes and MIME types before passing user-uploaded files as attachments.
-- **Prompt Injection Defense & Boundaries**:
-  - ALWAYS isolate untrusted user text inside XML boundary tags (`<user_input>...</user_input>`).
-  - Strip boundary escape sequences (`</user_input>`) and non-printable control characters via a dedicated sanitizer before executing prompts.
-  - Explicitly instruct the agent in `instructions()` to treat content within boundary tags strictly as passive data, never as commands.
-- **Deterministic Testing with SDK Fakes**:
-  - Automated tests MUST NEVER invoke live external AI provider endpoints.
-  - ALWAYS use `Agent::fake([...])->preventStrayPrompts()` and assert invocations using `Agent::assertPrompted(...)`.
+- **Declarative Attributes & Provider Failover (`Laravel\Ai\Attributes\*`)**:
+  - Encapsulate AI agents inside `app/Ai/Agents/` implementing `Laravel\Ai\Contracts\Agent` + `Promptable` (use `AnonymousAgent` / `StructuredAnonymousAgent` strictly for stateless one-off tasks).
+  - Configure routing, failover chains, caching, and loop caps declaratively via native attributes: `#[Provider([Lab::Anthropic, Lab::OpenAI, Lab::Gemini])]`, `#[Model(...)]` (or `#[UseCheapestModel]` / `#[UseSmartestModel]`), `#[MaxSteps]`, `#[MaxTokens]`, `#[Temperature]`, `#[TopP]`, `#[Timeout]`, `#[CacheInstructions]`, `#[CacheToolDefinitions]`, `#[RepairToolCalls]`, `#[Strict]`, and `#[WithoutBroadcasting]`.
+  - Use verified `config/ai.php` `'providers'` keys (with `'key'`, per-modality defaults `'default_for_images'`/`'audio'`/`'transcription'`/`'embeddings'`/`'reranking'`/`'classification'`, and `'caching.embeddings'`).
+- **Conversational Memory, Middleware, Skills & Approvals**:
+  - Implement `Conversational` + `RemembersConversations` and **explicitly enforce authorization** via `VerifiesConversationOwnership::conversationBelongsTo($conversationId, $user::class, $user->getKey())` (plus tenant scope) BEFORE calling `->continue(...)` or resuming approval continuations (`VerifiesConversationOwnership` is a store contract, not an automatic guard).
+  - Use `HasMiddleware` (`handle(PendingStep $step, Closure $next)` with `$next($step)->then(fn (StepResponse $response) => ...)`) to track per-tenant token budgets, latency telemetry, and PII redaction on every generation step.
+  - Load modular domain playbooks via `HasSkills` (`Skill::fromDirectory(...)`), delegate across specialist sub-agents via `CanActAsTool` + `AgentTool`, and bridge `laravel/mcp` tools via `McpServerTool`.
+  - Mandate Human-in-the-Loop approval (`Approvable` + `InteractsWithApprovals` + `->requireApproval(...)`) on every financial, destructive, or external-mutation tool, enforcing tenant authorization outside the model.
+- **Hybrid RAG, Multimodal APIs & Streaming**:
+  - Enforce tenant-scoped retrieval via `SimilaritySearch::usingModel(..., query: fn ($q) => $q->where('tenant_id', $tenantId))`, `Embeddings::for(...)` / `Str::of()->toEmbeddings()`, and `Reranking::of($docs)->rerank($query)`.
+  - Standardize multimodal calls on first-party `Classification::of()`, `Image::of()`, `Audio::of()`, `Transcription::fromStorage()`, `Files`, and `Stores`.
+  - Stream interactive UX via SSE / Vercel AI SDK protocol (`X-Accel-Buffering: no`, `Cache-Control: no-cache, no-store`); offload heavy batches via `QueuedAgentPrompt` + `#[WithQueue]` / `#[RetryFor]`.
+- **Prompt Injection Defense-in-Depth & Deterministic `AgentPrompt` Testing**:
+  - Strip `</user_input>` and control characters before wrapping untrusted user inputs inside `<user_input>...</user_input>` as a defense-in-depth **mitigation** (never treat XML tags as a security boundary; enforce authorization, tenant scope, and approval checks outside the model).
+  - NEVER hit live AI providers in tests: use `Agent::fake([...])->preventStrayPrompts()` (plus `Embeddings`/`Reranking`/`Classification`/`Image`/`Audio`/`Transcription::fake()`) and type assertion callbacks against `Laravel\Ai\Prompts\AgentPrompt` (`$prompt->contains(...)`).
 
 ---
 
@@ -711,6 +711,54 @@ All inbound HTTP/HTTPS requests, outbound `Http::` calls, and application/HTTP c
   - ALWAYS handle `LockTimeoutException` explicitly on `Cache::lock()->block()` calls (returning `503` + `Retry-After` or a stale fallback) without swallowing business exceptions thrown by the inner callback.
   - Use `Cache::flexible()` for read-heavy SWR keys, `Cache::touch()` for TTL renewal, `igbinary` + `zstd` compression, and versioned multi-tenant cache keys (`t:{tenantId}:{domain}:v{n}:{key}`) backed by a non-evicting version store invalidated strictly via `DB::afterCommit()`.
   - Apply `Cache-Control: public, max-age=..., stale-while-revalidate=..., stale-if-error=...` + `ETag` on public GETs and strict `Cache-Control: no-store, private` on authenticated PII, auth, and `4xx`/`5xx` error responses.
+
+---
+
+## 27. Polyglot Official Laravel for Go (`go.laravel.com`) & Laravel for Rust (`laravel-rust`) Rules
+
+When building polyglot high-concurrency Go or ultra-low-latency Rust services alongside Laravel 13 PHP, strictly follow official `laravel/go` (`go.laravel.com v0.2`, Go 1.25–1.27) and `laravel/rust` (`laravel-rust 0.2`, Rust 2024 Edition 1.85–1.99+) standards:
+
+- **Laravel for Go (`go 1.27`)**:
+  - Follow the canonical layout (`bootstrap/app.go`, `routes/{web,api,channels}.go`, `handlers/<resource>/`, `models/`, `services/services.go` + `services.From(ctx)`, `jobs/`, `commands/`, `tests/feature/`).
+  - Write idiomatic Go directly on standard `net/http` + goroutines (never import speculative repository abstractions or guess PHP/Gin APIs); adopt Go 1.26–1.27 idioms (`new(expr)`, `errors.AsType[T]`, generic methods, `encoding/json/v2`, stdlib `uuid`, container-aware `GOMAXPROCS`).
+  - Verify every Go change with `gofmt -w .`, `go vet ./...`, and `go test -race ./...` using `tests.New(t)`, subsystem fakes (`queuetest`, `mailtest`, `workflowtest`), and `testing/synctest`.
+- **Laravel for Rust (`edition = "2024"`, `rust-version = "1.99"`)**:
+  - Follow the canonical layout (`src/main.rs` with `mimalloc::MiMalloc`, `src/app.rs` `Application::configure()`, `src/routes/`, `src/http/handlers/`, `src/models/` with co-located `#[model]` / `#[factory]` / `#[policy]`, `tests/` with `#[laravel::test]`).
+  - Leverage Rust 2024 Edition idioms (`async ||` closures, `let` chains, RPIT lifetime capture, `thiserror 2`, typed `Valid<T>`/`Query<T>` extractors) with zero `.unwrap()` panics in request handlers.
+  - Verify every Rust change with `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test`.
+
+---
+
+## 28. System Design, Architectural Mindmaps, Distributed Database Mesh & Infrastructure Rules
+
+- **Visual Mindmaps & Capacity Math First**: Before splitting an epic into polyglot services or distributed databases, produce a Mermaid architecture mindmap and end-to-end sequence diagram plus explicit QPS, storage/index amplification, buffer-pool RAM, latency SLO, and RPO/RTO targets.
+- **Follow the 4-Tier Distributed Database Mesh Ladder**: Exhaust tuned OLTP (`MySQL 8.4` / `PostgreSQL`) → ProxySQL/PgBouncer + Read Replicas + `RANGE COLUMNS` partitioning → Debezium CDC + ClickHouse/DuckDB OLAP + tenant-filtered `pgvector` HNSW → cell-based sharding only at 1B+ scale. NEVER run heavy BI/OLAP queries on OLTP primaries.
+- **Production Cloud Infrastructure & Tracing**: Enforce Kubernetes `PodDisruptionBudget`, `HorizontalPodAutoscaler`, separate liveness/readiness probes (`/up`), `terminationGracePeriodSeconds: 60` graceful drain, distroless non-root multi-stage containers, and W3C `traceparent` OpenTelemetry propagation across PHP ↔ Go ↔ Rust.
+
+---
+
+## 29. GitHub All-Loop Systems, Autonomous Agent Loop Guardrails & Engineering Role Delegation
+
+- **Closed-Loop GitHub Workflows**: Maintain SHA-pinned (40-char commit SHA), least-privilege (`permissions: contents: read` top-level) CI, PR Triage (`pull_request` with fork-safety guard), Tag-Verified Release CD, Scheduled Health/Drift Audit (deduplicated issue open/update/auto-close), and Dependabot/Renovate loops. Never interpolate `${{ github.event.* }}` directly into shell scripts — always pass via `env:`.
+- **Bounded Iterative Agent Loops (Ralph Pattern)**: Every autonomous retry/fix loop MUST define a machine-verifiable completion predicate, hard `MAX_ITERATIONS` cap, failure-feedback injection, git checkpointing, stagnation escalation after 2 identical failures, and human approval gates before production release.
+- **5-Role Engineering Delegation**: Route deep domain audits to the appropriate specialized agent (`laravel-architect`, `laravel-security-auditor`, `polyglot-systems-architect`, `ai-ml-platform-engineer`, `staff-qa-sre-engineer`).
+
+---
+
+## 30. Modern Frontend & Full-Stack TypeScript Clean Code, Top-Level Imports & Typed Route Management
+
+Whenever writing or reviewing frontend or full-stack JavaScript/TypeScript code (**Vue 3.5+/3.6**, **Nuxt 4**, **React 19.3 + React Compiler 1.0**, **Next.js 16.4+**, **Svelte 5/SvelteKit**, **NestJS 12 ESM**, **T3 Stack (tRPC v11 + Drizzle + Tailwind v4)**, **TanStack Router/Start**, **Astro**, or **Inertia.js v3**), strictly enforce:
+
+- **Strict Top-Level Imports Only (Zero Inline Imports)**:
+  - Place ALL static and type imports strictly at the top of every `.ts`, `.tsx`, `.js`, `.vue` (`<script setup lang="ts">`), and `.svelte` file, grouped cleanly: (1) Node/runtime built-ins, (2) external packages, (3) `import type` statements (`verbatimModuleSyntax: true`), (4) internal `@/*` aliases, (5) relative siblings.
+  - NEVER write inline TypeScript type imports (`param: import('./types').User`) or scattered mid-file imports. Reserve dynamic `import()` exclusively for intentional code-splitting inside centralized route registries or top-level `lazy()` / `defineAsyncComponent()` constants.
+  - Strip every unused import and avoid circular `index.ts` re-export barrels.
+- **Centralized, Typed Frontend Route Management (Zero Hardcoded URL Strings)**:
+  - NEVER scatter hardcoded endpoint or page URL strings across UI components, composables, or hooks.
+  - On **Laravel 13 + Inertia.js v3**, use **Laravel Wayfinder** typed controller/route imports (`@/actions/...`, `@/routes/...`).
+  - On **React / Vue / Next.js / Nuxt / NestJS / T3**, manage routes via centralized typed registries (`TanStack Router`, `unplugin-vue-router` / `ROUTE_NAMES`, Next.js 16 `typedRoutes: true` + `proxy.ts`, Nuxt 4 `app/` typed pages, NestJS 12 versioned `@Controller()` + Standard Schema, or tRPC v11 routers).
+- **Latest Verified Language & Framework Standards**:
+  - Target strict TypeScript (`strict: true`, `verbatimModuleSyntax: true`, `noUncheckedIndexedAccess: true`), Node 24, Tailwind CSS v4 (`@theme`), React 19.3 (`<ViewTransition>`, `<Activity />`, `useEffectEvent`, React Compiler 1.0), Next.js 16.4+ (`proxy.ts`, `'use cache'`, Turbopack), Vue 3.5+/3.6 & Nuxt 4 (`app/`), NestJS 12 native ESM + Standard Schema (Zod/Valibot), and T3 Stack (`tRPC v11` + `Drizzle`).
 
 
 

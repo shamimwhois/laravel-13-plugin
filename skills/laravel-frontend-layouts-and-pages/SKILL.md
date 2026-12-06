@@ -5,7 +5,9 @@ description: Standardized directory organization, multi-domain layouts (admin, c
 
 # Laravel 13 Frontend Layouts, Components & Pages Organization Skill
 
-This skill governs the canonical directory structure, layout boundaries, domain-driven component scoping, and page hierarchy across all frontend technologies in Laravel 13 & PHP 8.5+ / 8.6+: **Blade**, **Livewire (v3 & v4)**, and **Inertia.js v3** (**Vue 3**, **React 19+**, **Svelte 5+**).
+This skill governs the canonical directory structure, layout boundaries, domain-driven component scoping, and page hierarchy across all frontend technologies in Laravel 13 & PHP 8.5+ / 8.6+: **Blade**, **Livewire (v3 & v4)**, **Inertia.js v3** (**Vue 3.5+/3.6**, **React 19.3+**, **Svelte 5+**), and decoupled **Next.js 16 / Nuxt 4 / T3 Stack** frontends.
+
+> **Top-Level Imports & Typed Frontend Routes**: Enforce strictly top-of-file grouped imports (zero inline `import(...)` annotations) and centralized typed route registries / Laravel Wayfinder across all frontend modules — see [`skills/modern-frontend-and-fullstack-ts/SKILL.md`](../modern-frontend-and-fullstack-ts/SKILL.md).
 
 ---
 

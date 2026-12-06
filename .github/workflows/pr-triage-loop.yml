@@ -1,0 +1,156 @@
+name: PR Triage Loop
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-triage-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  triage:
+    name: Auto-Label Size, Domain Areas & Update Triage Summary
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Classify PR size, areas, and upsert idempotent triage summary
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const prNumber = context.payload.pull_request.number;
+            const marker = '<!-- pr-triage-loop -->';
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner,
+              repo,
+              pull_number: prNumber,
+              per_page: 100,
+            });
+
+            const totalChanges = files.reduce((sum, f) => sum + (f.additions || 0) + (f.deletions || 0), 0);
+            let sizeLabel = 'size/XS';
+            if (totalChanges > 1000) sizeLabel = 'size/XL';
+            else if (totalChanges > 400) sizeLabel = 'size/L';
+            else if (totalChanges > 150) sizeLabel = 'size/M';
+            else if (totalChanges > 40) sizeLabel = 'size/S';
+
+            const areaRules = [
+              ['area/ai-sdk', /(?:ai-sdk|laravel-mcp|ai-ml-platform)/i],
+              ['area/go', /(?:laravel-for-go|modern-go)/i],
+              ['area/rust', /(?:laravel-for-rust|modern-rust)/i],
+              ['area/database', /(?:database|erd|eloquent)/i],
+              ['area/security', /(?:security|pre-write-guard|hooks\.json)/i],
+              ['area/testing', /(?:pest-testing|docs\/testing\/|validate-plugin\.mjs)/i],
+              ['area/ci-cd', /^\.github\//i],
+              ['area/agents', /^agents\//i],
+              ['area/system-design', /(?:system-design|mindmaps|infrastructure)/i],
+              ['area/docs', /(?:README\.md|CHANGELOG\.md|docs\/)/i],
+            ];
+
+            const areas = new Set();
+            for (const file of files) {
+              for (const [label, regex] of areaRules) {
+                if (regex.test(file.filename)) areas.add(label);
+              }
+            }
+
+            const labelColors = {
+              'size/XS': '0E8A16',
+              'size/S': '22C55E',
+              'size/M': 'EAB308',
+              'size/L': 'F97316',
+              'size/XL': 'EF4444',
+              'area/ai-sdk': '2563EB',
+              'area/go': '06B6D4',
+              'area/rust': 'EA580C',
+              'area/database': 'D97706',
+              'area/security': '10B981',
+              'area/testing': '9333EA',
+              'area/ci-cd': '475569',
+              'area/agents': '6366F1',
+              'area/system-design': '0EA5E9',
+              'area/docs': '64748B',
+            };
+
+            const desiredLabels = [sizeLabel, ...Array.from(areas).sort()];
+
+            for (const name of desiredLabels) {
+              try {
+                await github.rest.issues.createLabel({
+                  owner,
+                  repo,
+                  name,
+                  color: labelColors[name] || '334155',
+                });
+              } catch (err) {
+                if (err.status !== 422) throw err;
+              }
+            }
+
+            const currentLabels = (context.payload.pull_request.labels || []).map((l) => l.name);
+            for (const existing of currentLabels) {
+              if (existing.startsWith('size/') && existing !== sizeLabel) {
+                try {
+                  await github.rest.issues.removeLabel({ owner, repo, issue_number: prNumber, name: existing });
+                } catch (err) {
+                  if (err.status !== 404) throw err;
+                }
+              }
+            }
+
+            await github.rest.issues.addLabels({
+              owner,
+              repo,
+              issue_number: prNumber,
+              labels: desiredLabels,
+            });
+
+            const body = [
+              marker,
+              '### Automated PR Triage Loop Summary',
+              '',
+              `- **Size**: \`${sizeLabel}\` (${files.length} files, ${totalChanges} changed lines)`,
+              `- **Detected Areas**: ${areas.size > 0 ? Array.from(areas).sort().map((a) => `\`${a}\``).join(', ') : '`general`'}`,
+              '- **Automated Loop Gates**:',
+              '  - `CI` (`node scripts/validate-plugin.mjs` — manifests, SemVer parity, links, fences, PHP hygiene & security smoke tests)',
+              '  - CodeRabbit Review',
+            ].join('\n');
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: prNumber,
+              per_page: 100,
+            });
+            const existingComment = comments.find(
+              (c) => typeof c.body === 'string' && c.body.includes(marker)
+            );
+
+            if (existingComment) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existingComment.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: prNumber,
+                body,
+              });
+            }

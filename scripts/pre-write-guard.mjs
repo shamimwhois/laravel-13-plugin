@@ -108,8 +108,8 @@ const GUARD_RULES = [
   },
   {
     name: '#3 CSRF Bypass',
-    files: /(?:bootstrap\/app\.php|VerifyCsrfToken\.php)$/i,
-    pattern: /(?:validateCsrfTokens\s*\(\s*except\s*:\s*\[[^\]]*['"]\*['"]|\$except\s*=\s*\[[^\]]*['"]\*['"])/s,
+    files: /(?:bootstrap\/app\.php|(?:VerifyCsrfToken|ValidateCsrfToken|PreventRequestForgery)\.php)$/i,
+    pattern: /(?:(?:validateCsrfTokens|preventRequestForgery)\s*\(\s*except\s*:\s*\[[^\]]*['"]\*['"]|\$except\s*=\s*\[[^\]]*['"]\*['"])/s,
     advice: 'Never disable CSRF globally with "*"; exempt only HMAC-verified stateless webhooks.',
   },
   {

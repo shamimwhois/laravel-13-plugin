@@ -95,10 +95,10 @@ for (const dir of skillDirs) {
   }
 }
 
-// 4. Validate agents exist
+// 4. Validate agents exist & are linked in README.md
 const agentsDir = path.join(ROOT, 'agents');
 const agentFiles = fs.readdirSync(agentsDir).filter((f) => f.endsWith('.md')).sort();
-assert(agentFiles.length >= 2, `Expected at least 2 agents, found ${agentFiles.length}`);
+assert(agentFiles.length >= 5, `Expected at least 5 engineering role agents, found ${agentFiles.length}`);
 
 // 5. Walk all markdown files and verify fences, links, PHP inline-backslash hygiene, and Mermaid ERDs
 const mdFiles = [];
@@ -114,6 +114,26 @@ walkMarkdown(ROOT);
 
 let relativeLinksChecked = 0;
 let mermaidErDiagrams = 0;
+
+// Inline TS import() type detector: matches direct annotations, compound generic types,
+// type aliases, and `typeof import(...)` while permitting runtime code-splitting `import('./Page')`.
+const INLINE_TS_IMPORT_TYPE_RE =
+  /(?:\btypeof\s+import\s*\(\s*['"][^'"]+['"]\s*\)|\bimport\s*\(\s*['"][^'"]+['"]\s*\)\s*\.\s*[A-Za-z_$])/;
+
+function hasInlineTsImportType(line) {
+  if (/^\s*(\/\/|\/\*|\*)/.test(line)) return false;
+  return INLINE_TS_IMPORT_TYPE_RE.test(line);
+}
+
+// Self-test inline TS import type detector (catches inline types, allows runtime lazy imports)
+assert(hasInlineTsImportType("const u: import('./types').User = x;"), 'TS detector missed direct annotation');
+assert(hasInlineTsImportType("function load(): Promise<import('./types').User>"), 'TS detector missed nested generic type');
+assert(hasInlineTsImportType("type User = import('./types').User;"), 'TS detector missed type alias');
+assert(hasInlineTsImportType("type Store = ReturnType<typeof import('./store').useAuth>;"), 'TS detector missed typeof import()');
+assert(
+  !hasInlineTsImportType("const Page = lazy(() => compact ? import('./Compact') : import('./Full'));"),
+  'TS detector falsely rejected runtime conditional dynamic import()'
+);
 
 for (const file of mdFiles) {
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
@@ -146,6 +166,12 @@ for (const file of mdFiles) {
       }
     }
 
+    if (inFence && ['ts', 'tsx', 'js', 'jsx', 'vue', 'svelte'].includes(fenceLang)) {
+      if (hasInlineTsImportType(line)) {
+        errors.push(`Inline TypeScript import() type annotation in ${rel}:${i + 1}: ${line.trim()}`);
+      }
+    }
+
     if (inFence && fenceLang === 'mermaid' && /^\s*erDiagram\b/.test(line)) {
       mermaidErDiagrams++;
     }
@@ -155,7 +181,7 @@ for (const file of mdFiles) {
     errors.push(`Unbalanced markdown code fence in ${rel}`);
   }
 
-  const stripped = txt.replace(/```[\s\S]*?```/g, '');
+  const stripped = txt.replace(/```[\s\S]*?```/g, '').replace(/`[^`\r\n]+`/g, '');
   const linkRe = /!?\[[^\]]*\]\(([^)]+)\)/g;
   let match;
   while ((match = linkRe.exec(stripped)) !== null) {
@@ -220,8 +246,43 @@ for (const guide of archGuides) {
   assert(readme.includes(`docs/architecture/${guide}`), `Architecture guide not linked in README.md: ${guide}`);
 }
 
+const testingGuides = fs
+  .readdirSync(path.join(ROOT, 'docs', 'testing'))
+  .filter((f) => f.endsWith('.md'))
+  .sort();
+
+for (const guide of testingGuides) {
+  assert(readme.includes(`docs/testing/${guide}`), `Testing guide not linked in README.md: ${guide}`);
+}
+
 for (const dir of skillDirs) {
   assert(readme.includes(`skills/${dir}/SKILL.md`), `Skill not linked in README.md: skills/${dir}/SKILL.md`);
+}
+
+for (const agentFile of agentFiles) {
+  assert(readme.includes(`agents/${agentFile}`), `Agent not linked in README.md: agents/${agentFile}`);
+}
+
+// 6b. Validate GitHub Actions workflows enforce full 40-char SHA pinning & top-level permissions
+const workflowsDir = path.join(ROOT, '.github', 'workflows');
+const workflowFiles = fs.existsSync(workflowsDir)
+  ? fs.readdirSync(workflowsDir).filter((f) => f.endsWith('.yml') || f.endsWith('.yaml')).sort()
+  : [];
+assert(workflowFiles.length >= 4, `Expected at least 4 GitHub loop workflows, found ${workflowFiles.length}`);
+
+for (const wf of workflowFiles) {
+  const wfText = fs.readFileSync(path.join(workflowsDir, wf), 'utf8');
+  assert(/^permissions:\s*$/m.test(wfText), `Workflow .github/workflows/${wf} must declare explicit top-level permissions`);
+  const usesRe = /^\s*-?\s*uses:\s*([^\s#]+)/gm;
+  let um;
+  while ((um = usesRe.exec(wfText)) !== null) {
+    const ref = um[1].trim();
+    if (ref.startsWith('./')) continue;
+    assert(
+      /^[^@]+@[0-9a-f]{40}$/i.test(ref),
+      `Workflow .github/workflows/${wf} must SHA-pin action (40-hex SHA), got: ${ref}`
+    );
+  }
 }
 
 // 7. Syntax-check all bundled .mjs scripts
@@ -292,6 +353,16 @@ try {
     `pre-write-guard allowed tests/../app traversal bypass: ${JSON.stringify(traversalRes)}`
   );
 
+  // 8b-2. Must flag Laravel 13 preventRequestForgery(except: ['*']) wildcard CSRF bypass
+  const csrfL13Res = runGuard(
+    'bootstrap/app.php',
+    "<?php\n\$middleware->preventRequestForgery(except: ['*']);\n"
+  );
+  assert(
+    csrfL13Res?.decision === 'ask' && String(csrfL13Res.reason).includes('#3 CSRF Bypass'),
+    `pre-write-guard failed to flag Laravel 13 preventRequestForgery wildcard: ${JSON.stringify(csrfL13Res)}`
+  );
+
   // 8c. Must allow clean parameterized PHP
   const safeRes = runGuard(
     'app/Http/Controllers/SafeController.php',
@@ -299,12 +370,19 @@ try {
   );
   assert(safeRes?.decision === 'allow', `pre-write-guard false-positived on clean PHP: ${JSON.stringify(safeRes)}`);
 
-  // 8d. Static scanner smoke test (vulnerable fixture)
+  // 8d. Static scanner smoke test (vulnerable fixture: SQLi + Laravel 13 wildcard CSRF bypass)
   const vulnDir = path.join(tmpDir, 'vuln-app', 'app', 'Http', 'Controllers');
+  const vulnBootstrapDir = path.join(tmpDir, 'vuln-app', 'bootstrap');
   fs.mkdirSync(vulnDir, { recursive: true });
+  fs.mkdirSync(vulnBootstrapDir, { recursive: true });
   fs.writeFileSync(
     path.join(vulnDir, 'UnsafeController.php'),
     '<?php\nDB::raw("SELECT * FROM users WHERE email = $email");\n',
+    'utf8'
+  );
+  fs.writeFileSync(
+    path.join(vulnBootstrapDir, 'app.php'),
+    "<?php\n\$middleware->preventRequestForgery(except: ['*']);\n",
     'utf8'
   );
   const vulnScan = spawnSync(process.execPath, [scannerScript, path.join(tmpDir, 'vuln-app'), '--json'], {
@@ -313,9 +391,13 @@ try {
   assert(vulnScan.status === 0, `laravel-security-scan failed on vuln fixture: ${vulnScan.stderr}`);
   try {
     const parsed = JSON.parse(vulnScan.stdout);
+    const ruleIds = Array.isArray(parsed.findings) ? parsed.findings.map((f) => f.ruleId) : [];
     assert(
-      Array.isArray(parsed.findings) && parsed.findings.length >= 1,
-      `laravel-security-scan found 0 findings on intentionally vulnerable fixture`
+      Array.isArray(parsed.findings) &&
+        parsed.findings.length >= 2 &&
+        ruleIds.includes('SQLI-001') &&
+        ruleIds.includes('CSRF-001'),
+      `laravel-security-scan expected SQLI-001 + CSRF-001 findings on vulnerable fixture, got: ${JSON.stringify(ruleIds)}`
     );
   } catch (err) {
     errors.push(`laravel-security-scan returned invalid JSON on vuln fixture: ${err.message}`);
@@ -344,11 +426,13 @@ const summary = {
   skills: skillDirs.length,
   agents: agentFiles.length,
   archGuides: archGuides.length,
+  testingGuides: testingGuides.length,
   mdFiles: mdFiles.length,
   relativeLinksChecked,
   readmeAnchorsChecked,
   mermaidErDiagrams,
   mjsScriptsChecked: mjsScripts.length,
+  workflowsChecked: workflowFiles.length,
   securitySmokeTests:
     errors.length === smokeStartErrors ? 'passed (PreToolUse guard + 19-point scanner)' : 'failed',
   errors,
