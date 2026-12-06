@@ -48,16 +48,18 @@ jobs:
             else if (totalChanges > 40) sizeLabel = 'size/S';
 
             const areaRules = [
+              ['area/cross-ide-packaging', /^(?:package\.json|skills-catalog\.json|index\.js|AGENTS\.md|GEMINI\.md|gemini-extension\.json|bin\/|\.(?:claude|cursor|codex)-plugin\/|\.cursor\/|\.opencode\/)/i],
+              ['area/frontend-ts', /(?:modern-frontend|inertia|livewire|blade|frontend)/i],
               ['area/ai-sdk', /(?:ai-sdk|laravel-mcp|ai-ml-platform)/i],
               ['area/go', /(?:laravel-for-go|modern-go)/i],
               ['area/rust', /(?:laravel-for-rust|modern-rust)/i],
               ['area/database', /(?:database|erd|eloquent)/i],
-              ['area/security', /(?:security|pre-write-guard|hooks\.json)/i],
+              ['area/security', /(?:security|pre-write-guard|hooks\.json|SECURITY\.md)/i],
               ['area/testing', /(?:pest-testing|docs\/testing\/|validate-plugin\.mjs)/i],
               ['area/ci-cd', /^\.github\//i],
               ['area/agents', /^agents\//i],
               ['area/system-design', /(?:system-design|mindmaps|infrastructure)/i],
-              ['area/docs', /(?:README\.md|CHANGELOG\.md|docs\/)/i],
+              ['area/docs', /(?:README\.md|CHANGELOG\.md|CONTRIBUTING\.md|docs\/)/i],
             ];
 
             const areas = new Set();
@@ -73,6 +75,8 @@ jobs:
               'size/M': 'EAB308',
               'size/L': 'F97316',
               'size/XL': 'EF4444',
+              'area/cross-ide-packaging': '14B8A6',
+              'area/frontend-ts': '3B82F6',
               'area/ai-sdk': '2563EB',
               'area/go': '06B6D4',
               'area/rust': 'EA580C',
@@ -125,7 +129,7 @@ jobs:
               `- **Size**: \`${sizeLabel}\` (${files.length} files, ${totalChanges} changed lines)`,
               `- **Detected Areas**: ${areas.size > 0 ? Array.from(areas).sort().map((a) => `\`${a}\``).join(', ') : '`general`'}`,
               '- **Automated Loop Gates**:',
-              '  - `CI` (`node scripts/validate-plugin.mjs` — manifests, SemVer parity, links, fences, PHP hygiene & security smoke tests)',
+              '  - `CI` (`node scripts/validate-plugin.mjs` — cross-IDE manifests, SemVer parity, links, fences, PHP/TS hygiene, CLI installer, OpenCode V1/V2 & security smoke tests)',
               '  - CodeRabbit Review',
             ].join('\n');
 

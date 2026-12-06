@@ -6,8 +6,8 @@
 
 <p align="center">
   <a href="https://github.com/shamimwhois/laravel-13-plugin"><img src="https://img.shields.io/badge/GitHub-shamimwhois%2Flaravel--13--plugin-181717?style=flat&logo=github" alt="GitHub Repository" /></a>
-  <a href="https://github.com/shamimwhois/laravel-13-plugin/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-22C55E?style=flat&logo=githubactions&logoColor=white" alt="CI Status" /></a>
-  <a href="https://github.com/shamimwhois/laravel-13-plugin/releases"><img src="https://img.shields.io/badge/version-5.0.0-FF2D20.svg" alt="Version 5.0.0" /></a>
+  <a href="https://github.com/shamimwhois/laravel-13-plugin/actions/workflows/ci.yml"><img src="https://github.com/shamimwhois/laravel-13-plugin/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+  <a href="https://github.com/shamimwhois/laravel-13-plugin/releases/latest"><img src="https://img.shields.io/badge/version-5.0.0-FF2D20.svg" alt="Version 5.0.0" /></a>
   <a href="#quick-installation"><img src="https://img.shields.io/badge/npx%20skills%20add-79%2B%20AI%20IDEs-0A0A0A?style=flat&logo=vercel&logoColor=white" alt="npx skills add 79+ AI IDEs" /></a>
   <a href="#supported-ai-editors--native-plugin-channels"><img src="https://img.shields.io/badge/IDEs-Cursor%20%7C%20OpenCode%20%7C%20Claude%20%7C%20Codex%20%7C%20Antigravity-2563EB" alt="Cursor, OpenCode, Claude Code, Codex, Antigravity" /></a>
   <a href="https://laravel.com"><img src="https://img.shields.io/badge/Laravel-13%20%7C%20Go%20%7C%20Rust-FF2D20?logo=laravel&logoColor=white" alt="Laravel 13 PHP, Go & Rust" /></a>
@@ -19,7 +19,7 @@
   <a href="https://pestphp.com"><img src="https://img.shields.io/badge/Pest-4%20%2F%203-9333EA" alt="Pest 4 / 3" /></a>
   <a href="https://phpstan.org"><img src="https://img.shields.io/badge/PHPStan-Level%208%20%2F%20Max-10B981" alt="PHPStan Level 8 / Max" /></a>
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-laravel%2Fmcp-2563EB" alt="Model Context Protocol" /></a>
-  <a href="#license"><img src="https://img.shields.io/badge/license-MIT-22C55E" alt="MIT License" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22C55E" alt="MIT License" /></a>
 </p>
 
 <p align="center">
@@ -39,6 +39,8 @@
   <a href="#engineering-roles--active-security-hook">5 Roles</a> ·
   <a href="#github-all-loop-workflows">GitHub Loops</a> ·
   <a href="#directory-tree">Directory Tree</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="SECURITY.md">Security</a> ·
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
@@ -52,7 +54,6 @@
 | **Master Guides** | **33 + 3** | 33 deep-dive Architecture Guides + 3 Testing/Security Verification Guides with Mermaid ERDs, Mindmaps, and verified APIs |
 | **Always-On Quality Rules** | **30** | Version-gated PHP 8.5/8.6, Laravel 13, Go 1.27, Rust 2024, AI SDK 1.x, Top-Level TS Imports & Typed Routing, 19-point AppSec, System Design & GitHub Loop guardrails |
 | **Engineering Roles & Loops** | **5 Roles + 4 Loops** | 5 Staff/Principal role subagents, active `PreToolUse` write guard, 19-point static scanner, and 4 SHA-pinned GitHub Loop workflows |
-
 | **Multi-IDE Packaging** | **79+ AI Agents** | Strict `agentskills.io` YAML spec (`36/36` discovered by `npx skills add`), 6 Preset Bundles, bundled zero-dependency CLI installer (`bin/cli.mjs`), and native manifests for Cursor, OpenCode V1/V2, Claude Code, Codex, Antigravity, Gemini CLI & Copilot |
 
 ### Verified Stack Baseline (`v5.0.0`)
@@ -156,6 +157,46 @@ This single repository ships native plugin manifests for every major AI IDE with
 | **Google Gemini CLI** | [`gemini-extension.json`](gemini-extension.json) + [`GEMINI.md`](GEMINI.md) | `gemini extensions install https://github.com/shamimwhois/laravel-13-plugin` (or `npx skills add ... -a gemini-cli`) |
 | **GitHub Copilot / VS Code** | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) + `.agents/skills/` | `npx skills add https://github.com/shamimwhois/laravel-13-plugin -a github-copilot` |
 | **Windsurf / Cline / Roo / Kiro / Trae / Zed / Amp / Goose** | `skills/*/SKILL.md` + [`AGENTS.md`](AGENTS.md) | `npx skills add https://github.com/shamimwhois/laravel-13-plugin -a windsurf -a cline -a roo -a kiro-cli -a trae` |
+
+<details>
+<summary>Copy-paste native configuration snippets for OpenCode (V1 &amp; V2), Claude Code, Antigravity, and Updating / Uninstalling</summary>
+
+#### OpenCode (`opencode.json`) — All 36 Skills or Selective Filtering
+```json
+{
+  "plugins": ["laravel-13-plugin@git+https://github.com/shamimwhois/laravel-13-plugin.git"]
+}
+```
+*(For OpenCode V1, use `"plugin": [...]` instead of `"plugins"`. To register only specific skills or bundles in OpenCode, set `LARAVEL_SKILLS_ONLY=laravel-best-practices,pest-testing,laravel-security-guard` or `LARAVEL_SKILLS_BUNDLES=core,security-testing`.)*
+
+#### Claude Code (Marketplace One-Click Install)
+```text
+/plugin marketplace add shamimwhois/laravel-13-plugin
+/plugin install laravel-13-plugin@laravel-13-marketplace
+```
+
+#### Google Antigravity (Global or Workspace)
+```powershell
+# Windows (PowerShell — global across all workspaces)
+git clone https://github.com/shamimwhois/laravel-13-plugin.git "$env:USERPROFILE\.gemini\config\plugins\laravel"
+```
+```bash
+# macOS / Linux (global) or workspace-shared (.agents/plugins/laravel)
+git clone https://github.com/shamimwhois/laravel-13-plugin.git ~/.gemini/config/plugins/laravel
+```
+
+#### Checking for Updates, Updating & Uninstalling
+```bash
+# Vercel Agent Skills CLI (uses skills-lock.json content hashes)
+npx skills check
+npx skills update -y
+npx skills remove laravel-best-practices
+
+# Bundled CLI clean uninstall (removes only plugin skills & marker-wrapped rule blocks)
+npx github:shamimwhois/laravel-13-plugin --uninstall --all -a cursor,opencode,claude-code -y
+```
+
+</details>
 
 ### Run the Bundled 19-Point Static Security Scanner
 Zero dependencies — works immediately on any Laravel repository or CI gate:
@@ -331,7 +372,9 @@ Located in [`docs/architecture/`](docs/architecture/) (plus [`docs/Route.md`](do
 
 ```mermaid
 flowchart LR
-    Platform(["Laravel Polyglot Enterprise Platform v4.1"])
+    Platform(["Laravel Polyglot Universal Package v5.0"])
+    Platform --> Dist["Multi-IDE Distribution"]
+    Dist --> IDEs["npx skills add (79+ IDEs) · CLI Installer<br/>Cursor · OpenCode · Claude · Codex · Antigravity"]
     Platform --> Compute["Polyglot Compute"]
     Compute --> PHP["Laravel 13 (PHP 8.5/8.6)<br/>SaaS · Inertia v3 · AI SDK 1.x · Billing"]
     Compute --> Go["Laravel Go (go.laravel.com v0.2 / Go 1.27)<br/>net/http · Webhooks · Durable Workflows"]
@@ -481,6 +524,8 @@ laravel-13-plugin/
 ├── gemini-extension.json              # Google Gemini CLI extension manifest
 ├── AGENTS.md                          # Universal cross-IDE agent instructions
 ├── GEMINI.md                          # Gemini CLI context bootstrap
+├── CONTRIBUTING.md                    # Contribution & validation workflow
+├── SECURITY.md                        # Vulnerability disclosure & scanner usage
 ├── LICENSE                            # MIT License
 ├── README.md
 ├── CHANGELOG.md
@@ -610,6 +655,8 @@ laravel-13-plugin/
 
 ---
 
-## License
+## Contributing, Security & License
 
-This open-source plugin is released under the **MIT License**. See [CHANGELOG.md](CHANGELOG.md) for full release history. Contributions, issues, and feature requests are welcome on [GitHub](https://github.com/shamimwhois/laravel-13-plugin).
+- **Contributing**: See [CONTRIBUTING.md](CONTRIBUTING.md) for skill authoring rules, manifest version parity, and validation requirements (`node scripts/validate-plugin.mjs` & `npx skills add . --list`).
+- **Security**: See [SECURITY.md](SECURITY.md) for responsible vulnerability reporting and CI integration of the bundled 19-point static scanner.
+- **License**: Released under the **[MIT License](LICENSE)**. See [CHANGELOG.md](CHANGELOG.md) for full release history. Issues and pull requests are welcome on [GitHub](https://github.com/shamimwhois/laravel-13-plugin).
