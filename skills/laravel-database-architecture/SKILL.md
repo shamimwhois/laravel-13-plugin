@@ -7,7 +7,7 @@ description: Master guide to enterprise database schema design, Mermaid ERD mode
 
 This skill establishes production-grade architectural standards for **Entity-Relationship Diagram (ERD) modeling**, **MySQL 8.4 LTS InnoDB clustered storage optimization**, **PostgreSQL → MySQL zero-downtime migration**, **4-tier real-time AI polyglot persistence**, **Eloquent PHP 8 attributes**, and **1M+ row indexing & lifecycle management** in **Laravel 13** and **PHP 8.5+ / 8.6+**.
 
-> **Master Guide**: See [`docs/architecture/database-schema-design-and-indexing.md`](../../docs/architecture/database-schema-design-and-indexing.md) for complete DDL blueprints, `my.cnf` 16 GB tuning, ProxySQL hostgroup rules, `StoreHashedMediaAction`, `MassPrunable` schedules, and `performance_schema` diagnostic queries.
+> **Master Guides**: See [`docs/architecture/database-schema-design-and-indexing.md`](../../docs/architecture/database-schema-design-and-indexing.md) for complete DDL blueprints, `my.cnf` 16 GB tuning, ProxySQL hostgroup rules, `StoreHashedMediaAction`, `MassPrunable` schedules, and `performance_schema` diagnostic queries, and [`docs/architecture/system-design-mindmaps-and-infrastructure.md`](../../docs/architecture/system-design-mindmaps-and-infrastructure.md) for the **Distributed Database Mesh** (OLTP + `pgvector` + ClickHouse/DuckDB OLAP + Debezium CDC + Sharding Ladder + Multi-Region RPO/RTO DR).
 
 ---
 

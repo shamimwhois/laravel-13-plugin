@@ -700,7 +700,7 @@ test('whereVectorSimilarTo always isolates results by tenant_id pre-filter', fun
 
     $results = Document::query()
         ->where('tenant_id', $tenantA->id)
-        ->whereVectorSimilarTo('embedding', [0.90, 0.85, 0.10, 0.02], threshold: 0.80)
+        ->whereVectorSimilarTo('embedding', [0.90, 0.85, 0.10, 0.02], minSimilarity: 0.80)
         ->get();
 
     expect($results)->toHaveCount(1)

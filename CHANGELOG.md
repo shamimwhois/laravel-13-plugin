@@ -6,6 +6,35 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [4.0.0] - 2026-12-06
+
+### Added
+- **Complete Laravel 13 Official AI SDK Kit (`laravel/ai` `1.x`, Verified Dec 2026)**:
+  - Overhauled `skills/laravel-ai-sdk/SKILL.md`, `docs/architecture/ai-sdk-and-llm-integration.md`, and `rules/AGENTS.md` (Section 14) directly against live `laravel/ai` `1.x`: verified `config/ai.php` (`providers`, per-modality defaults, `caching.embeddings`), all **14 native PHP attributes** (`#[Provider]` failover chains, `#[Model]`, `#[MaxSteps]`, `#[MaxTokens]`, `#[Temperature]`, `#[TopP]`, `#[Timeout]`, `#[UseCheapestModel]`, `#[UseSmartestModel]`, `#[CacheInstructions]`, `#[CacheToolDefinitions]`, `#[RepairToolCalls]`, `#[Strict]`, `#[WithoutBroadcasting]`), `AnonymousAgent`/`StructuredAnonymousAgent`, `Embeddings`, `Reranking`, `Classification`, `Image`, `Audio`, `Transcription`, `Files`/`Stores`, tenant-scoped `SimilaritySearch::usingModel(...)`, `McpServerTool`, `AgentTool` (`CanActAsTool`), `HasSkills` (`Skill::fromDirectory`), Human-in-the-Loop `Approvable` (`InteractsWithApprovals`), `HasMiddleware`, Vercel AI SDK / SSE streaming, and all 9 fakes with `Laravel\Ai\Prompts\AgentPrompt`.
+- **Official Laravel for Go (`go.laravel.com v0.2.0`) & Modern Go 1.25–1.27**:
+  - Added Skill #32 (`skills/laravel-for-go/SKILL.md`) and Master Guide #29 (`docs/architecture/laravel-for-go-and-modern-go.md`) verified directly against `laravel/go` & `laravel/go-framework` (announced Dec 2, 2026): canonical project layout, standard `net/http` + goroutines, `bootstrap/app.go`, `services.From(ctx)`, typed `[]models.T`, `auth.Session[models.User]`, Inertia v3 + Vite, durable workflows, automatic OpenTelemetry tracing, `tests.New(t)` + `testing/synctest`, Go 1.27 generic methods / `encoding/json/v2` / `crypto/mldsa` / stdlib `uuid`, Go 1.26 `new(expr)` / self-referential generics / `errors.AsType`, Go 1.25 container-aware `GOMAXPROCS`, and distroless Docker builds.
+- **Official Laravel for Rust (`laravel-rust 0.2`) & Modern Rust 2024 Edition (1.85–1.99+)**:
+  - Added Skill #33 (`skills/laravel-for-rust/SKILL.md`) and Master Guide #30 (`docs/architecture/laravel-for-rust-and-modern-rust.md`) verified directly against `laravel/rust` & `laravel/rust-framework`: `edition = "2024"`, `rust-version = "1.99"`, `mimalloc::MiMalloc`, Tokio + Axum 0.8+, `Application::configure()`, co-located `#[model]` / `#[derive(Authenticatable)]` / `#[factory]` / `#[policy]`, `Valid<T>` / `Query<T>`, Inertia v3 SSR, Rust 2024 `async ||` closures & `let` chains, `thiserror 2`, `#[laravel::test]`, and `cargo-chef` distroless builds.
+- **System Design, Architectural Mindmaps, Polyglot Infrastructure & Distributed Database Mesh**:
+  - Added Skill #34 (`skills/system-design-mindmaps-and-infrastructure/SKILL.md`) and Master Guide #31 (`docs/architecture/system-design-mindmaps-and-infrastructure.md`) with Mermaid polyglot platform mindmaps, end-to-end sequence diagrams, the 4-tier Distributed Database Mesh scaling ladder (OLTP MySQL 8.4/ProxySQL + PostgreSQL `pgvector` + Debezium CDC + ClickHouse/DuckDB OLAP + cell sharding), capacity/SLO math, Kubernetes `PodDisruptionBudget` & `HorizontalPodAutoscaler`, W3C `traceparent` OpenTelemetry propagation, and multi-region RPO/RTO DR; cross-linked in `skills/laravel-database-architecture/SKILL.md`.
+- **5 Specialized Engineering Role Subagents (`agents/`)**:
+  - Added `agents/polyglot-systems-architect.md`, `agents/ai-ml-platform-engineer.md`, and `agents/staff-qa-sre-engineer.md` alongside `agents/laravel-architect.md` and `agents/laravel-security-auditor.md`.
+- **GitHub All-Loop Systems & Live SHA-Pinned Loop Workflows**:
+  - Added Skill #35 (`skills/github-loop-workflows/SKILL.md`), Master Guide #32 (`docs/architecture/github-loop-systems-and-workflows.md`), and 2 new live SHA-pinned workflows: `.github/workflows/scheduled-audit-loop.yml` (weekly self-healing health audit with deduplicated issue auto-open/auto-close) and `.github/workflows/pr-triage-loop.yml` (fork-safe automated PR size/area labeling and idempotent summary comment).
+  - Upgraded `rules/AGENTS.md` with Rules #27–#29 (**29 Always-On Rules**), upgraded `scripts/validate-plugin.mjs` to enforce 5-agent README coverage and 40-char SHA pinning + top-level `permissions:` across all `.github/workflows/*.yml`, and updated `plugin.json` (`4.0.0`) and `README.md`.
+
+### Hardened (CodeRabbit CLI Review Findings Resolved — 11/11)
+- Added `'typesafe' => ['driver' => 'typesafe', 'key' => env('TYPESAFE_API_KEY')]` to `config/ai.php` in `docs/architecture/ai-sdk-and-llm-integration.md`.
+- Updated `TrackTenantTokenBudget` middleware in `docs/architecture/ai-sdk-and-llm-integration.md` to use the exact `laravel/ai` `PendingStep` + `$next($step)->then(fn (StepResponse $response) => ...)` contract.
+- Made `RefundInvoiceTool::handle()` verify tenant invoice ownership and dispatch `ProcessInvoiceRefundJob::dispatch(...)` before returning `status: queued`.
+- Replaced unsupported `threshold:` named argument with verified Laravel 13 `minSimilarity:` on `whereVectorSimilarTo()` in `docs/architecture/ai-sdk-and-llm-integration.md` and `skills/pest-testing/SKILL.md`.
+- Updated `Classification::of($ticketBody)` in `skills/laravel-ai-sdk/SKILL.md` to add a `Laravel\Ai\Classification\Boolean` question and call `->classify()` (instead of non-existent `->generate()`).
+- Clarified across `skills/laravel-ai-sdk/SKILL.md`, `docs/architecture/ai-sdk-and-llm-integration.md`, and `rules/AGENTS.md` that `<user_input>` XML tagging is a defense-in-depth mitigation (not a security boundary) and that callers MUST explicitly verify `conversationBelongsTo()` + tenant ownership before calling `RemembersConversations::continue()`.
+- Clarified in `docs/architecture/system-design-mindmaps-and-infrastructure.md` that different Redis `maxmemory-policy` workloads (`allkeys-lru` vs `volatile-ttl` vs `noeviction`) require separate Redis instances or clusters (DB 0 on Redis Cluster), not logical DB numbers on a single instance.
+- Added Node 24 Vite frontend build stages copying `/app/public` to both `laravel-for-go-and-modern-go.md` and `laravel-for-rust-and-modern-rust.md` Dockerfiles, and fixed the Rust release build target to match the scaffold's executable binary name (`laravel-rust-skeleton`).
+
+---
+
 ## [3.4.0] - 2026-12-06
 
 ### Added

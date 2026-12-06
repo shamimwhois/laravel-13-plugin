@@ -95,10 +95,10 @@ for (const dir of skillDirs) {
   }
 }
 
-// 4. Validate agents exist
+// 4. Validate agents exist & are linked in README.md
 const agentsDir = path.join(ROOT, 'agents');
 const agentFiles = fs.readdirSync(agentsDir).filter((f) => f.endsWith('.md')).sort();
-assert(agentFiles.length >= 2, `Expected at least 2 agents, found ${agentFiles.length}`);
+assert(agentFiles.length >= 5, `Expected at least 5 engineering role agents, found ${agentFiles.length}`);
 
 // 5. Walk all markdown files and verify fences, links, PHP inline-backslash hygiene, and Mermaid ERDs
 const mdFiles = [];
@@ -155,7 +155,7 @@ for (const file of mdFiles) {
     errors.push(`Unbalanced markdown code fence in ${rel}`);
   }
 
-  const stripped = txt.replace(/```[\s\S]*?```/g, '');
+  const stripped = txt.replace(/```[\s\S]*?```/g, '').replace(/`[^`\r\n]+`/g, '');
   const linkRe = /!?\[[^\]]*\]\(([^)]+)\)/g;
   let match;
   while ((match = linkRe.exec(stripped)) !== null) {
@@ -231,6 +231,32 @@ for (const guide of testingGuides) {
 
 for (const dir of skillDirs) {
   assert(readme.includes(`skills/${dir}/SKILL.md`), `Skill not linked in README.md: skills/${dir}/SKILL.md`);
+}
+
+for (const agentFile of agentFiles) {
+  assert(readme.includes(`agents/${agentFile}`), `Agent not linked in README.md: agents/${agentFile}`);
+}
+
+// 6b. Validate GitHub Actions workflows enforce full 40-char SHA pinning & top-level permissions
+const workflowsDir = path.join(ROOT, '.github', 'workflows');
+const workflowFiles = fs.existsSync(workflowsDir)
+  ? fs.readdirSync(workflowsDir).filter((f) => f.endsWith('.yml') || f.endsWith('.yaml')).sort()
+  : [];
+assert(workflowFiles.length >= 4, `Expected at least 4 GitHub loop workflows, found ${workflowFiles.length}`);
+
+for (const wf of workflowFiles) {
+  const wfText = fs.readFileSync(path.join(workflowsDir, wf), 'utf8');
+  assert(/^permissions:\s*$/m.test(wfText), `Workflow .github/workflows/${wf} must declare explicit top-level permissions`);
+  const usesRe = /^\s*-?\s*uses:\s*([^\s#]+)/gm;
+  let um;
+  while ((um = usesRe.exec(wfText)) !== null) {
+    const ref = um[1].trim();
+    if (ref.startsWith('./')) continue;
+    assert(
+      /^[^@]+@[0-9a-f]{40}$/i.test(ref),
+      `Workflow .github/workflows/${wf} must SHA-pin action (40-hex SHA), got: ${ref}`
+    );
+  }
 }
 
 // 7. Syntax-check all bundled .mjs scripts
@@ -380,6 +406,7 @@ const summary = {
   readmeAnchorsChecked,
   mermaidErDiagrams,
   mjsScriptsChecked: mjsScripts.length,
+  workflowsChecked: workflowFiles.length,
   securitySmokeTests:
     errors.length === smokeStartErrors ? 'passed (PreToolUse guard + 19-point scanner)' : 'failed',
   errors,

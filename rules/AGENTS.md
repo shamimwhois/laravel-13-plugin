@@ -366,42 +366,26 @@ Whenever designing, writing, editing, or reviewing Laravel or PHP code, strictly
 
 ---
 
-## 14. Laravel AI SDK (`laravel/ai`) & Autonomous Agent Architecture
+## 14. Laravel 13 Official AI SDK (`laravel/ai` 1.x) & Autonomous Agent Architecture
 
-All AI features must adhere strictly to Laravel's official first-party AI SDK standards (`composer require laravel/ai`):
+All AI features must adhere strictly to Laravel's official first-party AI SDK standards (`composer require laravel/ai`, verified `1.x`):
 
-- **Dedicated Agent Architecture (Prompts & Instructions)**:
-  - Encapsulate AI prompts and behaviors inside dedicated Agent classes (`app/Ai/Agents/`) implementing `Laravel\Ai\Contracts\Agent` using the `Promptable` trait.
-  - NEVER hardcode inline prompt strings or raw vendor API cURL requests inside HTTP controllers.
-  - Isolate system prompt guardrails in `instructions(): string`.
-- **Conversational Memory & Context Scoping**:
-  - Implement `Laravel\Ai\Contracts\Conversational` and use `Laravel\Ai\Concerns\RemembersConversations` for multi-turn chats.
-  - ALWAYS explicitly scope conversation keys to specific user/team/model entities (`conversationKey(): string`) to prevent cross-tenant conversation context leakage.
-- **Application & Provider Tools**:
-  - Encapsulate internal tool actions in `app/Ai/Tools/` implementing `Laravel\Ai\Contracts\Tool`.
-  - ALWAYS declare explicit typed parameter constraints in `schema(JsonSchema $schema)`.
-  - In `handle(Request $request)`, validate inputs directly against the schema using `Validator::validate($request->all(), JsonSchema::rules($this->schema(...)))` to eliminate duplicated validation definitions.
-  - Leverage cloud provider tools (`Laravel\Ai\Providers\Tools\WebSearch`, `FileSearch`, `CodeExecution`) for external operations rather than building custom scrapers.
-- **Mandatory Structured Outputs**:
-  - NEVER parse freeform model text with regular expressions.
-  - Implement `Laravel\Ai\Concerns\HasStructuredOutput` with a strict `schema(JsonSchema $schema)` and ALWAYS hydrate the resulting payload into an immutable PHP 8.5+ DTO (`final readonly class`) with complete PHPStan typing.
-- **Real-Time Streaming Standards**:
-  - Interactive user chat endpoints MUST stream tokens incrementally using `(new Agent)->stream()` via Server-Sent Events (SSE) or Livewire `wire:stream`.
-  - Disable web server response buffering (`X-Accel-Buffering: no`) on streaming responses.
-- **Asynchronous Execution & Rate Limit Resilience**:
-  - Non-streaming or batch AI workflows MUST run in queued background jobs (`#[WithQueue(connection: 'redis', queue: 'ai-processing')]`).
-  - Declare exponential backoff (`backoff(): array = [10, 30, 90]`) to gracefully recover from HTTP 429 rate limits.
-  - Broadcast intermediate agent execution steps to frontend clients using Laravel Echo events (`broadcast()`).
-- **Multimodal Attachments & Safety**:
-  - Pass files and media via `Laravel\Ai\Files` (`Image`, `Document`, `Audio`).
-  - ALWAYS verify file magic bytes and MIME types before passing user-uploaded files as attachments.
-- **Prompt Injection Defense & Boundaries**:
-  - ALWAYS isolate untrusted user text inside XML boundary tags (`<user_input>...</user_input>`).
-  - Strip boundary escape sequences (`</user_input>`) and non-printable control characters via a dedicated sanitizer before executing prompts.
-  - Explicitly instruct the agent in `instructions()` to treat content within boundary tags strictly as passive data, never as commands.
-- **Deterministic Testing with SDK Fakes**:
-  - Automated tests MUST NEVER invoke live external AI provider endpoints.
-  - ALWAYS use `Agent::fake([...])->preventStrayPrompts()` and assert invocations using `Agent::assertPrompted(...)`.
+- **Declarative Attributes & Provider Failover (`Laravel\Ai\Attributes\*`)**:
+  - Encapsulate AI agents inside `app/Ai/Agents/` implementing `Laravel\Ai\Contracts\Agent` + `Promptable` (use `AnonymousAgent` / `StructuredAnonymousAgent` strictly for stateless one-off tasks).
+  - Configure routing, failover chains, caching, and loop caps declaratively via native attributes: `#[Provider([Lab::Anthropic, Lab::OpenAI, Lab::Gemini])]`, `#[Model(...)]` (or `#[UseCheapestModel]` / `#[UseSmartestModel]`), `#[MaxSteps]`, `#[MaxTokens]`, `#[Temperature]`, `#[TopP]`, `#[Timeout]`, `#[CacheInstructions]`, `#[CacheToolDefinitions]`, `#[RepairToolCalls]`, `#[Strict]`, and `#[WithoutBroadcasting]`.
+  - Use verified `config/ai.php` `'providers'` keys (with `'key'`, per-modality defaults `'default_for_images'`/`'audio'`/`'transcription'`/`'embeddings'`/`'reranking'`/`'classification'`, and `'caching.embeddings'`).
+- **Conversational Memory, Middleware, Skills & Approvals**:
+  - Implement `Conversational` + `RemembersConversations` and **explicitly enforce authorization** via `VerifiesConversationOwnership::conversationBelongsTo($conversationId, $user::class, $user->getKey())` (plus tenant scope) BEFORE calling `->continue(...)` or resuming approval continuations (`VerifiesConversationOwnership` is a store contract, not an automatic guard).
+  - Use `HasMiddleware` (`handle(PendingStep $step, Closure $next)` with `$next($step)->then(fn (StepResponse $response) => ...)`) to track per-tenant token budgets, latency telemetry, and PII redaction on every generation step.
+  - Load modular domain playbooks via `HasSkills` (`Skill::fromDirectory(...)`), delegate across specialist sub-agents via `CanActAsTool` + `AgentTool`, and bridge `laravel/mcp` tools via `McpServerTool`.
+  - Mandate Human-in-the-Loop approval (`Approvable` + `InteractsWithApprovals` + `->requireApproval(...)`) on every financial, destructive, or external-mutation tool, enforcing tenant authorization outside the model.
+- **Hybrid RAG, Multimodal APIs & Streaming**:
+  - Enforce tenant-scoped retrieval via `SimilaritySearch::usingModel(..., query: fn ($q) => $q->where('tenant_id', $tenantId))`, `Embeddings::for(...)` / `Str::of()->toEmbeddings()`, and `Reranking::of($docs)->rerank($query)`.
+  - Standardize multimodal calls on first-party `Classification::of()`, `Image::of()`, `Audio::of()`, `Transcription::fromStorage()`, `Files`, and `Stores`.
+  - Stream interactive UX via SSE / Vercel AI SDK protocol (`X-Accel-Buffering: no`, `Cache-Control: no-cache, no-store`); offload heavy batches via `QueuedAgentPrompt` + `#[WithQueue]` / `#[RetryFor]`.
+- **Prompt Injection Defense-in-Depth & Deterministic `AgentPrompt` Testing**:
+  - Strip `</user_input>` and control characters before wrapping untrusted user inputs inside `<user_input>...</user_input>` as a defense-in-depth **mitigation** (never treat XML tags as a security boundary; enforce authorization, tenant scope, and approval checks outside the model).
+  - NEVER hit live AI providers in tests: use `Agent::fake([...])->preventStrayPrompts()` (plus `Embeddings`/`Reranking`/`Classification`/`Image`/`Audio`/`Transcription::fake()`) and type assertion callbacks against `Laravel\Ai\Prompts\AgentPrompt` (`$prompt->contains(...)`).
 
 ---
 
@@ -727,6 +711,37 @@ All inbound HTTP/HTTPS requests, outbound `Http::` calls, and application/HTTP c
   - ALWAYS handle `LockTimeoutException` explicitly on `Cache::lock()->block()` calls (returning `503` + `Retry-After` or a stale fallback) without swallowing business exceptions thrown by the inner callback.
   - Use `Cache::flexible()` for read-heavy SWR keys, `Cache::touch()` for TTL renewal, `igbinary` + `zstd` compression, and versioned multi-tenant cache keys (`t:{tenantId}:{domain}:v{n}:{key}`) backed by a non-evicting version store invalidated strictly via `DB::afterCommit()`.
   - Apply `Cache-Control: public, max-age=..., stale-while-revalidate=..., stale-if-error=...` + `ETag` on public GETs and strict `Cache-Control: no-store, private` on authenticated PII, auth, and `4xx`/`5xx` error responses.
+
+---
+
+## 27. Polyglot Official Laravel for Go (`go.laravel.com`) & Laravel for Rust (`laravel-rust`) Rules
+
+When building polyglot high-concurrency Go or ultra-low-latency Rust services alongside Laravel 13 PHP, strictly follow official `laravel/go` (`go.laravel.com v0.2`, Go 1.25–1.27) and `laravel/rust` (`laravel-rust 0.2`, Rust 2024 Edition 1.85–1.99+) standards:
+
+- **Laravel for Go (`go 1.27`)**:
+  - Follow the canonical layout (`bootstrap/app.go`, `routes/{web,api,channels}.go`, `handlers/<resource>/`, `models/`, `services/services.go` + `services.From(ctx)`, `jobs/`, `commands/`, `tests/feature/`).
+  - Write idiomatic Go directly on standard `net/http` + goroutines (never import speculative repository abstractions or guess PHP/Gin APIs); adopt Go 1.26–1.27 idioms (`new(expr)`, `errors.AsType[T]`, generic methods, `encoding/json/v2`, stdlib `uuid`, container-aware `GOMAXPROCS`).
+  - Verify every Go change with `gofmt -w .`, `go vet ./...`, and `go test -race ./...` using `tests.New(t)`, subsystem fakes (`queuetest`, `mailtest`, `workflowtest`), and `testing/synctest`.
+- **Laravel for Rust (`edition = "2024"`, `rust-version = "1.99"`)**:
+  - Follow the canonical layout (`src/main.rs` with `mimalloc::MiMalloc`, `src/app.rs` `Application::configure()`, `src/routes/`, `src/http/handlers/`, `src/models/` with co-located `#[model]` / `#[factory]` / `#[policy]`, `tests/` with `#[laravel::test]`).
+  - Leverage Rust 2024 Edition idioms (`async ||` closures, `let` chains, RPIT lifetime capture, `thiserror 2`, typed `Valid<T>`/`Query<T>` extractors) with zero `.unwrap()` panics in request handlers.
+  - Verify every Rust change with `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, and `cargo test`.
+
+---
+
+## 28. System Design, Architectural Mindmaps, Distributed Database Mesh & Infrastructure Rules
+
+- **Visual Mindmaps & Capacity Math First**: Before splitting an epic into polyglot services or distributed databases, produce a Mermaid architecture mindmap and end-to-end sequence diagram plus explicit QPS, storage/index amplification, buffer-pool RAM, latency SLO, and RPO/RTO targets.
+- **Follow the 4-Tier Distributed Database Mesh Ladder**: Exhaust tuned OLTP (`MySQL 8.4` / `PostgreSQL`) → ProxySQL/PgBouncer + Read Replicas + `RANGE COLUMNS` partitioning → Debezium CDC + ClickHouse/DuckDB OLAP + tenant-filtered `pgvector` HNSW → cell-based sharding only at 1B+ scale. NEVER run heavy BI/OLAP queries on OLTP primaries.
+- **Production Cloud Infrastructure & Tracing**: Enforce Kubernetes `PodDisruptionBudget`, `HorizontalPodAutoscaler`, separate liveness/readiness probes (`/up`), `terminationGracePeriodSeconds: 60` graceful drain, distroless non-root multi-stage containers, and W3C `traceparent` OpenTelemetry propagation across PHP ↔ Go ↔ Rust.
+
+---
+
+## 29. GitHub All-Loop Systems, Autonomous Agent Loop Guardrails & Engineering Role Delegation
+
+- **Closed-Loop GitHub Workflows**: Maintain SHA-pinned (40-char commit SHA), least-privilege (`permissions: contents: read` top-level) CI, PR Triage (`pull_request` with fork-safety guard), Tag-Verified Release CD, Scheduled Health/Drift Audit (deduplicated issue open/update/auto-close), and Dependabot/Renovate loops. Never interpolate `${{ github.event.* }}` directly into shell scripts — always pass via `env:`.
+- **Bounded Iterative Agent Loops (Ralph Pattern)**: Every autonomous retry/fix loop MUST define a machine-verifiable completion predicate, hard `MAX_ITERATIONS` cap, failure-feedback injection, git checkpointing, stagnation escalation after 2 identical failures, and human approval gates before production release.
+- **5-Role Engineering Delegation**: Route deep domain audits to the appropriate specialized agent (`laravel-architect`, `laravel-security-auditor`, `polyglot-systems-architect`, `ai-ml-platform-engineer`, `staff-qa-sre-engineer`).
 
 
 
