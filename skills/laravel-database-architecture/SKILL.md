@@ -1,6 +1,11 @@
 ---
 name: laravel-database-architecture
-description: Master guide to enterprise database schema design, Mermaid ERD modeling, MySQL 8.4 LTS InnoDB clustered storage physics vs PostgreSQL, zero-downtime Online DDL (ALGORITHM=INSTANT/INPLACE, LOCK=NONE, Error 1553 FK swap, Expand->Migrate->Contract), Eloquent PHP 8 attributes, typed relationship generics, Primary/Foreign Key strategies (Dual BIGINT+BINARY(16) UUID, ULID, UUIDv7, Composite Partition PK), ESR composite & Virtual Generated JSON indexes, sargability, 1M+ row Keyset/Deferred Join pagination, SHA-256 hash-sharded media storage, RANGE COLUMNS partitioning, 4-tier Polyglot AI + Transactional Outbox architecture, ProxySQL pooling, Multi-DB Redis isolation, MassPrunable cleanup, and EXPLAIN ANALYZE diagnostics in Laravel 13 & PHP 8.5+/8.6+.
+description: "Master guide to enterprise database schema design, Mermaid ERD modeling, MySQL 8.4 LTS InnoDB clustered storage physics vs PostgreSQL, zero-downtime Online DDL (ALGORITHM=INSTANT/INPLACE, LOCK=NONE, Error 1553 FK swap, Expand->Migrate->Contract), Eloquent PHP 8 attributes, typed relationship generics, Primary/Foreign Key strategies (Dual BIGINT+BINARY(16) UUID, ULID, UUIDv7, Composite Partition PK), ESR composite & Virtual Generated JSON indexes, sargability, 1M+ row Keyset/Deferred Join pagination, SHA-256 hash-sharded media storage, RANGE COLUMNS partitioning, 4-tier Polyglot AI + Transactional Outbox architecture, ProxySQL pooling, separate-instance Redis isolation, MassPrunable cleanup, and EXPLAIN ANALYZE diagnostics in Laravel 13 & PHP 8.5+/8.6+."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: database-fintech
 ---
 
 # Laravel 13 Database Architecture, ERD Modeling & High-Speed MySQL 8.4 / PostgreSQL Schema Design

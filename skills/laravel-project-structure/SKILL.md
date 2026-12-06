@@ -1,6 +1,11 @@
 ---
 name: laravel-project-structure
-description: Master blueprints, directory tree patterns, and canonical folder hierarchies for Laravel 13 & PHP 8.6+ architectural paradigms (Action-Driven Monolith, Domain-Driven Design, Modular Monolith, Hexagonal/Ports & Adapters, CQRS, and Clean Architecture).
+description: "Master blueprints, directory tree patterns, and canonical folder hierarchies for Laravel 13 & PHP 8.6+ architectural paradigms (Action-Driven Monolith, Domain-Driven Design, Modular Monolith, Hexagonal/Ports & Adapters, CQRS, and Clean Architecture)."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: core
 ---
 
 # Architectural Base Project Directory Tree Patterns & Guidelines

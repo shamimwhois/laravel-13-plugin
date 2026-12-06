@@ -1,6 +1,11 @@
 ---
 name: laravel-mcp
-description: Master guide to Model Context Protocol (MCP) in Laravel 13 & PHP 8.5+: Building first-party MCP Servers (make:mcp-server, make:mcp-tool, make:mcp-resource, make:mcp-prompt), stdio and SSE web transports (routes/ai.php), client connections, security, and Pest 3 testing.
+description: "Master guide to Model Context Protocol (MCP) in Laravel 13 & PHP 8.5+: Building first-party MCP Servers (make:mcp-server, make:mcp-tool, make:mcp-resource, make:mcp-prompt), stdio and SSE web transports (routes/ai.php), client connections, security, and Pest 3 testing."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: ai-mcp
 ---
 
 # Laravel Model Context Protocol (MCP) Skill

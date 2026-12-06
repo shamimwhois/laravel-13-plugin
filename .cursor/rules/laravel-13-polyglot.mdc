@@ -1,0 +1,17 @@
+---
+description: "Laravel 13 & Polyglot PHP 8.5/8.6, Official Laravel Go & Rust, Modern Frontend/TS (strict top-level imports & typed routes), AI SDK 1.x, Pest 4 & 19-Point Security Guardrails"
+alwaysApply: true
+---
+
+# Laravel 13 & Polyglot Engineering Guardrails (Cursor Rule)
+
+Follow all **30 Always-On Rules** defined in `rules/AGENTS.md` and activate the relevant skill in `skills/<skill-name>/SKILL.md` whenever working on Laravel 13, PHP 8.5/8.6, Official Laravel Go (`go.laravel.com v0.2` / Go 1.27), Official Laravel Rust (`laravel-rust 0.2` / Rust 2024), Inertia.js v3, Modern Frontend & Full-Stack TypeScript (React 19.3, Next.js 16.4, Vue 3.5+/3.6, Nuxt 4, Svelte 5, NestJS 12, T3 Stack, Laravel Wayfinder), `laravel/ai` `1.x`, `laravel/mcp`, Pest 4, MySQL 8.4 LTS / PostgreSQL ERDs, Fintech Payments, or GitHub Loop workflows.
+
+## Non-Negotiable Core Invariants
+
+1. **Strict PHP Typing & Imports**: Start every `.php` file with `declare(strict_types=1);` and place all `use` imports explicitly at the top of the file (zero inline leading backslashes like `\DateTime`). Gate PHP 8.5/8.6 features against `composer.json`.
+2. **Strict TypeScript / Frontend Clean Code**: Place ALL imports strictly at the top of every `.ts`, `.tsx`, `.vue`, `.svelte`, `.js`, and `.mjs` file (`verbatimModuleSyntax: true`, zero inline `import('...').Type` annotations, dynamic `import()` restricted to top-level code-splitting registries). Use centralized typed route helpers (**Laravel Wayfinder**, TanStack Router, Vue Router typed routes, Next.js `typedRoutes`, NestJS versioned controllers, tRPC v11) — zero hardcoded URL strings.
+3. **19-Point Laravel Security Guard**: Parameterized SQL only, escaped output (`{{ }}`), never exclude `'*'` in Laravel 13 `PreventRequestForgery` (`preventRequestForgery()`), policy/scoped-binding IDOR checks, SSRF DNS/IP validation + pinning, `basename()` + `finfo` private uploads, array `Process::run([...])`, explicit `#[Fillable]` + `$request->validated()`, safe redirects, `config()` secrets, `composer audit`, `APP_DEBUG=false`, `Hash::make()` + rate limits, JSON over `unserialize()`, safe XML/Blade, security headers, strict CORS, and `TrustProxies`/`TrustHosts`.
+4. **Laravel 13 AI SDK (`laravel/ai` `1.x`)**: Encapsulate agents in `app/Ai/Agents/` with native PHP attributes (`#[Provider]` failover, `#[MaxSteps]`, `#[Strict]`), verify `conversationBelongsTo()` before `continue()`, treat `<user_input>` XML tagging strictly as defense-in-depth mitigation (enforce authorization in server-side tools), and test with `Agent::fake()` + `AgentPrompt`.
+5. **Testing & Verification**: Write Pest 4 / Pest 3 Unit, Feature/RFC 7807, Arch Presets (`php`/`security`/`laravel`), `expectsDatabaseQueryCount()`, Browser (`visit()`, `assertNoSmoke()`), Mutation (`--mutate`), and 19-point security regression tests.
+6. **GitHub Actions Hygiene**: Pin every GitHub Action to a full 40-character commit SHA with explicit minimal top-level `permissions:`.

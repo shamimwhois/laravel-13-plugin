@@ -1,0 +1,51 @@
+{
+  "name": "laravel-13-plugin",
+  "version": "5.0.0",
+  "description": "Universal Polyglot Engineering Package for Laravel 13 (PHP 8.5/8.6), Official Laravel Go & Rust, Modern Frontend/TS (React 19.3, Next.js 16.4, Vue 3.6/Nuxt 4, NestJS 12, T3 Stack), Laravel AI SDK 1.x, Pest 4, 19-Point Security Guard, and GitHub Loop Workflows.",
+  "author": {
+    "name": "Shamim",
+    "url": "https://github.com/shamimwhois"
+  },
+  "homepage": "https://github.com/shamimwhois/laravel-13-plugin",
+  "repository": "https://github.com/shamimwhois/laravel-13-plugin",
+  "license": "MIT",
+  "keywords": [
+    "laravel",
+    "laravel-13",
+    "php",
+    "codex",
+    "skills",
+    "security",
+    "pest",
+    "inertia",
+    "typescript",
+    "golang",
+    "rust",
+    "ai-sdk"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Laravel 13 & Polyglot PHP · Go · Rust · TS",
+    "shortDescription": "36 skills, 30 rules & 19-point security guard for Laravel 13, Go, Rust & Modern TS",
+    "longDescription": "Universal cross-IDE engineering skill pack covering Laravel 13 (PHP 8.5/8.6 GA), Official Laravel for Go (go.laravel.com v0.2 / Go 1.27), Official Laravel for Rust (laravel-rust 0.2 / Rust 2024), Modern Frontend & Full-Stack TypeScript (React 19.3, Next.js 16.4, Vue 3.5+/3.6, Nuxt 4, Svelte 5, NestJS 12, T3 Stack, Laravel Wayfinder), Complete Laravel AI SDK 1.x, Inertia.js v3, Pest 4 Full-Stack Testing, Enterprise MySQL 8.4/PostgreSQL ERDs, Top 10 Fintech Payment Gateways, 19-Point Security Guard, System Design Mindmaps, and SHA-Pinned GitHub All-Loop Workflows.",
+    "developerName": "Shamim (shamimwhois)",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Scaffold a Laravel 13 feature with strict PHP 8.6 typing, Inertia v3 + Wayfinder, and Pest 4 tests.",
+      "Run the 19-point Laravel Security Guard audit and generate defensive Pest security tests.",
+      "Build a Laravel 13 AI SDK 1.x agent with provider failover, SimilaritySearch RAG, and Approvable tools."
+    ],
+    "websiteURL": "https://github.com/shamimwhois/laravel-13-plugin",
+    "brandColor": "#FF2D20",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg",
+    "screenshots": [
+      "./assets/banner.png"
+    ]
+  }
+}

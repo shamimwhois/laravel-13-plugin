@@ -1,0 +1,6 @@
+{
+  "name": "laravel-13-plugin",
+  "version": "5.0.0",
+  "description": "Universal Polyglot Engineering Extension for Laravel 13 (PHP 8.5/8.6), Official Laravel Go & Rust, Modern Frontend/TS, Laravel AI SDK 1.x, Pest 4 & 19-Point Security Guard (36 Skills, 30 Rules, 5 Engineering Roles).",
+  "contextFileName": "GEMINI.md"
+}

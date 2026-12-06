@@ -1,6 +1,11 @@
 ---
 name: php-modern-syntax
-description: Authoritative Modern PHP 8.4, PHP 8.5.0 GA, and PHP 8.6.0 GA syntax reference, standard library guide, and cumulative migration checklist. Use when writing, upgrading, or refactoring PHP code to leverage PHP 8.6 Partial Function Application (? and ...), clamp(), Readonly property defaults, #[Override] on constants and enum cases, Time\Duration, SortDirection, Io\Poll\Context, StreamErrorMode/StreamException, Parameter DocComments, WeakMap reference assignment, object property writes on constants, PHP 8.5 pipe operator (|>), clone($obj, [...]), #[NoDiscard] + (void) cast, #[DelayedTargetValidation], #[Override] on properties, #[Deprecated] on traits/constants, final property promotion, asymmetric static visibility, closures/FCCs/casts in constant expressions, native Uri\Rfc3986\Uri & Uri\WhatWg\Url, array_first/array_last, Closure::getCurrent(), FILTER_THROW_ON_FAILURE, IntlListFormatter, and PHP 8.4 property hooks & asymmetric visibility.
+description: "Authoritative Modern PHP 8.4, PHP 8.5.0 GA, and PHP 8.6.0 GA syntax reference, standard library guide, and cumulative migration checklist. Use when writing, upgrading, or refactoring PHP code to leverage PHP 8.6 Partial Function Application (? and ...), clamp(), Readonly property defaults, #[Override] on constants and enum cases, Time\\Duration, SortDirection, Io\\Poll\\Context, StreamErrorMode/StreamException, Parameter DocComments, WeakMap reference assignment, object property writes on constants, PHP 8.5 pipe operator (|>), clone($obj, [...]), #[NoDiscard] + (void) cast, #[DelayedTargetValidation], #[Override] on properties, #[Deprecated] on traits/constants, final property promotion, asymmetric static visibility, closures/FCCs/casts in constant expressions, native Uri\\Rfc3986\\Uri & Uri\\WhatWg\\Url, array_first/array_last, Closure::getCurrent(), FILTER_THROW_ON_FAILURE, IntlListFormatter, and PHP 8.4 property hooks & asymmetric visibility."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: core
 ---
 
 # Modern PHP Syntax & Idioms Guide (PHP 8.4 – PHP 8.5.0 GA – PHP 8.6.0 GA)

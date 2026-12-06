@@ -1,6 +1,11 @@
 ---
 name: pest-testing
-description: Comprehensive master guide to testing Laravel 13 & PHP 8.5+ / 8.6+ applications with Pest 4 / Pest 3. Covers Unit & Domain Action tests, Feature/HTTP/RFC 7807 API tests, Architectural boundary presets (`arch()->preset()->php()/security()/laravel()/strict()`), Inertia.js v3 & Livewire v3/v4 UI tests, native Pest v4 Browser/Playwright E2E tests (`visit()`, `assertNoSmoke()`, `assertScreenshotMatches()`), First-Party Fakes (`Http`, `Queue`, `Event`, `Process`, `Agent::fake()`, MCP), Database/Concurrency/N+1 (`expectsDatabaseQueryCount()`, `lockForUpdate()`, `DB::afterCommit()`), Built-in Mutation Testing (`--mutate`, `covers()`, `mutates()`), Stress Testing (`stress()`), Type Coverage (`--type-coverage`), 19-Point Defensive Security Regression Testing (OWASP ASVS), and Sharded CI Quality Gates (`--parallel`, `--shard`).
+description: "Comprehensive master guide to testing Laravel 13 & PHP 8.5+ / 8.6+ applications with Pest 4 / Pest 3. Covers Unit & Domain Action tests, Feature/HTTP/RFC 7807 API tests, Architectural boundary presets (`arch()->preset()->php()/security()/laravel()/strict()`), Inertia.js v3 & Livewire v3/v4 UI tests, native Pest v4 Browser/Playwright E2E tests (`visit()`, `assertNoSmoke()`, `assertScreenshotMatches()`), First-Party Fakes (`Http`, `Queue`, `Event`, `Process`, `Agent::fake()`, MCP), Database/Concurrency/N+1 (`expectsDatabaseQueryCount()`, `lockForUpdate()`, `DB::afterCommit()`), Built-in Mutation Testing (`--mutate`, `covers()`, `mutates()`), Stress Testing (`stress()`), Type Coverage (`--type-coverage`), 19-Point Defensive Security Regression Testing (OWASP ASVS), and Sharded CI Quality Gates (`--parallel`, `--shard`)."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: security-testing
 ---
 
 # Pest 4 / Pest 3 Complete Testing & Defensive Security Verification Suite (Laravel 13 & PHP 8.5+ / 8.6+)

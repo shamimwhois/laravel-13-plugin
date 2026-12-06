@@ -1,12 +1,11 @@
 ---
 name: laravel-error-handling-and-pages
-description: >-
-  Production guide to Laravel 13 & PHP 8.6+ Error Handling, Custom Error Pages
-  (400-504), Reusable UI Error Components (inline field errors, summaries, error
-  boundaries, fallback cards), and HTTP/HTTPS Transport Error Components (419
-  CSRF refresh, 429 retry-after countdown, HTTPS enforcement, TLS/SSL failures,
-  mixed-content, offline/network recovery) across Blade, Livewire v3/v4, and
-  Inertia.js v3 (Vue 3 TS, React 19 TS, Svelte 5 Runes).
+description: "Production guide to Laravel 13 & PHP 8.6+ Error Handling, Custom Error Pages (400-504), Reusable UI Error Components (inline field errors, summaries, error boundaries, fallback cards), and HTTP/HTTPS Transport Error Components (419 CSRF refresh, 429 retry-after countdown, HTTPS enforcement, TLS/SSL failures, mixed-content, offline/network recovery) across Blade, Livewire v3/v4, and Inertia.js v3 (Vue 3 TS, React 19 TS, Svelte 5 Runes)."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: security-testing
 ---
 
 # Laravel 13 Error Handling, Error Pages & HTTP/HTTPS Error Components Skill

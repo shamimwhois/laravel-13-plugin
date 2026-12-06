@@ -1,0 +1,9 @@
+# GitHub Copilot Instructions — Laravel 13 & Polyglot PHP · Go · Rust · TS
+
+When generating, refactoring, testing, or reviewing code in this workspace, enforce the **30 Always-On Guardrails** in `rules/AGENTS.md` and consult the matching progressive-disclosure skill in `skills/<skill-name>/SKILL.md` (cataloged in `skills-catalog.json`):
+
+- **PHP & Laravel 13**: Require `declare(strict_types=1);` and sorted top-level `use` imports (zero inline leading backslashes). Gate PHP 8.5/8.6 syntax against `composer.json`. Keep controllers thin and invokable (`__invoke`), validate via Form Requests, serialize via API Resources, and use Laravel 13 `PreventRequestForgery` (never exempt `'*'`).
+- **Frontend & Full-Stack TypeScript**: Keep ALL imports strictly at the top of every `.ts`, `.tsx`, `.vue`, `.svelte`, and `.js` file (`verbatimModuleSyntax: true`, zero inline `import('...').Type` annotations). Use centralized typed route registries (**Laravel Wayfinder**, TanStack Router, Vue Router typed routes, Next.js 16 `typedRoutes`, NestJS 12 controllers, tRPC v11) with zero hardcoded URL strings.
+- **Polyglot Go & Rust**: Follow Official Laravel for Go (`go.laravel.com v0.2` / Go 1.25–1.27) and Official Laravel for Rust (`laravel-rust 0.2` / Rust 2024 Edition 1.99) conventions in `skills/laravel-for-go/` and `skills/laravel-for-rust/`.
+- **AI SDK (`laravel/ai` `1.x`) & Security**: Encapsulate agents with native PHP attributes, verify `conversationBelongsTo()` before `continue()`, treat `<user_input>` tagging as mitigation (enforce authorization in server-side tools), and enforce all 19 Laravel Security Guard defenses.
+- **Testing & CI**: Write Pest 4 / Pest 3 Unit, Feature/RFC 7807, Arch Presets, `expectsDatabaseQueryCount()`, Browser (`visit()`), Mutation, and security regression tests. Pin all GitHub Actions to 40-character commit SHAs with explicit minimal top-level `permissions:`.

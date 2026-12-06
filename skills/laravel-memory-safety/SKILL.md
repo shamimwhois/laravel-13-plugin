@@ -1,6 +1,11 @@
 ---
 name: laravel-memory-safety
-description: Memory safety, leak prevention, and high-throughput resource management for Laravel 13 & PHP 8.5+: Octane/FrankenPHP safety, cursor streaming, chunkById mutations, WeakMap caching, zero-memory file downloads, and queue daemon recycling.
+description: "Memory safety, leak prevention, and high-throughput resource management for Laravel 13 & PHP 8.5+: Octane/FrankenPHP safety, cursor streaming, chunkById mutations, WeakMap caching, zero-memory file downloads, and queue daemon recycling."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: database-fintech
 ---
 
 # Laravel 13 & PHP 8.5+ Memory Safety & Leak Prevention Skill

@@ -1,6 +1,11 @@
 ---
 name: modern-frontend-and-fullstack-ts
-description: Master guide to Clean Code, Top-Level Import Hygiene, Typed Frontend Route Management, and Latest 2026 Frontend & Full-Stack TypeScript Frameworks integrating with Laravel 13. Covers React 19.3 + React Compiler 1.0, Next.js 16.4+ (Turbopack, Cache Components `use cache`, `proxy.ts`, `typedRoutes`), Vue 3.5+/3.6 (Vapor Mode) & Nuxt 4 (`app/`), Svelte 5 + SvelteKit, NestJS 12 (native ESM + Standard Schema Zod/Valibot), T3 Stack (Next.js 16 + tRPC v11 + Drizzle ORM + Tailwind CSS v4 + TypeScript 5.9/6.0), TanStack Router/Start, Astro 5+, and Laravel 13 integrations (Inertia.js v3 + Laravel Wayfinder, Sanctum SPA Cookie/CSRF, BFF Proxy, OpenAPI TS Codegen).
+description: "Master guide to Clean Code, Top-Level Import Hygiene, Typed Frontend Route Management, and Latest 2026 Frontend & Full-Stack TypeScript Frameworks integrating with Laravel 13. Covers React 19.3 + React Compiler 1.0, Next.js 16.4+ (Turbopack, Cache Components `use cache`, `proxy.ts`, `typedRoutes`), Vue 3.5+/3.6 (Vapor Mode) & Nuxt 4 (`app/`), Svelte 5 + SvelteKit, NestJS 12 (native ESM + Standard Schema Zod/Valibot), T3 Stack (Next.js 16 + tRPC v11 + Drizzle ORM + Tailwind CSS v4 + TypeScript 5.9/6.0), TanStack Router/Start, Astro 5+, and Laravel 13 integrations (Inertia.js v3 + Laravel Wayfinder, Sanctum SPA Cookie/CSRF, BFF Proxy, OpenAPI TS Codegen)."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: frontend-ts
 ---
 
 # Modern Frontend & Full-Stack TypeScript Clean Code, Route Management & Laravel 13 Integration

@@ -1,6 +1,11 @@
 ---
 name: laravel-ai-sdk
-description: Master guide to Laravel 13 & PHP 8.5+ / 8.6+ Official AI SDK (`laravel/ai` 1.x): All 14 Agent Attributes (`#[Provider]`, `#[Model]`, `#[MaxSteps]`, `#[MaxTokens]`, `#[Temperature]`, `#[TopP]`, `#[Timeout]`, `#[UseCheapestModel]`, `#[UseSmartestModel]`, `#[CacheInstructions]`, `#[CacheToolDefinitions]`, `#[RepairToolCalls]`, `#[Strict]`, `#[WithoutBroadcasting]`), Provider Failover Chains, Dedicated & Anonymous Agents, Conversational Memory (`RemembersConversations`), Local/Provider/MCP/Multi-Agent Tools (`SimilaritySearch`, `McpServerTool`, `AgentTool`, `WebSearch`, `WebFetch`, `FileSearch`, `CodeExecution`, `ToolSearch`), Agent Skills (`HasSkills`, `Skill::fromDirectory`), Human-in-the-Loop Approvals (`Approvable`), Agent Middleware (`HasMiddleware`), Structured Outputs, Embeddings, Reranking, Classification, Image, Audio, Transcription, Vector Stores, SSE/Vercel Streaming, Queues, and Deterministic Fakes (`AgentPrompt`).
+description: "Master guide to Laravel 13 & PHP 8.5+ / 8.6+ Official AI SDK (`laravel/ai` 1.x): All 14 Agent Attributes (`#[Provider]`, `#[Model]`, `#[MaxSteps]`, `#[MaxTokens]`, `#[Temperature]`, `#[TopP]`, `#[Timeout]`, `#[UseCheapestModel]`, `#[UseSmartestModel]`, `#[CacheInstructions]`, `#[CacheToolDefinitions]`, `#[RepairToolCalls]`, `#[Strict]`, `#[WithoutBroadcasting]`), Provider Failover Chains, Dedicated & Anonymous Agents, Conversational Memory (`RemembersConversations`), Local/Provider/MCP/Multi-Agent Tools (`SimilaritySearch`, `McpServerTool`, `AgentTool`, `WebSearch`, `WebFetch`, `FileSearch`, `CodeExecution`, `ToolSearch`), Agent Skills (`HasSkills`, `Skill::fromDirectory`), Human-in-the-Loop Approvals (`Approvable`), Agent Middleware (`HasMiddleware`), Structured Outputs, Embeddings, Reranking, Classification, Image, Audio, Transcription, Vector Stores, SSE/Vercel Streaming, Queues, and Deterministic Fakes (`AgentPrompt`)."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: ai-mcp
 ---
 
 # Laravel 13 Official AI SDK Kit (`laravel/ai` 1.x — PHP 8.5+ / 8.6+)

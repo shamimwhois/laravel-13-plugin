@@ -1,11 +1,11 @@
 ---
 name: laravel-edge-and-supply-chain-guard
-description: >-
-  Deep-dive Laravel, PHP & infrastructure security guard for edge, transport,
-  configuration, and supply-chain vulnerabilities: SSRF, Leaked Secrets, Using
-  Components with Known Vulnerabilities (CVEs), Improper Assets Management
-  (Debug Mode On), Clickjacking, CORS Misconfiguration, and HTTP Request
-  Smuggling. Load when auditing or hardening any of these 7 classes.
+description: "Deep-dive Laravel, PHP & infrastructure security guard for edge, transport, configuration, and supply-chain vulnerabilities: SSRF, Leaked Secrets, Using Components with Known Vulnerabilities (CVEs), Improper Assets Management (Debug Mode On), Clickjacking, CORS Misconfiguration, and HTTP Request Smuggling. Load when auditing or hardening any of these 7 classes."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: security-testing
 ---
 
 # Laravel Edge, Config & Supply Chain Guard

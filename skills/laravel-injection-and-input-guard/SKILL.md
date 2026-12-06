@@ -1,11 +1,11 @@
 ---
 name: laravel-injection-and-input-guard
-description: >-
-  Deep-dive Laravel & PHP security guard for injection and unsafe input
-  vulnerabilities: SQL Injection (SQLi), Cross-Site Scripting (XSS), Path
-  Traversal & Zip Slip, Command Injection, Insecure Deserialization & phar://
-  chains, XML External Entity (XXE) Injection, and Server-Side Template
-  Injection (SSTI). Load when auditing or hardening any of these 7 classes.
+description: "Deep-dive Laravel & PHP security guard for injection and unsafe input vulnerabilities: SQL Injection (SQLi), Cross-Site Scripting (XSS), Path Traversal & Zip Slip, Command Injection, Insecure Deserialization & phar:// chains, XML External Entity (XXE) Injection, and Server-Side Template Injection (SSTI). Load when auditing or hardening any of these 7 classes."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: security-testing
 ---
 
 # Laravel Injection & Input Guard

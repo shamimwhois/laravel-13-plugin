@@ -1,6 +1,11 @@
 ---
 name: laravel-api-design
-description: Production-grade RESTful API architecture for Laravel 13 & PHP 8.5+: URL versioning, HTTP status codes, RFC 7807 problem details, JsonResource, FormRequests, DTOs, Sanctum authentication, tiered rate limiting, and idempotency.
+description: "Production-grade RESTful API architecture for Laravel 13 & PHP 8.5+: URL versioning, HTTP status codes, RFC 7807 problem details, JsonResource, FormRequests, DTOs, Sanctum authentication, tiered rate limiting, and idempotency."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: core
 ---
 
 # Laravel 13 & PHP 8.5+ API Design Skill

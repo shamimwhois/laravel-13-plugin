@@ -1,13 +1,11 @@
 ---
 name: laravel-request-and-cache-handling
-description: >-
-  Master guide to Resilient Request Handling (inbound correlation X-Request-Id
-  Context, Form Requests + DTOs + JsonSchema::rules(), Idempotency-Key locks,
-  tiered RateLimiter, HTTPS/TrustProxies/TrustHosts, outbound Http:: timeouts,
-  exponential retries, TLS enforcement, SSRF defense, circuit breakers) and
-  Resilient Cache Handling (Laravel 13 failover store, RedisException &
-  LockTimeoutException recovery, Cache::flexible SWR, versioned multi-tenant
-  keys, and HTTP Cache-Control / ETag / no-store on errors) in Laravel 13 & PHP 8.6+.
+description: "Master guide to Resilient Request Handling (inbound correlation X-Request-Id Context, Form Requests + DTOs + JsonSchema::rules(), Idempotency-Key locks, tiered RateLimiter, HTTPS/TrustProxies/TrustHosts, outbound Http:: timeouts, exponential retries, TLS enforcement, SSRF defense, circuit breakers) and Resilient Cache Handling (Laravel 13 failover store, RedisException & LockTimeoutException recovery, Cache::flexible SWR, versioned multi-tenant keys, and HTTP Cache-Control / ETag / no-store on errors) in Laravel 13 & PHP 8.6+."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: security-testing
 ---
 
 # Laravel 13 Resilient Request & Cache Handling Skill

@@ -1,6 +1,11 @@
 ---
 name: laravel-scaffolding
-description: End-to-end blueprint for scaffolding fullstack Laravel 13 features: Migrations, Models, Factories, Seeders, Form Requests, Controllers, and Routes adhering to PHP 8.5+ syntax and PHPStan Level 8 standards.
+description: "End-to-end blueprint for scaffolding fullstack Laravel 13 features: Migrations, Models, Factories, Seeders, Form Requests, Controllers, and Routes adhering to PHP 8.5+ syntax and PHPStan Level 8 standards."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: core
 ---
 
 # Laravel 13 Feature Scaffolding Blueprint (PHP 8.5+)

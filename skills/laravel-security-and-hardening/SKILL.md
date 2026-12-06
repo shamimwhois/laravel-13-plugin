@@ -1,6 +1,11 @@
 ---
 name: laravel-security-and-hardening
-description: Enterprise security hardening and anti-hacking architecture for Laravel 13 & PHP 8.5+: OWASP Top 10 defense, SSRF filtering, timing attack immunity (hash_equals), safe binary uploads, IDOR scoped bindings, SQL parameterization, and Pest security tests.
+description: "Enterprise security hardening and anti-hacking architecture for Laravel 13 & PHP 8.5+: OWASP Top 10 defense, SSRF filtering, timing attack immunity (hash_equals), safe binary uploads, IDOR scoped bindings, SQL parameterization, and Pest security tests."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: security-testing
 ---
 
 # Laravel 13 & PHP 8.5+ Security Hardening & Hacker Defense Skill

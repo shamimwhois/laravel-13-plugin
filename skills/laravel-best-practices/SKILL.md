@@ -1,6 +1,11 @@
 ---
 name: laravel-best-practices
-description: Comprehensive architecture, request lifecycle, performance, security, PHPStan static analysis, and testing patterns for Laravel 13 & PHP 8.5+ applications.
+description: "Comprehensive architecture, request lifecycle, performance, security, PHPStan static analysis, and testing patterns for Laravel 13 & PHP 8.5+ applications."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: core
 ---
 
 # Laravel 13 Best Practices & Architecture Guide
