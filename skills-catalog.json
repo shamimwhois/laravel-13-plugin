@@ -1,0 +1,497 @@
+{
+  "name": "laravel-13-plugin",
+  "version": "5.0.0",
+  "repository": "https://github.com/shamimwhois/laravel-13-plugin",
+  "npxSkillsCommand": "npx skills add https://github.com/shamimwhois/laravel-13-plugin",
+  "bundles": [
+    {
+      "id": "core",
+      "name": "Core Laravel 13, Modern PHP 8.5/8.6 & Architecture",
+      "description": "Strict PHP 8.5/8.6 GA syntax, Laravel 13 core lifecycle, invokable controllers, routing, RFC 7807 APIs, scaffolding, artisan make, PHPStan Max, architectural patterns, console scheduling & dead-code purging.",
+      "skills": [
+        "architectural-decision-matrix",
+        "artisan-make-commands",
+        "laravel-api-design",
+        "laravel-best-practices",
+        "laravel-console-and-scheduling",
+        "laravel-controllers-and-middleware",
+        "laravel-dead-code-elimination",
+        "laravel-project-structure",
+        "laravel-routing",
+        "laravel-scaffolding",
+        "php-modern-syntax",
+        "phpstan-larastan"
+      ]
+    },
+    {
+      "id": "frontend-ts",
+      "name": "Frontend, Inertia v3, Livewire, Modern TS & Design Craft",
+      "description": "Inertia.js v3 + Wayfinder, Blade/Livewire v3/v4, 4-tier layout scoping, anti-AI-slop design craft, and strict top-level import & typed-route TS stacks (React 19.3, Next.js 16.4, Vue 3.6/Nuxt 4, Svelte 5, NestJS 12, T3 Stack, TanStack, Astro).",
+      "skills": [
+        "laravel-frontend-blade-livewire",
+        "laravel-frontend-design-craft",
+        "laravel-frontend-layouts-and-pages",
+        "laravel-inertia-spa",
+        "modern-frontend-and-fullstack-ts"
+      ]
+    },
+    {
+      "id": "security-testing",
+      "name": "19-Point Security Guard, Pest 4 Testing & Resilience",
+      "description": "Full Pest 4 / Pest 3 testing (Playwright Browser, Mutation, Stressless, Arch Presets), 19-point Laravel Security Guard orchestrator + 3 deep-dive domain guards + static scanner, unified error handling & request/cache resilience.",
+      "skills": [
+        "laravel-auth-and-access-guard",
+        "laravel-edge-and-supply-chain-guard",
+        "laravel-error-handling-and-pages",
+        "laravel-injection-and-input-guard",
+        "laravel-request-and-cache-handling",
+        "laravel-security-and-hardening",
+        "laravel-security-guard",
+        "pest-testing"
+      ]
+    },
+    {
+      "id": "ai-mcp",
+      "name": "Laravel 13 AI SDK 1.x & Model Context Protocol",
+      "description": "Complete official laravel/ai 1.x agent kit (14 PHP attributes, failover, multimodal APIs, RAG SimilaritySearch, Approvable tools, HasSkills, HasMiddleware, AgentPrompt fakes) and official laravel/mcp servers.",
+      "skills": [
+        "laravel-ai-sdk",
+        "laravel-mcp"
+      ]
+    },
+    {
+      "id": "database-fintech",
+      "name": "Database/ERD/MySQL 8.4, Eloquent, Caching, Memory & Payments",
+      "description": "Physical Mermaid ERDs, MySQL 8.4 LTS Online DDL & partitioning, Eloquent PHP 8 attributes, Top 10 fintech payment gateways with HMAC replay defense & double-entry ledgers, Redis/Valkey caching & Octane O(1) memory safety.",
+      "skills": [
+        "laravel-database-architecture",
+        "laravel-eloquent-orm",
+        "laravel-memory-safety",
+        "laravel-payment-gateways",
+        "laravel-performance-and-caching"
+      ]
+    },
+    {
+      "id": "polyglot-devops",
+      "name": "Official Laravel Go & Rust, System Design Mindmaps & GitHub Loops",
+      "description": "Official Laravel for Go (go.laravel.com v0.2 / Go 1.27), Official Laravel for Rust (laravel-rust 0.2 / Rust 2024), polyglot system design mindmaps + Distributed DB Mesh + K8s/OTel, and SHA-pinned GitHub All-Loop workflows.",
+      "skills": [
+        "github-loop-workflows",
+        "laravel-for-go",
+        "laravel-for-rust",
+        "system-design-mindmaps-and-infrastructure"
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "id": "antigravity",
+      "name": "Google Antigravity",
+      "projectSkillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.gemini/config/skills",
+      "rulesFile": "AGENTS.md",
+      "agentsDir": ".agents/agents",
+      "detectPaths": [
+        "~/.gemini/config",
+        ".agents"
+      ]
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "projectSkillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.cursor/skills",
+      "rulesFile": ".cursor/rules/laravel-13-polyglot.mdc",
+      "agentsDir": ".cursor/agents",
+      "detectPaths": [
+        "~/.cursor",
+        ".cursor"
+      ]
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "projectSkillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.config/opencode/skills",
+      "rulesFile": "AGENTS.md",
+      "agentsDir": ".opencode/agents",
+      "detectPaths": [
+        "~/.config/opencode",
+        ".opencode"
+      ]
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "projectSkillsDir": ".claude/skills",
+      "globalSkillsDir": "~/.claude/skills",
+      "rulesFile": "CLAUDE.md",
+      "agentsDir": ".claude/agents",
+      "detectPaths": [
+        "~/.claude",
+        ".claude"
+      ]
+    },
+    {
+      "id": "codex",
+      "name": "OpenAI Codex CLI",
+      "projectSkillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
+      "rulesFile": "AGENTS.md",
+      "agentsDir": ".codex/agents",
+      "detectPaths": [
+        "~/.codex",
+        ".codex"
+      ]
+    },
+    {
+      "id": "github-copilot",
+      "name": "GitHub Copilot / VS Code",
+      "projectSkillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.copilot/skills",
+      "rulesFile": ".github/copilot-instructions.md",
+      "agentsDir": ".github/agents",
+      "detectPaths": [
+        "~/.copilot",
+        ".github/copilot-instructions.md"
+      ]
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Google Gemini CLI",
+      "projectSkillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.gemini/skills",
+      "rulesFile": "GEMINI.md",
+      "agentsDir": ".gemini/agents",
+      "detectPaths": [
+        "~/.gemini",
+        ".gemini"
+      ]
+    },
+    {
+      "id": "windsurf",
+      "name": "Windsurf",
+      "projectSkillsDir": ".windsurf/skills",
+      "globalSkillsDir": "~/.codeium/windsurf/skills",
+      "rulesFile": ".windsurf/rules/laravel-13-polyglot.md",
+      "agentsDir": null,
+      "detectPaths": [
+        "~/.codeium/windsurf",
+        ".windsurf"
+      ]
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "projectSkillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
+      "rulesFile": "AGENTS.md",
+      "agentsDir": null,
+      "detectPaths": [
+        "~/.cline",
+        ".clinerules"
+      ]
+    },
+    {
+      "id": "roo",
+      "name": "Roo Code",
+      "projectSkillsDir": ".roo/skills",
+      "globalSkillsDir": "~/.roo/skills",
+      "rulesFile": ".roo/rules/laravel-13-polyglot.md",
+      "agentsDir": null,
+      "detectPaths": [
+        "~/.roo",
+        ".roo"
+      ]
+    },
+    {
+      "id": "kiro-cli",
+      "name": "Kiro CLI",
+      "projectSkillsDir": ".kiro/skills",
+      "globalSkillsDir": "~/.kiro/skills",
+      "rulesFile": "AGENTS.md",
+      "agentsDir": null,
+      "detectPaths": [
+        "~/.kiro",
+        ".kiro"
+      ]
+    },
+    {
+      "id": "trae",
+      "name": "Trae",
+      "projectSkillsDir": ".trae/skills",
+      "globalSkillsDir": "~/.trae/skills",
+      "rulesFile": "AGENTS.md",
+      "agentsDir": null,
+      "detectPaths": [
+        "~/.trae",
+        ".trae"
+      ]
+    },
+    {
+      "id": "amp",
+      "name": "Amp",
+      "projectSkillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.config/agents/skills",
+      "rulesFile": "AGENTS.md",
+      "agentsDir": null,
+      "detectPaths": [
+        "~/.config/amp",
+        "~/.config/agents"
+      ]
+    },
+    {
+      "id": "goose",
+      "name": "Goose",
+      "projectSkillsDir": ".goose/skills",
+      "globalSkillsDir": "~/.config/goose/skills",
+      "rulesFile": "AGENTS.md",
+      "agentsDir": null,
+      "detectPaths": [
+        "~/.config/goose",
+        ".goose"
+      ]
+    },
+    {
+      "id": "zed",
+      "name": "Zed",
+      "projectSkillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
+      "rulesFile": "AGENTS.md",
+      "agentsDir": null,
+      "detectPaths": [
+        "~/.config/zed",
+        ".zed"
+      ]
+    },
+    {
+      "id": "universal",
+      "name": "Universal (.agents/skills)",
+      "projectSkillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.config/agents/skills",
+      "rulesFile": "AGENTS.md",
+      "agentsDir": ".agents/agents",
+      "detectPaths": [
+        ".agents"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "slug": "architectural-decision-matrix",
+      "bundle": "core",
+      "path": "skills/architectural-decision-matrix",
+      "description": "Comprehensive framework for evaluating and choosing software architecture patterns in Laravel 13 & PHP 8.5+. Analyzes the Top 10 patterns (MVC, Action-Driven, Modular Monolith, DDD, Hexagonal, CQRS, EDA, Clean Architecture) across complexity, velocity, testability, team topology, and scalability."
+    },
+    {
+      "slug": "artisan-make-commands",
+      "bundle": "core",
+      "path": "skills/artisan-make-commands",
+      "description": "Complete catalog of all 30+ Laravel 13 `php artisan make:*` generator commands with CLI syntax, options, PHP 8.5+ code examples, and architectural rules. Use when generating or scaffolding any Laravel component."
+    },
+    {
+      "slug": "github-loop-workflows",
+      "bundle": "polyglot-devops",
+      "path": "skills/github-loop-workflows",
+      "description": "Master guide to GitHub All-Loop Systems & Autonomous Engineering Feedback Workflows. Covers the 6 Core Engineering Loops (Inner Dev Verification Loop, Bounded Ralph Iterative Agent Loop, PR Triage & Review Loop, Tag-Verified Release CD Loop, Scheduled Health/Drift/Security Audit Loop with deduplicated issue auto-open/auto-close, and Telemetry-to-Regression Incident Loop), SHA-pinned least-privilege GitHub Actions security, fork-safe triggers, concurrency controls, and multi-role engineering delegation."
+    },
+    {
+      "slug": "laravel-ai-sdk",
+      "bundle": "ai-mcp",
+      "path": "skills/laravel-ai-sdk",
+      "description": "Master guide to Laravel 13 & PHP 8.5+ / 8.6+ Official AI SDK (`laravel/ai` 1.x): All 14 Agent Attributes (`#[Provider]`, `#[Model]`, `#[MaxSteps]`, `#[MaxTokens]`, `#[Temperature]`, `#[TopP]`, `#[Timeout]`, `#[UseCheapestModel]`, `#[UseSmartestModel]`, `#[CacheInstructions]`, `#[CacheToolDefinitions]`, `#[RepairToolCalls]`, `#[Strict]`, `#[WithoutBroadcasting]`), Provider Failover Chains, Dedicated & Anonymous Agents, Conversational Memory (`RemembersConversations`), Local/Provider/MCP/Multi-Agent Tools (`SimilaritySearch`, `McpServerTool`, `AgentTool`, `WebSearch`, `WebFetch`, `FileSearch`, `CodeExecution`, `ToolSearch`), Agent Skills (`HasSkills`, `Skill::fromDirectory`), Human-in-the-Loop Approvals (`Approvable`), Agent Middleware (`HasMiddleware`), Structured Outputs, Embeddings, Reranking, Classification, Image, Audio, Transcription, Vector Stores, SSE/Vercel Streaming, Queues, and Deterministic Fakes (`AgentPrompt`)."
+    },
+    {
+      "slug": "laravel-api-design",
+      "bundle": "core",
+      "path": "skills/laravel-api-design",
+      "description": "Production-grade RESTful API architecture for Laravel 13 & PHP 8.5+: URL versioning, HTTP status codes, RFC 7807 problem details, JsonResource, FormRequests, DTOs, Sanctum authentication, tiered rate limiting, and idempotency."
+    },
+    {
+      "slug": "laravel-auth-and-access-guard",
+      "bundle": "security-testing",
+      "path": "skills/laravel-auth-and-access-guard",
+      "description": "Deep-dive Laravel & PHP security guard for authentication, authorization, and request-integrity vulnerabilities: Cross-Site Request Forgery (CSRF), Broken Access Control (IDOR / Policies / Scoped Bindings / Livewire #[Locked]), Mass Assignment, Open Redirect, and Broken Authentication. Load when auditing or hardening any of these 5 classes."
+    },
+    {
+      "slug": "laravel-best-practices",
+      "bundle": "core",
+      "path": "skills/laravel-best-practices",
+      "description": "Comprehensive architecture, request lifecycle, performance, security, PHPStan static analysis, and testing patterns for Laravel 13 & PHP 8.5+ applications."
+    },
+    {
+      "slug": "laravel-console-and-scheduling",
+      "bundle": "core",
+      "path": "skills/laravel-console-and-scheduling",
+      "description": "Master guide to Laravel 13 & PHP 8.5+ Console Commands, CLI signature syntax, concurrency isolation (Isolatable), Laravel Prompts, memory safety, and scheduled tasks in routes/console.php."
+    },
+    {
+      "slug": "laravel-controllers-and-middleware",
+      "bundle": "core",
+      "path": "skills/laravel-controllers-and-middleware",
+      "description": "Modern Laravel 13 & PHP 8.5+ controller and middleware architecture: Single-Action Invokables (__invoke), Form Request to DTO pipeline, fluent middleware in bootstrap/app.php, terminable middleware, and Pest 4 / 3 tests."
+    },
+    {
+      "slug": "laravel-database-architecture",
+      "bundle": "database-fintech",
+      "path": "skills/laravel-database-architecture",
+      "description": "Master guide to enterprise database schema design, Mermaid ERD modeling, MySQL 8.4 LTS InnoDB clustered storage physics vs PostgreSQL, zero-downtime Online DDL (ALGORITHM=INSTANT/INPLACE, LOCK=NONE, Error 1553 FK swap, Expand->Migrate->Contract), Eloquent PHP 8 attributes, typed relationship generics, Primary/Foreign Key strategies (Dual BIGINT+BINARY(16) UUID, ULID, UUIDv7, Composite Partition PK), ESR composite & Virtual Generated JSON indexes, sargability, 1M+ row Keyset/Deferred Join pagination, SHA-256 hash-sharded media storage, RANGE COLUMNS partitioning, 4-tier Polyglot AI + Transactional Outbox architecture, ProxySQL pooling, separate-instance Redis isolation, MassPrunable cleanup, and EXPLAIN ANALYZE diagnostics in Laravel 13 & PHP 8.5+/8.6+."
+    },
+    {
+      "slug": "laravel-dead-code-elimination",
+      "bundle": "core",
+      "path": "skills/laravel-dead-code-elimination",
+      "description": "Master guide and automated toolkit for dead code elimination, zombie logic detection, unused route/import pruning, legacy skeleton cleanup, Rector SetList::DEAD_CODE, and composer-unused in Laravel 13 & PHP 8.6+."
+    },
+    {
+      "slug": "laravel-edge-and-supply-chain-guard",
+      "bundle": "security-testing",
+      "path": "skills/laravel-edge-and-supply-chain-guard",
+      "description": "Deep-dive Laravel, PHP & infrastructure security guard for edge, transport, configuration, and supply-chain vulnerabilities: SSRF, Leaked Secrets, Using Components with Known Vulnerabilities (CVEs), Improper Assets Management (Debug Mode On), Clickjacking, CORS Misconfiguration, and HTTP Request Smuggling. Load when auditing or hardening any of these 7 classes."
+    },
+    {
+      "slug": "laravel-eloquent-orm",
+      "bundle": "database-fintech",
+      "path": "skills/laravel-eloquent-orm",
+      "description": "Master guide to Laravel 13 Eloquent ORM: native PHP attribute declarations, custom query builders with PHPStan generic types, method-based casts, vector similarity search, and high-performance eager loading."
+    },
+    {
+      "slug": "laravel-error-handling-and-pages",
+      "bundle": "security-testing",
+      "path": "skills/laravel-error-handling-and-pages",
+      "description": "Production guide to Laravel 13 & PHP 8.6+ Error Handling, Custom Error Pages (400-504), Reusable UI Error Components (inline field errors, summaries, error boundaries, fallback cards), and HTTP/HTTPS Transport Error Components (419 CSRF refresh, 429 retry-after countdown, HTTPS enforcement, TLS/SSL failures, mixed-content, offline/network recovery) across Blade, Livewire v3/v4, and Inertia.js v3 (Vue 3 TS, React 19 TS, Svelte 5 Runes)."
+    },
+    {
+      "slug": "laravel-for-go",
+      "bundle": "polyglot-devops",
+      "path": "skills/laravel-for-go",
+      "description": "Master guide to Official Laravel for Go (`go.laravel.com` v0.2+, released Dec 2026) and Modern Go 1.25 / 1.26 / 1.27 architecture. Covers canonical project layout (`bootstrap/app.go`, `routes/`, `handlers/`, `models/`, `services/services.go`, `jobs/`, `commands/`, `database/`, `tests/feature/`), idiomatic `net/http` + goroutines, explicit `services.From(ctx)` wiring, typed `[]models.T` queries, `r.Validate` / `validation.For`, `auth.Session[models.User]`, durable workflows, Inertia v3 + Vite, OpenTelemetry tracing, `tests.New(t)` fakes, Go 1.27 generic methods / `encoding/json/v2` / `crypto/mldsa` / stdlib `uuid`, Go 1.26 `new(expr)` / self-referential generics / `errors.AsType`, Go 1.25 container-aware `GOMAXPROCS` / `testing/synctest`, and polyglot Laravel PHP <-> Go sidecar integration."
+    },
+    {
+      "slug": "laravel-for-rust",
+      "bundle": "polyglot-devops",
+      "path": "skills/laravel-for-rust",
+      "description": "Master guide to Official Laravel for Rust (`laravel-rust` 0.2+, `github.com/laravel/rust` & `laravel/rust-framework`) and Modern Rust 2024 Edition (Rust 1.85–1.99+) architecture. Covers canonical project layout (`src/main.rs` with `mimalloc`, `src/app.rs` `Application::configure()`, `src/routes/`, `src/http/handlers/`, `src/http/middleware/`, `src/models/` with `#[model]` / `#[derive(Authenticatable)]` / `#[factory]` / `create!`, `database/migrations/`, `tests/` with `#[laravel::test]`), `Valid<T>` / `Query<T>` extractors, `#[policy]` authorization, Inertia v3 + SSR, durable workflows, Rust 2024 RPIT lifetime capture, `if let` temporary drop rules, native `async |...|` closures, `let` chains, Axum 0.8 + Tokio, LLD default linker, v0 symbol mangling, and polyglot Laravel PHP <-> Rust sidecar integration."
+    },
+    {
+      "slug": "laravel-frontend-blade-livewire",
+      "bundle": "frontend-ts",
+      "path": "skills/laravel-frontend-blade-livewire",
+      "description": "Enterprise guide to Laravel 13 Blade component architecture, slots, attribute bags, Alpine.js, and Livewire v3 & v4 reactive full-stack components, wire:stream AI token streaming, #[Computed], #[Lazy], #[Locked], and Pest 3 testing."
+    },
+    {
+      "slug": "laravel-frontend-design-craft",
+      "bundle": "frontend-ts",
+      "path": "skills/laravel-frontend-design-craft",
+      "description": "Master guide to professional frontend design craft, anti-AI-slop aesthetics, art direction, and design system governance for Laravel 13 & PHP 8.6+ applications. Synthesizes Paul Bakaus's Impeccable (pbakaus/impeccable), Leon Lin's Taste Skill (Leonxlnx/taste-skill), and Hassan El Mghari's Hallmark (nutlope/hallmark) into Blade, Livewire v3/v4, and Inertia.js v3 (Vue 3, React 19, Svelte 5) frontends. Eliminates generic AI tropes, enforces the Hero viewport invariant, mandates token-based design systems, and runs automated anti-pattern audits via npx impeccable detect and sloplint."
+    },
+    {
+      "slug": "laravel-frontend-layouts-and-pages",
+      "bundle": "frontend-ts",
+      "path": "skills/laravel-frontend-layouts-and-pages",
+      "description": "Standardized directory organization, multi-domain layouts (admin, customer, auth, public), component categorization (ui, icon, app/*), and page structure across Blade, Livewire v3/v4, Vue 3 (TS), React 19 (TS), and Svelte 5."
+    },
+    {
+      "slug": "laravel-inertia-spa",
+      "bundle": "frontend-ts",
+      "path": "skills/laravel-inertia-spa",
+      "description": "Production guide for building Laravel 13 Single-Page Applications (SPAs) with Inertia.js v3 (client v3.11.0 & inertiajs/inertia-laravel v3.8.0), Vue 3 (TypeScript), React 19+ (TypeScript), Svelte 5+ (Runes), @inertiajs/vite zero-config & Dev SSR, Built-in XHR client & interceptors, useHttp(), Optimistic Updates, Instant Visits, Layout Props, <Form> with Precognition, Deferred/Optional/Once/Live Props, InfiniteScroll, QUERY method, Blade <x-inertia::head>/<x-inertia::app>, Inertia::handleExceptionsUsing(), and Pest 3 testing."
+    },
+    {
+      "slug": "laravel-injection-and-input-guard",
+      "bundle": "security-testing",
+      "path": "skills/laravel-injection-and-input-guard",
+      "description": "Deep-dive Laravel & PHP security guard for injection and unsafe input vulnerabilities: SQL Injection (SQLi), Cross-Site Scripting (XSS), Path Traversal & Zip Slip, Command Injection, Insecure Deserialization & phar:// chains, XML External Entity (XXE) Injection, and Server-Side Template Injection (SSTI). Load when auditing or hardening any of these 7 classes."
+    },
+    {
+      "slug": "laravel-mcp",
+      "bundle": "ai-mcp",
+      "path": "skills/laravel-mcp",
+      "description": "Master guide to Model Context Protocol (MCP) in Laravel 13 & PHP 8.5+: Building first-party MCP Servers (make:mcp-server, make:mcp-tool, make:mcp-resource, make:mcp-prompt), stdio and SSE web transports (routes/ai.php), client connections, security, and Pest 3 testing."
+    },
+    {
+      "slug": "laravel-memory-safety",
+      "bundle": "database-fintech",
+      "path": "skills/laravel-memory-safety",
+      "description": "Memory safety, leak prevention, and high-throughput resource management for Laravel 13 & PHP 8.5+: Octane/FrankenPHP safety, cursor streaming, chunkById mutations, WeakMap caching, zero-memory file downloads, and queue daemon recycling."
+    },
+    {
+      "slug": "laravel-payment-gateways",
+      "bundle": "database-fintech",
+      "path": "skills/laravel-payment-gateways",
+      "description": "Master guide and unified multi-driver architecture for integrating Top 10 payment gateways (Stripe, bKash Tokenized Checkout, Binance Pay Crypto, PayPal, Razorpay, Paddle, Mollie, Adyen, Square, SSLCommerz) in Laravel 13 & PHP 8.6+ with webhook signature verification, atomic idempotency, and PCI-DSS compliance."
+    },
+    {
+      "slug": "laravel-performance-and-caching",
+      "bundle": "database-fintech",
+      "path": "skills/laravel-performance-and-caching",
+      "description": "High-performance caching, payload compression (igbinary, zstd), Stale-While-Revalidate (Cache::flexible), atomic lock concurrency, OPcache/JIT tuning, and refactoring messy procedural caching into clean repository decorators."
+    },
+    {
+      "slug": "laravel-project-structure",
+      "bundle": "core",
+      "path": "skills/laravel-project-structure",
+      "description": "Master blueprints, directory tree patterns, and canonical folder hierarchies for Laravel 13 & PHP 8.6+ architectural paradigms (Action-Driven Monolith, Domain-Driven Design, Modular Monolith, Hexagonal/Ports & Adapters, CQRS, and Clean Architecture)."
+    },
+    {
+      "slug": "laravel-request-and-cache-handling",
+      "bundle": "security-testing",
+      "path": "skills/laravel-request-and-cache-handling",
+      "description": "Master guide to Resilient Request Handling (inbound correlation X-Request-Id Context, Form Requests + DTOs + JsonSchema::rules(), Idempotency-Key locks, tiered RateLimiter, HTTPS/TrustProxies/TrustHosts, outbound Http:: timeouts, exponential retries, TLS enforcement, SSRF defense, circuit breakers) and Resilient Cache Handling (Laravel 13 failover store, RedisException & LockTimeoutException recovery, Cache::flexible SWR, versioned multi-tenant keys, and HTTP Cache-Control / ETag / no-store on errors) in Laravel 13 & PHP 8.6+."
+    },
+    {
+      "slug": "laravel-routing",
+      "bundle": "core",
+      "path": "skills/laravel-routing",
+      "description": "Master guide to Laravel 13 routing architecture: single-action invokable controllers, route groups & prefixes, route model binding & scoped bindings, parameter constraints (`whereUlid`, `whereUuid`), per-second rate limiting, and `/up` health checks."
+    },
+    {
+      "slug": "laravel-scaffolding",
+      "bundle": "core",
+      "path": "skills/laravel-scaffolding",
+      "description": "End-to-end blueprint for scaffolding fullstack Laravel 13 features: Migrations, Models, Factories, Seeders, Form Requests, Controllers, and Routes adhering to PHP 8.5+ syntax and PHPStan Level 8 standards."
+    },
+    {
+      "slug": "laravel-security-and-hardening",
+      "bundle": "security-testing",
+      "path": "skills/laravel-security-and-hardening",
+      "description": "Enterprise security hardening and anti-hacking architecture for Laravel 13 & PHP 8.5+: OWASP Top 10 defense, SSRF filtering, timing attack immunity (hash_equals), safe binary uploads, IDOR scoped bindings, SQL parameterization, and Pest security tests."
+    },
+    {
+      "slug": "laravel-security-guard",
+      "bundle": "security-testing",
+      "path": "skills/laravel-security-guard",
+      "description": "Master Laravel & PHP Security Guard orchestrator for auditing, hardening, and testing applications against 19 critical vulnerability classes: SQL Injection, XSS, CSRF, Broken Access Control (IDOR), SSRF, Path Traversal, Command Injection, Mass Assignment, Open Redirect, Leaked Secrets, Known Vulnerable Components (CVEs), Improper Assets Management (Debug Mode On), Broken Authentication, Insecure Deserialization, XXE, SSTI, Clickjacking, CORS Misconfiguration, and HTTP Request Smuggling. Use whenever the user asks to audit, harden, scan, or build a security guard for a Laravel application."
+    },
+    {
+      "slug": "modern-frontend-and-fullstack-ts",
+      "bundle": "frontend-ts",
+      "path": "skills/modern-frontend-and-fullstack-ts",
+      "description": "Master guide to Clean Code, Top-Level Import Hygiene, Typed Frontend Route Management, and Latest 2026 Frontend & Full-Stack TypeScript Frameworks integrating with Laravel 13. Covers React 19.3 + React Compiler 1.0, Next.js 16.4+ (Turbopack, Cache Components `use cache`, `proxy.ts`, `typedRoutes`), Vue 3.5+/3.6 (Vapor Mode) & Nuxt 4 (`app/`), Svelte 5 + SvelteKit, NestJS 12 (native ESM + Standard Schema Zod/Valibot), T3 Stack (Next.js 16 + tRPC v11 + Drizzle ORM + Tailwind CSS v4 + TypeScript 5.9/6.0), TanStack Router/Start, Astro 5+, and Laravel 13 integrations (Inertia.js v3 + Laravel Wayfinder, Sanctum SPA Cookie/CSRF, BFF Proxy, OpenAPI TS Codegen)."
+    },
+    {
+      "slug": "pest-testing",
+      "bundle": "security-testing",
+      "path": "skills/pest-testing",
+      "description": "Comprehensive master guide to testing Laravel 13 & PHP 8.5+ / 8.6+ applications with Pest 4 / Pest 3. Covers Unit & Domain Action tests, Feature/HTTP/RFC 7807 API tests, Architectural boundary presets (`arch()->preset()->php()/security()/laravel()/strict()`), Inertia.js v3 & Livewire v3/v4 UI tests, native Pest v4 Browser/Playwright E2E tests (`visit()`, `assertNoSmoke()`, `assertScreenshotMatches()`), First-Party Fakes (`Http`, `Queue`, `Event`, `Process`, `Agent::fake()`, MCP), Database/Concurrency/N+1 (`expectsDatabaseQueryCount()`, `lockForUpdate()`, `DB::afterCommit()`), Built-in Mutation Testing (`--mutate`, `covers()`, `mutates()`), Stress Testing (`stress()`), Type Coverage (`--type-coverage`), 19-Point Defensive Security Regression Testing (OWASP ASVS), and Sharded CI Quality Gates (`--parallel`, `--shard`)."
+    },
+    {
+      "slug": "php-modern-syntax",
+      "bundle": "core",
+      "path": "skills/php-modern-syntax",
+      "description": "Authoritative Modern PHP 8.4, PHP 8.5.0 GA, and PHP 8.6.0 GA syntax reference, standard library guide, and cumulative migration checklist. Use when writing, upgrading, or refactoring PHP code to leverage PHP 8.6 Partial Function Application (? and ...), clamp(), Readonly property defaults, #[Override] on constants and enum cases, Time\\Duration, SortDirection, Io\\Poll\\Context, StreamErrorMode/StreamException, Parameter DocComments, WeakMap reference assignment, object property writes on constants, PHP 8.5 pipe operator (|>), clone($obj, [...]), #[NoDiscard] + (void) cast, #[DelayedTargetValidation], #[Override] on properties, #[Deprecated] on traits/constants, final property promotion, asymmetric static visibility, closures/FCCs/casts in constant expressions, native Uri\\Rfc3986\\Uri & Uri\\WhatWg\\Url, array_first/array_last, Closure::getCurrent(), FILTER_THROW_ON_FAILURE, IntlListFormatter, and PHP 8.4 property hooks & asymmetric visibility."
+    },
+    {
+      "slug": "phpstan-larastan",
+      "bundle": "core",
+      "path": "skills/phpstan-larastan",
+      "description": "Configure, run, and resolve PHPStan and Larastan (Level 8 / max) static analysis in Laravel 13 & PHP 8.5+ applications. Use when configuring phpstan.neon, resolving static analysis errors, writing generic types for Eloquent, or adding CI verification."
+    },
+    {
+      "slug": "system-design-mindmaps-and-infrastructure",
+      "bundle": "polyglot-devops",
+      "path": "skills/system-design-mindmaps-and-infrastructure",
+      "description": "Master guide to Enterprise System Design, Architectural Mindmaps, Polyglot Cloud Infrastructure (Laravel 13 PHP + Laravel Go + Laravel Rust), Distributed Database Mesh (OLTP MySQL 8.4/ProxySQL + PostgreSQL pgvector + OLAP ClickHouse/DuckDB + Separate-Instance Redis 7+ + Debezium CDC / Kafka / NATS), Multi-Region High Availability (RPO/RTO), Kubernetes HPA/PDB/Zero-Downtime Deploys, and OpenTelemetry Observability."
+    }
+  ]
+}

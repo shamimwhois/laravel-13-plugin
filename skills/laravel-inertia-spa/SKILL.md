@@ -1,6 +1,11 @@
 ---
 name: laravel-inertia-spa
-description: Production guide for building Laravel 13 Single-Page Applications (SPAs) with Inertia.js v3 (client v3.11.0 & inertiajs/inertia-laravel v3.8.0), Vue 3 (TypeScript), React 19+ (TypeScript), Svelte 5+ (Runes), @inertiajs/vite zero-config & Dev SSR, Built-in XHR client & interceptors, useHttp(), Optimistic Updates, Instant Visits, Layout Props, <Form> with Precognition, Deferred/Optional/Once/Live Props, InfiniteScroll, QUERY method, Blade <x-inertia::head>/<x-inertia::app>, Inertia::handleExceptionsUsing(), and Pest 3 testing.
+description: "Production guide for building Laravel 13 Single-Page Applications (SPAs) with Inertia.js v3 (client v3.11.0 & inertiajs/inertia-laravel v3.8.0), Vue 3 (TypeScript), React 19+ (TypeScript), Svelte 5+ (Runes), @inertiajs/vite zero-config & Dev SSR, Built-in XHR client & interceptors, useHttp(), Optimistic Updates, Instant Visits, Layout Props, <Form> with Precognition, Deferred/Optional/Once/Live Props, InfiniteScroll, QUERY method, Blade <x-inertia::head>/<x-inertia::app>, Inertia::handleExceptionsUsing(), and Pest 3 testing."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: frontend-ts
 ---
 
 # Laravel 13 & Inertia.js v3 Multi-Frontend SPA Skill

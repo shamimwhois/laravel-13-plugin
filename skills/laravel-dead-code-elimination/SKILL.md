@@ -1,6 +1,11 @@
 ---
 name: laravel-dead-code-elimination
-description: Master guide and automated toolkit for dead code elimination, zombie logic detection, unused route/import pruning, legacy skeleton cleanup, Rector SetList::DEAD_CODE, and composer-unused in Laravel 13 & PHP 8.6+.
+description: "Master guide and automated toolkit for dead code elimination, zombie logic detection, unused route/import pruning, legacy skeleton cleanup, Rector SetList::DEAD_CODE, and composer-unused in Laravel 13 & PHP 8.6+."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: core
 ---
 
 # Laravel 13 & PHP 8.6+ Dead Code Elimination Skill

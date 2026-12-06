@@ -1,14 +1,11 @@
 ---
 name: laravel-security-guard
-description: >-
-  Master Laravel & PHP Security Guard orchestrator for auditing, hardening, and
-  testing applications against 19 critical vulnerability classes: SQL Injection,
-  XSS, CSRF, Broken Access Control (IDOR), SSRF, Path Traversal, Command
-  Injection, Mass Assignment, Open Redirect, Leaked Secrets, Known Vulnerable
-  Components (CVEs), Improper Assets Management (Debug Mode On), Broken
-  Authentication, Insecure Deserialization, XXE, SSTI, Clickjacking, CORS
-  Misconfiguration, and HTTP Request Smuggling. Use whenever the user asks to
-  audit, harden, scan, or build a security guard for a Laravel application.
+description: "Master Laravel & PHP Security Guard orchestrator for auditing, hardening, and testing applications against 19 critical vulnerability classes: SQL Injection, XSS, CSRF, Broken Access Control (IDOR), SSRF, Path Traversal, Command Injection, Mass Assignment, Open Redirect, Leaked Secrets, Known Vulnerable Components (CVEs), Improper Assets Management (Debug Mode On), Broken Authentication, Insecure Deserialization, XXE, SSTI, Clickjacking, CORS Misconfiguration, and HTTP Request Smuggling. Use whenever the user asks to audit, harden, scan, or build a security guard for a Laravel application."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: security-testing
 ---
 
 # Laravel Security Guard — 19-Point Audit & Hardening Runbook

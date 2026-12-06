@@ -1,8 +1,40 @@
 # Changelog
 
-All notable changes to **[Laravel 13 & Polyglot PHP · Go · Rust · TS Antigravity Plugin](https://github.com/shamimwhois/laravel-13-plugin)** are documented in this file.
+All notable changes to **[Laravel 13 & Polyglot PHP · Go · Rust · TS — Universal Multi-IDE Package](https://github.com/shamimwhois/laravel-13-plugin)** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [5.0.0] - 2026-12-06
+
+### Added
+- **Universal Cross-IDE Multi-Agent Package (`npx skills add` + Bundled One-Click & Selective Skill Installer CLI)**:
+  - Made the entire repository natively installable via **`npx skills add https://github.com/shamimwhois/laravel-13-plugin`** across **79+ AI editors and agents** (Cursor, OpenCode, Claude Code, OpenAI Codex, Antigravity, GitHub Copilot, Gemini CLI, Windsurf, Cline, Roo Code, Kiro CLI, Trae, Amp, Goose, Zed, and more) with interactive skill/editor picking, one-click `--all`, wildcard globs (`--skill 'laravel-*-guard'`), and `--list`.
+  - Added zero-dependency Node 22+ interactive & one-click CLI installer (`bin/cli.mjs` + `package.json` `bin`) supporting:
+    - Interactive TTY wizard: choose **One-Click Full Suite (All 36 skills + rules + 5 agents)**, **6 Curated Preset Bundles** (`core`, `frontend-ts`, `security-testing`, `ai-mcp`, `database-fintech`, `polyglot-devops`), or **Individual Skill Selection** by number, range (`1-5,14`), or slug, plus auto-detected AI editor/agent targets and project/global scope.
+    - Non-interactive CI/automation flags (`--all`, `--bundle`, `--skill`, `--agent`, `--global`, `--project`, `--target`, `--with-rules`, `--with-agents`, `--with-hooks`, `--dry-run`, `--yes`, `--list`, `--uninstall`, `--json`) with path-traversal containment guards and non-destructive marker-delimited rule syncing (`<!-- BEGIN LARAVEL-13-PLUGIN --> ... <!-- END LARAVEL-13-PLUGIN -->`).
+  - Added single-source-of-truth catalog `skills-catalog.json` mapping all 36 skills, 6 preset bundles, and 16 built-in IDE/agent path conventions.
+  - Added first-class native manifests across every major AI IDE ecosystem without duplicating skill files:
+    - **Claude Code**: `.claude-plugin/plugin.json` & `.claude-plugin/marketplace.json` (`/plugin marketplace add shamimwhois/laravel-13-plugin`).
+    - **Cursor**: `.cursor-plugin/plugin.json` & `.cursor/rules/laravel-13-polyglot.mdc`.
+    - **OpenCode (V1 & V2)**: `index.js` & `.opencode/plugins/laravel-13-plugin.js` (dual-compatible V1 `config` hook + V2 `setup(ctx)` `ctx.skill.transform()`, supporting optional `LARAVEL_SKILLS_ONLY` and `LARAVEL_SKILLS_BUNDLES` filtering).
+    - **OpenAI Codex CLI**: `.codex-plugin/plugin.json` & root `AGENTS.md`.
+    - **Google Gemini CLI**: `gemini-extension.json` & `GEMINI.md`.
+    - **GitHub Copilot**: `.github/copilot-instructions.md`.
+    - **Antigravity**: Updated `plugin.json` (`5.0.0`) & added root `LICENSE` (MIT).
+  - Upgraded `scripts/validate-plugin.mjs` to enforce SemVer parity across all 8 JSON manifests, strict double-quoted YAML frontmatter on all 36 `skills/*/SKILL.md` files, 1:1 `skills-catalog.json` bundle/skill coverage, Node syntax checks on all 6 JS/MJS entrypoints, full `bin/cli.mjs` install/selective/uninstall/marker-preservation smoke tests, and live OpenCode V1/V2 plugin registration smoke tests.
+  - Refreshed `assets/banner.png` (`v5.0.0` Universal Multi-IDE & `npx skills add` overview), `README.md`, and `.github/pull_request_template.md`.
+
+### Fixed
+- **Strict `agentskills.io` / `npx skills add` YAML Frontmatter Normalization across all 36 Skills**:
+  - Fixed 9 skills (`laravel-ai-sdk`, `laravel-api-design`, `laravel-controllers-and-middleware`, `laravel-eloquent-orm`, `laravel-mcp`, `laravel-memory-safety`, `laravel-routing`, `laravel-scaffolding`, `laravel-security-and-hardening`) whose unquoted `: ` inside YAML `description:` caused strict YAML parsers (`npx skills add`) to skip them with `Nested mappings are not allowed in compact mappings`.
+  - Fixed `php-modern-syntax` where unquoted ` #[Override]` was interpreted as a YAML inline comment and truncated the description.
+  - Standardized all 36 `skills/*/SKILL.md` frontmatter blocks with double-quoted YAML descriptions (`<= 1024` chars), `license: MIT`, and `metadata` (`author`, `version: "5.0.0"`, `category`), achieving **36/36** skill discovery in `npx skills add . --list` with zero warnings.
+
+### Hardened (CodeRabbit CLI Review Findings Resolved — 1/1)
+- Clarified in `README.md` that `npx skills add ... --all` installs all 36 skills across ALL supported agents without prompts (`--skill '*' --agent '*' -y`), and documented `--skill '*'` / `--skill '*' -a cursor -a opencode -a claude-code -y` for targeting only detected or explicitly chosen editors.
+- Upgraded `bin/cli.mjs` `--with-rules` syncing to copy the full 30-rule guide to `.agents/rules/laravel-13-rules.md` and inject a context-efficient marker-delimited bootstrap block into root `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`/`.github/copilot-instructions.md` (with clean removal on `--uninstall`).
 
 ---
 
@@ -204,6 +236,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+[5.0.0]: https://github.com/shamimwhois/laravel-13-plugin/compare/v4.1.0...v5.0.0
 [4.1.0]: https://github.com/shamimwhois/laravel-13-plugin/compare/v3.3.0...v4.1.0
 [3.3.0]: https://github.com/shamimwhois/laravel-13-plugin/compare/v3.2.0...v3.3.0
 [3.2.0]: https://github.com/shamimwhois/laravel-13-plugin/compare/v3.1.0...v3.2.0

@@ -1,0 +1,20 @@
+{
+  "name": "laravel-13-marketplace",
+  "description": "Official marketplace catalog for Laravel 13 & Polyglot PHP · Go · Rust · TS Agent Skills, 5 Engineering Role Subagents, 30 Always-On Guardrails, and 19-Point Security Guard.",
+  "owner": {
+    "name": "Shamim",
+    "url": "https://github.com/shamimwhois"
+  },
+  "plugins": [
+    {
+      "name": "laravel-13-plugin",
+      "description": "All-in-one Universal Polyglot Laravel 13 (PHP 8.5/8.6), Official Laravel Go & Rust, Modern Frontend/TS, Laravel AI SDK 1.x, Pest 4 & 19-Point Security Guard plugin (36 skills, 5 engineering role subagents, active PreToolUse guard).",
+      "version": "5.0.0",
+      "source": "./",
+      "author": {
+        "name": "Shamim",
+        "url": "https://github.com/shamimwhois"
+      }
+    }
+  ]
+}

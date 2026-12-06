@@ -1,0 +1,30 @@
+{
+  "name": "laravel-13-plugin",
+  "displayName": "Laravel 13 & Polyglot PHP · Go · Rust · TS",
+  "version": "5.0.0",
+  "description": "36 progressive-disclosure skills, 5 Staff/Principal engineering role subagents, 30 always-on guardrails, and 19-point security scanner for Laravel 13 (PHP 8.5/8.6), Official Laravel Go & Rust, Modern Frontend/TS (React 19.3, Next.js 16.4, Vue 3.6/Nuxt 4, NestJS 12, T3 Stack), AI SDK 1.x, and Pest 4.",
+  "author": {
+    "name": "Shamim",
+    "url": "https://github.com/shamimwhois"
+  },
+  "homepage": "https://github.com/shamimwhois/laravel-13-plugin",
+  "repository": "https://github.com/shamimwhois/laravel-13-plugin",
+  "license": "MIT",
+  "keywords": [
+    "laravel",
+    "laravel-13",
+    "php",
+    "cursor",
+    "skills",
+    "security",
+    "pest",
+    "inertia",
+    "typescript",
+    "golang",
+    "rust",
+    "ai-sdk"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "rules": "./.cursor/rules/"
+}

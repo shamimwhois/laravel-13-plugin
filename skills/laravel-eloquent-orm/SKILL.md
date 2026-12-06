@@ -1,6 +1,11 @@
 ---
 name: laravel-eloquent-orm
-description: Master guide to Laravel 13 Eloquent ORM: native PHP attribute declarations, custom query builders with PHPStan generic types, method-based casts, vector similarity search, and high-performance eager loading.
+description: "Master guide to Laravel 13 Eloquent ORM: native PHP attribute declarations, custom query builders with PHPStan generic types, method-based casts, vector similarity search, and high-performance eager loading."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: database-fintech
 ---
 
 # Laravel 13 Eloquent ORM Guide (PHP 8.5+)

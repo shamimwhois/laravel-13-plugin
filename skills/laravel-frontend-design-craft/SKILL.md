@@ -1,8 +1,11 @@
 ---
 name: laravel-frontend-design-craft
 description: "Master guide to professional frontend design craft, anti-AI-slop aesthetics, art direction, and design system governance for Laravel 13 & PHP 8.6+ applications. Synthesizes Paul Bakaus's Impeccable (pbakaus/impeccable), Leon Lin's Taste Skill (Leonxlnx/taste-skill), and Hassan El Mghari's Hallmark (nutlope/hallmark) into Blade, Livewire v3/v4, and Inertia.js v3 (Vue 3, React 19, Svelte 5) frontends. Eliminates generic AI tropes, enforces the Hero viewport invariant, mandates token-based design systems, and runs automated anti-pattern audits via npx impeccable detect and sloplint."
-argument-hint: "[shape|audit|polish|bolder|quieter|typeset|colorize|animate] [target]"
-user-invocable: true
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: frontend-ts
 ---
 
 # Laravel 13 Frontend Design Craft & Anti-AI-Slop Skill

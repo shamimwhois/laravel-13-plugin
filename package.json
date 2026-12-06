@@ -1,0 +1,85 @@
+{
+  "name": "laravel-13-plugin",
+  "version": "5.0.0",
+  "description": "Universal Cross-IDE Agent Skills & Polyglot Plugin Package for Laravel 13 (PHP 8.5/8.6), Official Laravel Go & Rust, Modern Frontend/TS (React 19.3, Next.js 16.4, Vue 3.6/Nuxt 4, NestJS 12, T3 Stack), Laravel AI SDK 1.x, Pest 4, and 19-Point Security Guard. Works with npx skills add, Cursor, OpenCode, Claude Code, Codex, Antigravity, Gemini CLI, GitHub Copilot, Windsurf, Cline, Roo Code & 79+ agents.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "Shamim",
+    "url": "https://github.com/shamimwhois"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shamimwhois/laravel-13-plugin.git"
+  },
+  "homepage": "https://github.com/shamimwhois/laravel-13-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/shamimwhois/laravel-13-plugin/issues"
+  },
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./catalog": "./skills-catalog.json"
+  },
+  "bin": {
+    "laravel-13-plugin": "./bin/cli.mjs",
+    "laravel-skills": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "index.js",
+    "skills-catalog.json",
+    "plugin.json",
+    "hooks.json",
+    "gemini-extension.json",
+    "AGENTS.md",
+    "GEMINI.md",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    ".claude-plugin/",
+    ".cursor-plugin/",
+    ".codex-plugin/",
+    ".cursor/",
+    ".opencode/",
+    "skills/",
+    "agents/",
+    "rules/",
+    "scripts/",
+    "assets/",
+    "docs/"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate-plugin.mjs",
+    "install-skills": "node bin/cli.mjs",
+    "list-skills": "node bin/cli.mjs --list",
+    "scan": "node skills/laravel-security-guard/scripts/laravel-security-scan.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "laravel",
+    "laravel-13",
+    "php",
+    "agent-skills",
+    "skills-sh",
+    "cursor",
+    "opencode",
+    "claude-code",
+    "codex",
+    "antigravity",
+    "gemini-cli",
+    "github-copilot",
+    "windsurf",
+    "cline",
+    "roo-code",
+    "pest",
+    "inertia",
+    "laravel-ai",
+    "golang",
+    "rust",
+    "typescript",
+    "security-guard"
+  ]
+}

@@ -1,6 +1,11 @@
 ---
 name: laravel-payment-gateways
-description: Master guide and unified multi-driver architecture for integrating Top 10 payment gateways (Stripe, bKash Tokenized Checkout, Binance Pay Crypto, PayPal, Razorpay, Paddle, Mollie, Adyen, Square, SSLCommerz) in Laravel 13 & PHP 8.6+ with webhook signature verification, atomic idempotency, and PCI-DSS compliance.
+description: "Master guide and unified multi-driver architecture for integrating Top 10 payment gateways (Stripe, bKash Tokenized Checkout, Binance Pay Crypto, PayPal, Razorpay, Paddle, Mollie, Adyen, Square, SSLCommerz) in Laravel 13 & PHP 8.6+ with webhook signature verification, atomic idempotency, and PCI-DSS compliance."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: database-fintech
 ---
 
 # Laravel 13 & Modern PHP 8.6+ Payment Gateway Architecture & Fintech Integrations

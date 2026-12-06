@@ -1,6 +1,11 @@
 ---
 name: laravel-frontend-layouts-and-pages
-description: Standardized directory organization, multi-domain layouts (admin, customer, auth, public), component categorization (ui, icon, app/*), and page structure across Blade, Livewire v3/v4, Vue 3 (TS), React 19 (TS), and Svelte 5.
+description: "Standardized directory organization, multi-domain layouts (admin, customer, auth, public), component categorization (ui, icon, app/*), and page structure across Blade, Livewire v3/v4, Vue 3 (TS), React 19 (TS), and Svelte 5."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: frontend-ts
 ---
 
 # Laravel 13 Frontend Layouts, Components & Pages Organization Skill

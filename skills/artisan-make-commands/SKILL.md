@@ -1,6 +1,11 @@
 ---
 name: artisan-make-commands
-description: Complete catalog of all 30+ Laravel 13 `php artisan make:*` generator commands with CLI syntax, options, PHP 8.5+ code examples, and architectural rules. Use when generating or scaffolding any Laravel component.
+description: "Complete catalog of all 30+ Laravel 13 `php artisan make:*` generator commands with CLI syntax, options, PHP 8.5+ code examples, and architectural rules. Use when generating or scaffolding any Laravel component."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: core
 ---
 
 # Master Catalog: Laravel 13 Artisan `make:*` Commands, Examples & Rules

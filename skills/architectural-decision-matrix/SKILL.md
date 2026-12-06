@@ -1,6 +1,11 @@
 ---
 name: architectural-decision-matrix
-description: Comprehensive framework for evaluating and choosing software architecture patterns in Laravel 13 & PHP 8.5+. Analyzes the Top 10 patterns (MVC, Action-Driven, Modular Monolith, DDD, Hexagonal, CQRS, EDA, Clean Architecture) across complexity, velocity, testability, team topology, and scalability.
+description: "Comprehensive framework for evaluating and choosing software architecture patterns in Laravel 13 & PHP 8.5+. Analyzes the Top 10 patterns (MVC, Action-Driven, Modular Monolith, DDD, Hexagonal, CQRS, EDA, Clean Architecture) across complexity, velocity, testability, team topology, and scalability."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: core
 ---
 
 # Laravel 13 Architectural Decision Matrix Skill

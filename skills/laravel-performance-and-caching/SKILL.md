@@ -1,6 +1,11 @@
 ---
 name: laravel-performance-and-caching
-description: High-performance caching, payload compression (igbinary, zstd), Stale-While-Revalidate (Cache::flexible), atomic lock concurrency, OPcache/JIT tuning, and refactoring messy procedural caching into clean repository decorators.
+description: "High-performance caching, payload compression (igbinary, zstd), Stale-While-Revalidate (Cache::flexible), atomic lock concurrency, OPcache/JIT tuning, and refactoring messy procedural caching into clean repository decorators."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: database-fintech
 ---
 
 # Laravel 13 & PHP 8.5+ Performance & Enterprise Caching Skill

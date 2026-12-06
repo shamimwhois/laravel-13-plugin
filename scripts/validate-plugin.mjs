@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Laravel 13 & Modern PHP 8.5+ / 8.6+ Plugin Validator & Security Tool Smoke Suite
+ * Laravel 13 & Polyglot PHP · Go · Rust · TS Universal Cross-IDE Package Validator & Smoke Suite
  * Zero-dependency Node.js ESM validator run locally and in GitHub Actions CI/CD.
  */
 
@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -52,9 +52,52 @@ try {
   errors.push(`Invalid hooks.json: ${err.message}`);
 }
 
-if (hooksJson?.hooks) {
+if (hooksJson) {
   const hookJsonStr = JSON.stringify(hooksJson);
   assert(hookJsonStr.includes('pre-write-guard.mjs'), 'hooks.json must reference scripts/pre-write-guard.mjs');
+}
+
+// 1b. Validate universal cross-IDE manifests & SemVer version parity
+const crossIdeManifests = [
+  'package.json',
+  'skills-catalog.json',
+  '.claude-plugin/plugin.json',
+  '.claude-plugin/marketplace.json',
+  '.cursor-plugin/plugin.json',
+  '.codex-plugin/plugin.json',
+  'gemini-extension.json',
+];
+
+const parsedManifests = {};
+for (const relManifest of crossIdeManifests) {
+  const abs = path.join(ROOT, relManifest);
+  assert(fs.existsSync(abs), `Missing cross-IDE manifest: ${relManifest}`);
+  if (!fs.existsSync(abs)) continue;
+  try {
+    const obj = JSON.parse(fs.readFileSync(abs, 'utf8'));
+    parsedManifests[relManifest] = obj;
+    if (relManifest === '.claude-plugin/marketplace.json') {
+      const entry = obj.plugins?.[0];
+      assert(entry?.version === pluginJson?.version, `${relManifest} plugin[0].version (${entry?.version}) != plugin.json (${pluginJson?.version})`);
+    } else {
+      assert(obj.version === pluginJson?.version, `${relManifest} version (${obj.version}) != plugin.json (${pluginJson?.version})`);
+    }
+  } catch (err) {
+    errors.push(`Invalid JSON in ${relManifest}: ${err.message}`);
+  }
+}
+
+for (const requiredFile of [
+  'LICENSE',
+  'AGENTS.md',
+  'GEMINI.md',
+  'index.js',
+  'bin/cli.mjs',
+  '.cursor/rules/laravel-13-polyglot.mdc',
+  '.opencode/plugins/laravel-13-plugin.js',
+  '.github/copilot-instructions.md',
+]) {
+  assert(fs.existsSync(path.join(ROOT, requiredFile)), `Missing universal package file: ${requiredFile}`);
 }
 
 // 2. Validate assets
@@ -86,13 +129,49 @@ for (const dir of skillDirs) {
     errors.push(`Missing YAML frontmatter in skills/${dir}/SKILL.md`);
     continue;
   }
-  const nameMatch = fm[1].match(/^name:\s*["']?([^"'\r\n]+)["']?/m);
-  const descMatch = fm[1].match(/^description:\s*.+/m);
-  assert(Boolean(nameMatch), `Missing frontmatter name in skills/${dir}/SKILL.md`);
-  assert(Boolean(descMatch), `Missing frontmatter description in skills/${dir}/SKILL.md`);
-  if (nameMatch && nameMatch[1].trim() !== dir) {
-    errors.push(`Frontmatter name "${nameMatch[1].trim()}" does not match folder "skills/${dir}"`);
+  const nameMatch = fm[1].match(/^name:\s*([a-z0-9]+(?:-[a-z0-9]+)*)$/m);
+  const descMatch = fm[1].match(/^description:\s*(".*")$/m);
+  const licenseMatch = fm[1].match(/^license:\s*MIT$/m);
+  const metaVersionMatch = fm[1].match(/^\s*version:\s*"([^"]+)"$/m);
+  assert(Boolean(nameMatch), `Invalid or non-spec frontmatter name in skills/${dir}/SKILL.md (expected lowercase slug matching folder)`);
+  assert(Boolean(descMatch), `Frontmatter description must be a valid double-quoted YAML scalar in skills/${dir}/SKILL.md (prevents unquoted ':' and '#' parser errors in npx skills add)`);
+  assert(Boolean(licenseMatch), `Missing license: MIT in skills/${dir}/SKILL.md frontmatter`);
+  if (pluginJson?.version) {
+    assert(
+      metaVersionMatch && metaVersionMatch[1] === pluginJson.version,
+      `metadata.version (${metaVersionMatch?.[1] ?? 'none'}) in skills/${dir}/SKILL.md != plugin.json (${pluginJson.version})`
+    );
   }
+  if (nameMatch && (nameMatch[1].trim() !== dir || nameMatch[1].length > 64)) {
+    errors.push(`Frontmatter name "${nameMatch[1].trim()}" must match folder "skills/${dir}" and be <= 64 chars`);
+  }
+  if (descMatch) {
+    try {
+      const parsedDesc = JSON.parse(descMatch[1]);
+      assert(
+        typeof parsedDesc === 'string' && parsedDesc.length > 0 && parsedDesc.length <= 1024,
+        `Frontmatter description length (${parsedDesc?.length}) out of 1..1024 bounds in skills/${dir}/SKILL.md`
+      );
+    } catch (err) {
+      errors.push(`Invalid quoted description in skills/${dir}/SKILL.md: ${err.message}`);
+    }
+  }
+}
+
+// 3b. Validate skills-catalog.json 1:1 parity with skills/ directory and preset bundles
+const catalogJson = parsedManifests['skills-catalog.json'];
+if (catalogJson) {
+  const catalogSlugs = (catalogJson.skills || []).map((s) => s.slug).sort();
+  assert(
+    JSON.stringify(catalogSlugs) === JSON.stringify(skillDirs),
+    `skills-catalog.json skills (${catalogSlugs.length}) do not match skills/ directories (${skillDirs.length})`
+  );
+  const bundleCovered = (catalogJson.bundles || []).flatMap((b) => b.skills || []).sort();
+  assert(
+    JSON.stringify(bundleCovered) === JSON.stringify(skillDirs),
+    `skills-catalog.json bundles must cover every skill exactly once (covered ${bundleCovered.length} vs ${skillDirs.length})`
+  );
+  assert(Array.isArray(catalogJson.agents) && catalogJson.agents.length >= 15, 'skills-catalog.json must declare at least 15 supported IDE/agent targets');
 }
 
 // 4. Validate agents exist & are linked in README.md
@@ -285,8 +364,11 @@ for (const wf of workflowFiles) {
   }
 }
 
-// 7. Syntax-check all bundled .mjs scripts
+// 7. Syntax-check all bundled JS/MJS scripts and entrypoints
 const mjsScripts = [
+  'bin/cli.mjs',
+  'index.js',
+  '.opencode/plugins/laravel-13-plugin.js',
   'scripts/pre-write-guard.mjs',
   'scripts/validate-plugin.mjs',
   'skills/laravel-security-guard/scripts/laravel-security-scan.mjs',
@@ -417,6 +499,159 @@ try {
     { encoding: 'utf8' }
   );
   assert(cleanScan.status === 0, `laravel-security-scan exited ${cleanScan.status} on clean fixture: ${cleanScan.stderr}`);
+
+  // 8f. Universal CLI installer smoke tests (--list, --all one-click, selective bundle/skill, non-destructive rules & --uninstall)
+  const cliScript = path.join(ROOT, 'bin', 'cli.mjs');
+  const listRun = spawnSync(process.execPath, [cliScript, '--list', '--json'], { encoding: 'utf8' });
+  assert(listRun.status === 0, `bin/cli.mjs --list --json failed: ${listRun.stderr}`);
+  try {
+    const listed = JSON.parse(listRun.stdout);
+    assert(listed.skills?.length === skillDirs.length, `CLI --list skill count mismatch: ${listed.skills?.length}`);
+    assert(listed.bundles?.length === 6, `CLI --list expected 6 bundles, got ${listed.bundles?.length}`);
+  } catch (err) {
+    errors.push(`CLI --list returned invalid JSON: ${err.message}`);
+  }
+
+  const cliWorkspace = path.join(tmpDir, 'cli-full-workspace');
+  fs.mkdirSync(cliWorkspace, { recursive: true });
+  fs.writeFileSync(path.join(cliWorkspace, 'AGENTS.md'), '# Existing User Rules\nKeep my custom note.\n', 'utf8');
+
+  const fullInstall = spawnSync(
+    process.execPath,
+    [
+      cliScript,
+      '--all',
+      '-a',
+      'cursor,opencode,claude-code',
+      '--with-rules',
+      '--with-agents',
+      '--with-hooks',
+      '--target',
+      cliWorkspace,
+      '--yes',
+      '--json',
+    ],
+    { encoding: 'utf8' }
+  );
+  assert(fullInstall.status === 0, `CLI one-click full install failed: ${fullInstall.stderr}`);
+  assert(
+    fs.existsSync(path.join(cliWorkspace, '.agents', 'skills', 'laravel-best-practices', 'SKILL.md')),
+    'CLI full install missing .agents/skills/laravel-best-practices/SKILL.md'
+  );
+  assert(
+    fs.existsSync(path.join(cliWorkspace, '.claude', 'skills', 'pest-testing', 'SKILL.md')),
+    'CLI full install missing .claude/skills/pest-testing/SKILL.md'
+  );
+  assert(
+    fs.existsSync(path.join(cliWorkspace, '.cursor', 'rules', 'laravel-13-polyglot.mdc')),
+    'CLI full install missing .cursor/rules/laravel-13-polyglot.mdc'
+  );
+  assert(
+    fs.existsSync(path.join(cliWorkspace, '.claude', 'agents', 'laravel-architect.md')),
+    'CLI full install missing .claude/agents/laravel-architect.md'
+  );
+  const installedHooks = fs.readFileSync(path.join(cliWorkspace, '.agents', 'hooks', 'hooks.json'), 'utf8');
+  assert(
+    installedHooks.includes('./.agents/hooks/pre-write-guard.mjs'),
+    'CLI full install did not rewrite hooks.json command path to ./.agents/hooks/pre-write-guard.mjs'
+  );
+  const syncedAgentsMd = fs.readFileSync(path.join(cliWorkspace, 'AGENTS.md'), 'utf8');
+  assert(
+    fs.existsSync(path.join(cliWorkspace, '.agents', 'rules', 'laravel-13-rules.md')),
+    'CLI full install missing .agents/rules/laravel-13-rules.md'
+  );
+  assert(
+    syncedAgentsMd.includes('Keep my custom note.') &&
+      syncedAgentsMd.includes('<!-- BEGIN LARAVEL-13-PLUGIN -->') &&
+      syncedAgentsMd.includes('.agents/rules/laravel-13-rules.md'),
+    'CLI full install did not non-destructively preserve existing AGENTS.md user rules with lean bootstrap block'
+  );
+
+  // Selective bundle + individual skill install
+  const selectiveWorkspace = path.join(tmpDir, 'cli-selective-workspace');
+  fs.mkdirSync(selectiveWorkspace, { recursive: true });
+  const selectiveInstall = spawnSync(
+    process.execPath,
+    [
+      cliScript,
+      '--bundle',
+      'ai-mcp',
+      '--skill',
+      'pest-testing',
+      '-a',
+      'windsurf',
+      '--no-rules',
+      '--no-agents',
+      '--target',
+      selectiveWorkspace,
+      '--yes',
+      '--json',
+    ],
+    { encoding: 'utf8' }
+  );
+  assert(selectiveInstall.status === 0, `CLI selective install failed: ${selectiveInstall.stderr}`);
+  const windsurfInstalled = fs.readdirSync(path.join(selectiveWorkspace, '.windsurf', 'skills')).sort();
+  assert(
+    JSON.stringify(windsurfInstalled) === JSON.stringify(['laravel-ai-sdk', 'laravel-mcp', 'pest-testing']),
+    `CLI selective install mismatch: ${JSON.stringify(windsurfInstalled)}`
+  );
+
+  // Clean uninstall must remove skills + plugin rule block while preserving user AGENTS.md content
+  const uninstallRun = spawnSync(
+    process.execPath,
+    [
+      cliScript,
+      '--uninstall',
+      '--all',
+      '-a',
+      'cursor,opencode,claude-code',
+      '--with-rules',
+      '--with-agents',
+      '--with-hooks',
+      '--target',
+      cliWorkspace,
+      '--yes',
+      '--json',
+    ],
+    { encoding: 'utf8' }
+  );
+  assert(uninstallRun.status === 0, `CLI uninstall failed: ${uninstallRun.stderr}`);
+  assert(
+    !fs.existsSync(path.join(cliWorkspace, '.agents', 'skills', 'laravel-best-practices')),
+    'CLI uninstall did not remove .agents/skills/laravel-best-practices'
+  );
+  const postUninstallAgentsMd = fs.readFileSync(path.join(cliWorkspace, 'AGENTS.md'), 'utf8');
+  assert(
+    !fs.existsSync(path.join(cliWorkspace, '.agents', 'rules', 'laravel-13-rules.md')),
+    'CLI uninstall did not remove .agents/rules/laravel-13-rules.md'
+  );
+  assert(
+    postUninstallAgentsMd.includes('Keep my custom note.') && !postUninstallAgentsMd.includes('<!-- BEGIN LARAVEL-13-PLUGIN -->'),
+    'CLI uninstall failed to preserve custom AGENTS.md text or strip plugin marker block'
+  );
+
+  // 8g. OpenCode V1 & V2 plugin smoke test
+  const openCodeMod = await import(pathToFileURL(path.join(ROOT, 'index.js')).href);
+  assert(openCodeMod.default?.id === 'laravel-13-plugin', 'OpenCode default export missing id: laravel-13-plugin');
+  const v1Plugin = await openCodeMod.Laravel13Plugin();
+  const mockV1Config = {};
+  await v1Plugin.config(mockV1Config);
+  assert(
+    Array.isArray(mockV1Config.skills?.paths) && mockV1Config.skills.paths.length === 1,
+    'OpenCode V1 config hook did not register skills directory'
+  );
+  const registeredV2 = [];
+  await openCodeMod.setup({
+    skill: {
+      transform: async (fn) => {
+        fn({ add: (skill) => registeredV2.push(skill.id) });
+      },
+    },
+  });
+  assert(
+    registeredV2.length === skillDirs.length,
+    `OpenCode V2 setup registered ${registeredV2.length} skills, expected ${skillDirs.length}`
+  );
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }
@@ -427,6 +662,7 @@ const summary = {
   agents: agentFiles.length,
   archGuides: archGuides.length,
   testingGuides: testingGuides.length,
+  crossIdeManifestsChecked: crossIdeManifests.length,
   mdFiles: mdFiles.length,
   relativeLinksChecked,
   readmeAnchorsChecked,
@@ -434,7 +670,7 @@ const summary = {
   mjsScriptsChecked: mjsScripts.length,
   workflowsChecked: workflowFiles.length,
   securitySmokeTests:
-    errors.length === smokeStartErrors ? 'passed (PreToolUse guard + 19-point scanner)' : 'failed',
+    errors.length === smokeStartErrors ? 'passed (PreToolUse + Scanner + CLI Installer + OpenCode V1/V2)' : 'failed',
   errors,
 };
 

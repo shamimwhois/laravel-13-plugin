@@ -1,6 +1,11 @@
 ---
 name: laravel-controllers-and-middleware
-description: Modern Laravel 13 & PHP 8.5+ controller and middleware architecture: Single-Action Invokables (__invoke), Form Request to DTO pipeline, fluent middleware in bootstrap/app.php, terminable middleware, and Pest 3 tests.
+description: "Modern Laravel 13 & PHP 8.5+ controller and middleware architecture: Single-Action Invokables (__invoke), Form Request to DTO pipeline, fluent middleware in bootstrap/app.php, terminable middleware, and Pest 4 / 3 tests."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: core
 ---
 
 # Laravel 13 & PHP 8.5+ Controller & Middleware Skill

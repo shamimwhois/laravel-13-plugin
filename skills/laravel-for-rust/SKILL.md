@@ -1,6 +1,11 @@
 ---
 name: laravel-for-rust
-description: Master guide to Official Laravel for Rust (`laravel-rust` 0.2+, `github.com/laravel/rust` & `laravel/rust-framework`) and Modern Rust 2024 Edition (Rust 1.85–1.99+) architecture. Covers canonical project layout (`src/main.rs` with `mimalloc`, `src/app.rs` `Application::configure()`, `src/routes/`, `src/http/handlers/`, `src/http/middleware/`, `src/models/` with `#[model]` / `#[derive(Authenticatable)]` / `#[factory]` / `create!`, `database/migrations/`, `tests/` with `#[laravel::test]`), `Valid<T>` / `Query<T>` extractors, `#[policy]` authorization, Inertia v3 + SSR, durable workflows, Rust 2024 RPIT lifetime capture, `if let` temporary drop rules, native `async |...|` closures, `let` chains, Axum 0.8 + Tokio, LLD default linker, v0 symbol mangling, and polyglot Laravel PHP <-> Rust sidecar integration.
+description: "Master guide to Official Laravel for Rust (`laravel-rust` 0.2+, `github.com/laravel/rust` & `laravel/rust-framework`) and Modern Rust 2024 Edition (Rust 1.85–1.99+) architecture. Covers canonical project layout (`src/main.rs` with `mimalloc`, `src/app.rs` `Application::configure()`, `src/routes/`, `src/http/handlers/`, `src/http/middleware/`, `src/models/` with `#[model]` / `#[derive(Authenticatable)]` / `#[factory]` / `create!`, `database/migrations/`, `tests/` with `#[laravel::test]`), `Valid<T>` / `Query<T>` extractors, `#[policy]` authorization, Inertia v3 + SSR, durable workflows, Rust 2024 RPIT lifetime capture, `if let` temporary drop rules, native `async |...|` closures, `let` chains, Axum 0.8 + Tokio, LLD default linker, v0 symbol mangling, and polyglot Laravel PHP <-> Rust sidecar integration."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: polyglot-devops
 ---
 
 # Official Laravel for Rust (`laravel-rust` 0.2+) & Modern Rust 2024 Edition (1.85–1.99+)

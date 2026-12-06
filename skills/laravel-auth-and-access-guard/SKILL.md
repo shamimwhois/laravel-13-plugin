@@ -1,11 +1,11 @@
 ---
 name: laravel-auth-and-access-guard
-description: >-
-  Deep-dive Laravel & PHP security guard for authentication, authorization, and
-  request-integrity vulnerabilities: Cross-Site Request Forgery (CSRF), Broken
-  Access Control (IDOR / Policies / Scoped Bindings / Livewire #[Locked]), Mass
-  Assignment, Open Redirect, and Broken Authentication. Load when auditing or
-  hardening any of these 5 classes.
+description: "Deep-dive Laravel & PHP security guard for authentication, authorization, and request-integrity vulnerabilities: Cross-Site Request Forgery (CSRF), Broken Access Control (IDOR / Policies / Scoped Bindings / Livewire #[Locked]), Mass Assignment, Open Redirect, and Broken Authentication. Load when auditing or hardening any of these 5 classes."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: security-testing
 ---
 
 # Laravel Auth, Access & Request Integrity Guard

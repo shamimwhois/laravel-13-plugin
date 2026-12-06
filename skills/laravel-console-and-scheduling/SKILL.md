@@ -1,6 +1,11 @@
 ---
 name: laravel-console-and-scheduling
-description: Master guide to Laravel 13 & PHP 8.5+ Console Commands, CLI signature syntax, concurrency isolation (Isolatable), Laravel Prompts, memory safety, and scheduled tasks in routes/console.php.
+description: "Master guide to Laravel 13 & PHP 8.5+ Console Commands, CLI signature syntax, concurrency isolation (Isolatable), Laravel Prompts, memory safety, and scheduled tasks in routes/console.php."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: core
 ---
 
 # Laravel Console Commands & Scheduling Skill

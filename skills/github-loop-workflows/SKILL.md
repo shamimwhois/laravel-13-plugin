@@ -1,6 +1,11 @@
 ---
 name: github-loop-workflows
-description: Master guide to GitHub All-Loop Systems & Autonomous Engineering Feedback Workflows. Covers the 6 Core Engineering Loops (Inner Dev Verification Loop, Bounded Ralph Iterative Agent Loop, PR Triage & Review Loop, Tag-Verified Release CD Loop, Scheduled Health/Drift/Security Audit Loop with deduplicated issue auto-open/auto-close, and Telemetry-to-Regression Incident Loop), SHA-pinned least-privilege GitHub Actions security, fork-safe triggers, concurrency controls, and multi-role engineering delegation.
+description: "Master guide to GitHub All-Loop Systems & Autonomous Engineering Feedback Workflows. Covers the 6 Core Engineering Loops (Inner Dev Verification Loop, Bounded Ralph Iterative Agent Loop, PR Triage & Review Loop, Tag-Verified Release CD Loop, Scheduled Health/Drift/Security Audit Loop with deduplicated issue auto-open/auto-close, and Telemetry-to-Regression Incident Loop), SHA-pinned least-privilege GitHub Actions security, fork-safe triggers, concurrency controls, and multi-role engineering delegation."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: polyglot-devops
 ---
 
 # GitHub All-Loop Systems & Autonomous Engineering Feedback Workflows

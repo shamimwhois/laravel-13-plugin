@@ -1,6 +1,11 @@
 ---
 name: laravel-frontend-blade-livewire
-description: Enterprise guide to Laravel 13 Blade component architecture, slots, attribute bags, Alpine.js, and Livewire v3 & v4 reactive full-stack components, wire:stream AI token streaming, #[Computed], #[Lazy], #[Locked], and Pest 3 testing.
+description: "Enterprise guide to Laravel 13 Blade component architecture, slots, attribute bags, Alpine.js, and Livewire v3 & v4 reactive full-stack components, wire:stream AI token streaming, #[Computed], #[Lazy], #[Locked], and Pest 3 testing."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: frontend-ts
 ---
 
 # Laravel 13 Blade & Livewire (v3 & v4) Skill

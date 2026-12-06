@@ -1,6 +1,11 @@
 ---
 name: system-design-mindmaps-and-infrastructure
-description: Master guide to Enterprise System Design, Architectural Mindmaps, Polyglot Cloud Infrastructure (Laravel 13 PHP + Laravel Go + Laravel Rust), Distributed Database Mesh (OLTP MySQL 8.4/ProxySQL + PostgreSQL pgvector + OLAP ClickHouse/DuckDB + Redis 7+ 3-DB + Debezium CDC / Kafka / NATS), Multi-Region High Availability (RPO/RTO), Kubernetes HPA/PDB/Zero-Downtime Deploys, and OpenTelemetry Observability.
+description: "Master guide to Enterprise System Design, Architectural Mindmaps, Polyglot Cloud Infrastructure (Laravel 13 PHP + Laravel Go + Laravel Rust), Distributed Database Mesh (OLTP MySQL 8.4/ProxySQL + PostgreSQL pgvector + OLAP ClickHouse/DuckDB + Separate-Instance Redis 7+ + Debezium CDC / Kafka / NATS), Multi-Region High Availability (RPO/RTO), Kubernetes HPA/PDB/Zero-Downtime Deploys, and OpenTelemetry Observability."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: polyglot-devops
 ---
 
 # Enterprise System Design, Architectural Mindmaps & Polyglot Cloud Infrastructure

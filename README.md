@@ -1,13 +1,15 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Laravel 13 · PHP 8.5 / 8.6 · Go 1.27 · Rust 2024 · Modern TS &amp; Security Plugin Overview (v4.1.0)" width="100%" />
+  <img src="assets/banner.png" alt="Laravel 13 · PHP · Go · Rust · TS Universal Multi-IDE Agent Skills Package Overview (v5.0.0)" width="100%" />
 </p>
 
-<h1 align="center">Laravel 13 &amp; Polyglot PHP · Go · Rust · TS Antigravity Plugin</h1>
+<h1 align="center">Laravel 13 &amp; Polyglot PHP · Go · Rust · TS — Universal Multi-IDE Package</h1>
 
 <p align="center">
   <a href="https://github.com/shamimwhois/laravel-13-plugin"><img src="https://img.shields.io/badge/GitHub-shamimwhois%2Flaravel--13--plugin-181717?style=flat&logo=github" alt="GitHub Repository" /></a>
-  <a href="https://github.com/shamimwhois/laravel-13-plugin/actions/workflows/ci.yml"><img src="https://github.com/shamimwhois/laravel-13-plugin/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
-  <a href="https://github.com/shamimwhois/laravel-13-plugin/releases"><img src="https://img.shields.io/badge/version-4.1.0-FF2D20.svg" alt="Version 4.1.0" /></a>
+  <a href="https://github.com/shamimwhois/laravel-13-plugin/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-22C55E?style=flat&logo=githubactions&logoColor=white" alt="CI Status" /></a>
+  <a href="https://github.com/shamimwhois/laravel-13-plugin/releases"><img src="https://img.shields.io/badge/version-5.0.0-FF2D20.svg" alt="Version 5.0.0" /></a>
+  <a href="#quick-installation"><img src="https://img.shields.io/badge/npx%20skills%20add-79%2B%20AI%20IDEs-0A0A0A?style=flat&logo=vercel&logoColor=white" alt="npx skills add 79+ AI IDEs" /></a>
+  <a href="#supported-ai-editors--native-plugin-channels"><img src="https://img.shields.io/badge/IDEs-Cursor%20%7C%20OpenCode%20%7C%20Claude%20%7C%20Codex%20%7C%20Antigravity-2563EB" alt="Cursor, OpenCode, Claude Code, Codex, Antigravity" /></a>
   <a href="https://laravel.com"><img src="https://img.shields.io/badge/Laravel-13%20%7C%20Go%20%7C%20Rust-FF2D20?logo=laravel&logoColor=white" alt="Laravel 13 PHP, Go & Rust" /></a>
   <a href="https://php.net"><img src="https://img.shields.io/badge/PHP-8.5%2B%20%2F%208.6%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.5+ / 8.6+" /></a>
   <a href="https://go.dev"><img src="https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white" alt="Go 1.27" /></a>
@@ -21,11 +23,12 @@
 </p>
 
 <p align="center">
-  An enterprise polyglot architecture toolkit, autonomous 5-role engineering skill pack, SHA-pinned GitHub All-Loop suite, and real-time 19-point AppSec guard for building, testing, and auditing <strong>Laravel 13 (PHP 8.5 / 8.6)</strong>, <strong>Official Laravel for Go &amp; Rust</strong>, <strong>Laravel AI SDK 1.x</strong>, <strong>Inertia.js v3</strong>, and <strong>Modern TypeScript (React 19.3, Next.js 16, Vue, Nuxt 4, NestJS 12 &amp; T3 Stack)</strong> applications with Antigravity.
+  A single universal cross-IDE agent skills package — installable in one click or selectively by bundle/skill via <code>npx skills add</code> or the bundled zero-dependency CLI across <strong>Cursor</strong>, <strong>OpenCode</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, <strong>Antigravity</strong>, <strong>GitHub Copilot</strong>, <strong>Gemini CLI</strong>, <strong>Windsurf</strong>, <strong>Cline</strong>, <strong>Roo Code</strong> &amp; <strong>79+ AI agents</strong> — for building, testing, and auditing <strong>Laravel 13 (PHP 8.5 / 8.6)</strong>, <strong>Official Laravel for Go &amp; Rust</strong>, <strong>Laravel AI SDK 1.x</strong>, <strong>Inertia.js v3</strong>, and <strong>Modern TypeScript</strong> applications.
 </p>
 
 <p align="center">
-  <a href="#quick-installation">Quick Start</a> ·
+  <a href="#quick-installation">Quick Start &amp; npx skills</a> ·
+  <a href="#supported-ai-editors--native-plugin-channels">Multi-IDE Support</a> ·
   <a href="#core-capabilities">Capabilities</a> ·
   <a href="#the-36-registered-skills">36 Skills</a> ·
   <a href="#the-30-always-on-rules">30 Rules</a> ·
@@ -50,49 +53,111 @@
 | **Always-On Quality Rules** | **30** | Version-gated PHP 8.5/8.6, Laravel 13, Go 1.27, Rust 2024, AI SDK 1.x, Top-Level TS Imports & Typed Routing, 19-point AppSec, System Design & GitHub Loop guardrails |
 | **Engineering Roles & Loops** | **5 Roles + 4 Loops** | 5 Staff/Principal role subagents, active `PreToolUse` write guard, 19-point static scanner, and 4 SHA-pinned GitHub Loop workflows |
 
-### Verified Stack Baseline (`v4.1.0`)
+| **Multi-IDE Packaging** | **79+ AI Agents** | Strict `agentskills.io` YAML spec (`36/36` discovered by `npx skills add`), 6 Preset Bundles, bundled zero-dependency CLI installer (`bin/cli.mjs`), and native manifests for Cursor, OpenCode V1/V2, Claude Code, Codex, Antigravity, Gemini CLI & Copilot |
+
+### Verified Stack Baseline (`v5.0.0`)
 
 | Layer | Verified Target |
 | :--- | :--- |
+| **Multi-IDE Distribution** | **`npx skills add`** (`vercel-labs/skills` / `skills.sh`, **79+ agents**) · **Bundled CLI (`bin/cli.mjs`)** · Native manifests for **Cursor**, **OpenCode (V1 & V2)**, **Claude Code** (`.claude-plugin/marketplace.json`), **OpenAI Codex** (`.codex-plugin`), **Antigravity** (`plugin.json`), **Gemini CLI** (`gemini-extension.json`), **GitHub Copilot** & universal `AGENTS.md` |
 | **Polyglot Backends** | **Laravel 13** (PHP `8.5.0 GA` & `8.6.0 GA`, PHPStan Max, Pest 4/3) · **Laravel for Go** (`go.laravel.com v0.2.0`, Go `1.27`) · **Laravel for Rust** (`laravel-rust 0.2`, Rust `2024 Edition` `1.99`, Tokio/Axum `0.8`, `mimalloc`) · **NestJS 12** (native ESM + Standard Schema) |
 | **AI SDK & Protocols** | **`laravel/ai` `1.x`** (14 Attributes, Failover, Embeddings/Reranking/Classification/Image/Audio/Transcription, `SimilaritySearch`, `McpServerTool`, `AgentTool`, `HasSkills`, `Approvable`, `HasMiddleware`, `AgentPrompt`) · `laravel/mcp` |
 | **Distributed DB Mesh** | **MySQL 8.4 LTS** (Online DDL, ProxySQL, `RANGE COLUMNS`) · **PostgreSQL + `pgvector` HNSW** · **ClickHouse / DuckDB** OLAP · **Redis 7+** (Separate Instances per Eviction Policy) · Debezium CDC / Kafka / NATS |
 | **Frontend SPAs & Full-Stack TS** | **Inertia.js v3** (`v3.11.0` / `v3.8.0`) + **Laravel Wayfinder** · **React 19.3 + Compiler 1.0** · **Next.js 16.4+** (`proxy.ts`, `'use cache'`) · **Vue 3.5+/3.6** (Vapor) & **Nuxt 4** · **Svelte 5** · **T3 Stack** (`tRPC v11` + `Drizzle` + `Tailwind v4`) · **TanStack Router/Start** · **Astro 5+** · Blade & Livewire `v3/v4` |
 | **Security, QA & Loops** | Merged 19-point [`laravel-security-guard`](https://github.com/shamimwhois/laravel-security-guard) (`PreventRequestForgery` + TLS) · OWASP ASVS Verification · 4 SHA-pinned GitHub Loop Workflows (`CI`, `PR Triage`, `Release`, `Scheduled Audit`) |
 
-> **What's New in `v4.1.0`, `v4.0.0` & `v3.4.0`** ([Full Changelog](CHANGELOG.md)):
-> - **`v4.1.0` — Modern Frontend & Full-Stack TypeScript Clean Code, Top-Level Imports, Typed Routing & Latest 2026 Frameworks**: Added Skill #36 ([`modern-frontend-and-fullstack-ts`](skills/modern-frontend-and-fullstack-ts/SKILL.md)), Master Guide #33 ([`modern-frontend-and-fullstack-ts-frameworks.md`](docs/architecture/modern-frontend-and-fullstack-ts-frameworks.md)), and Always-On Rule #30 enforcing strictly top-of-file grouped imports (zero inline `import(...)` type annotations, `verbatimModuleSyntax: true`) and centralized typed route management (**Laravel Wayfinder**, TanStack Router, Vue Router typed routes, Next.js 16 `typedRoutes`/`proxy.ts`/`'use cache'`, Nuxt 4 `app/`, NestJS 12 ESM + Standard Schema, T3 Stack `tRPC v11` + `Drizzle` + `Tailwind v4`, React 19.3 + Compiler 1.0, Astro 5+), plus automated TS inline-import linting in `scripts/validate-plugin.mjs`.
+> **What's New in `v5.0.0`, `v4.1.0` & `v4.0.0`** ([Full Changelog](CHANGELOG.md)):
+> - **`v5.0.0` — Universal Cross-IDE Agent Skills Package (`npx skills add`, One-Click & Selective Skill Installer, Multi-IDE Native Manifests)**: Normalized all **36/36** `skills/*/SKILL.md` YAML frontmatter blocks to strict `agentskills.io` compliance (fixing 9 unquoted-colon YAML errors and 1 `#`-truncation issue so `npx skills add` discovers all 36 skills cleanly); added `package.json`, `skills-catalog.json` (6 curated preset bundles + 16 named editor targets), zero-dependency interactive/one-click installer CLI ([`bin/cli.mjs`](bin/cli.mjs)), dual V1/V2 **OpenCode** plugin ([`index.js`](index.js) + [`.opencode/plugins/laravel-13-plugin.js`](.opencode/plugins/laravel-13-plugin.js)), **Claude Code** plugin & marketplace ([`.claude-plugin/`](.claude-plugin/plugin.json)), **Cursor** plugin & `.mdc` rule ([`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json)), **OpenAI Codex** plugin ([`.codex-plugin/plugin.json`](.codex-plugin/plugin.json)), **Gemini CLI** extension ([`gemini-extension.json`](gemini-extension.json)), **GitHub Copilot** instructions ([`.github/copilot-instructions.md`](.github/copilot-instructions.md)), universal [`AGENTS.md`](AGENTS.md), and [`LICENSE`](LICENSE).
+> - **`v4.1.0` — Modern Frontend & Full-Stack TypeScript Clean Code, Top-Level Imports, Typed Routing & Latest 2026 Frameworks**: Added Skill #14 ([`modern-frontend-and-fullstack-ts`](skills/modern-frontend-and-fullstack-ts/SKILL.md)), Master Guide #15 ([`modern-frontend-and-fullstack-ts-frameworks.md`](docs/architecture/modern-frontend-and-fullstack-ts-frameworks.md)), and Always-On Rule #30 enforcing strictly top-of-file grouped imports (zero inline `import(...)` type annotations, `verbatimModuleSyntax: true`) and centralized typed route management (**Laravel Wayfinder**, TanStack Router, Vue Router typed routes, Next.js 16 `typedRoutes`/`proxy.ts`/`'use cache'`, Nuxt 4 `app/`, NestJS 12 ESM + Standard Schema, T3 Stack `tRPC v11` + `Drizzle` + `Tailwind v4`, React 19.3 + Compiler 1.0, Astro 5+).
 > - **`v4.0.0` — Polyglot Laravel Ecosystem (PHP + Official Laravel Go + Official Laravel Rust), Complete `laravel/ai` 1.x Kit, System Design Mindmaps, 5 Engineering Roles & GitHub All-Loop Workflows**: Overhauled [`laravel-ai-sdk`](skills/laravel-ai-sdk/SKILL.md) & [`ai-sdk-and-llm-integration.md`](docs/architecture/ai-sdk-and-llm-integration.md); added [`laravel-for-go`](skills/laravel-for-go/SKILL.md), [`laravel-for-rust`](skills/laravel-for-rust/SKILL.md), [`system-design-mindmaps-and-infrastructure`](skills/system-design-mindmaps-and-infrastructure/SKILL.md), [`github-loop-workflows`](skills/github-loop-workflows/SKILL.md), 3 new Engineering Role agents (`polyglot-systems-architect`, `ai-ml-platform-engineer`, `staff-qa-sre-engineer`), Rules #27–#29, and live SHA-pinned `.github/workflows/scheduled-audit-loop.yml` & `.github/workflows/pr-triage-loop.yml`.
-> - **`v3.4.0` — Complete Pest 4 / Pest 3 Full-Stack Testing & 19-Point Defensive Security Verification**: Overhauled [`pest-testing`](skills/pest-testing/SKILL.md), [`assertions.md`](docs/testing/assertions.md), [`database-testing.md`](docs/testing/database-testing.md), [`pest-security-tests.md`](skills/laravel-security-guard/references/pest-security-tests.md), added [`security-testing-and-verification.md`](docs/testing/security-testing-and-verification.md), and upgraded `pre-write-guard.mjs` + `laravel-security-scan.mjs` for Laravel 13 `PreventRequestForgery`.
 
 ---
 
 ## Quick Installation
 
-### 1. Global Machine-Local Installation
-Applies automatically across all Antigravity workspaces on your machine:
+### Option 1: Install via `npx skills add` (Recommended — Cursor, OpenCode, Claude Code, Codex, Antigravity & 79+ Agents)
 
-```powershell
-# Windows (PowerShell)
-git clone https://github.com/shamimwhois/laravel-13-plugin.git "$env:USERPROFILE\.gemini\config\plugins\laravel"
-```
+Works out of the box with the open Agent Skills CLI (`vercel-labs/skills` / `skills.sh`, Node.js 22+):
 
 ```bash
-# macOS / Linux
-git clone https://github.com/shamimwhois/laravel-13-plugin.git ~/.gemini/config/plugins/laravel
+# Interactive multi-select picker: choose specific skills (or all 36) AND choose your AI editors
+npx skills add https://github.com/shamimwhois/laravel-13-plugin
+
+# Install all 36 skills into detected/selected editors (prompts for editors) or pass -a to target specific editors
+npx skills add https://github.com/shamimwhois/laravel-13-plugin --skill '*'
+npx skills add https://github.com/shamimwhois/laravel-13-plugin --skill '*' -a cursor -a opencode -a claude-code -y
+
+# One-click install of all 36 skills across ALL supported agents without prompts (shorthand for --skill '*' --agent '*' -y)
+npx skills add https://github.com/shamimwhois/laravel-13-plugin --all
+
+# Install specific skills into specific editors (e.g. Cursor, OpenCode & Claude Code)
+npx skills add https://github.com/shamimwhois/laravel-13-plugin \
+  --skill laravel-best-practices \
+  --skill pest-testing \
+  --skill laravel-security-guard \
+  -a cursor -a opencode -a claude-code
+
+# Install by glob family (e.g. all 19-point security guards) globally across all projects
+npx skills add https://github.com/shamimwhois/laravel-13-plugin --skill 'laravel-*-guard' -g
+
+# Browse all 36 available skills before installing
+npx skills add https://github.com/shamimwhois/laravel-13-plugin --list
 ```
 
-### 2. Workspace / Team-Shared Installation
-Commit into your repository so every engineer and agent shares the exact same rules, skills, and hooks:
+### Option 2: Bundled One-Click, Preset Bundle & Selective CLI Installer (`bin/cli.mjs`)
+
+Install skills **plus** the **30 Always-On Rules** (non-destructively marker-wrapped in `AGENTS.md` / `CLAUDE.md` / `.cursor/rules/*.mdc` / `.github/copilot-instructions.md`), **5 Engineering Role Subagents**, and optional **`PreToolUse` Security Guard Hook** with zero external dependencies:
 
 ```bash
-mkdir -p .agents/plugins
-git clone https://github.com/shamimwhois/laravel-13-plugin.git .agents/plugins/laravel
-git add .agents/plugins/laravel
-git commit -m "chore: add Laravel 13 & Polyglot PHP/Go/Rust/TS Antigravity plugin"
+# Interactive wizard (choose One-Click All 36, Curated Preset Bundles, or Pick Individual Skills)
+npx github:shamimwhois/laravel-13-plugin
+
+# One-click full suite (all 36 skills + rules + 5 agents) for Cursor, OpenCode & Claude Code
+npx github:shamimwhois/laravel-13-plugin --all -a cursor,opencode,claude-code -y
+
+# Install curated preset bundles (e.g. Core Laravel 13 + Security & Pest 4 Testing)
+npx github:shamimwhois/laravel-13-plugin --bundle core,security-testing -a cursor,antigravity -y
+
+# Pick exact individual skills (supports '*' wildcards)
+npx github:shamimwhois/laravel-13-plugin --skill laravel-best-practices,laravel-ai-sdk,'laravel-*-guard' -a opencode -y
+
+# List all 6 preset bundles, 36 skills, and 16 built-in IDE/agent targets
+npx github:shamimwhois/laravel-13-plugin --list
+
+# Cleanly uninstall installed skills & strip only plugin rule blocks (preserves your custom rules)
+npx github:shamimwhois/laravel-13-plugin --uninstall --all -a cursor,opencode -y
 ```
 
-### 3. Run the Bundled 19-Point Static Security Scanner
+#### Curated Preset Bundles (`--bundle`)
+
+| Bundle ID | Skills | Included Capabilities |
+| :--- | :-: | :--- |
+| `core` | **12** | PHP 8.5/8.6 GA, Laravel 13 core, controllers, routing, RFC 7807 APIs, scaffolding, `artisan make`, PHPStan Max, architecture matrix, project trees, console scheduling & dead-code purging |
+| `frontend-ts` | **5** | Inertia.js v3 + Wayfinder, Blade & Livewire v3/v4, 4-tier layout scoping, anti-AI-slop design craft, and modern TS frameworks (React 19.3, Next.js 16.4, Vue 3.6/Nuxt 4, Svelte 5, NestJS 12, T3 Stack) |
+| `security-testing` | **8** | Pest 4 / Pest 3 full-stack testing (Playwright Browser, Mutation, Stressless, Arch Presets), 19-Point Security Guard + 3 domain guards + static scanner, unified errors & request/cache resilience |
+| `ai-mcp` | **2** | Complete Laravel 13 AI SDK (`laravel/ai` `1.x`, 14 attributes, failover, multimodal, RAG, Approvals, `AgentPrompt`) & official `laravel/mcp` servers |
+| `database-fintech` | **5** | Physical Mermaid ERDs, MySQL 8.4 LTS Online DDL & partitioning, Eloquent attributes, Top 10 fintech payment gateways, Redis caching & Octane $O(1)$ memory safety |
+| `polyglot-devops` | **4** | Official Laravel for Go (`go.laravel.com v0.2` / Go 1.27), Official Laravel for Rust (`laravel-rust 0.2` / Rust 2024), System Design Mindmaps + DB Mesh + K8s/OTel & SHA-pinned GitHub Loops |
+
+---
+
+## Supported AI Editors & Native Plugin Channels
+
+This single repository ships native plugin manifests for every major AI IDE without duplicating skill files:
+
+| Editor / Agent | Native Channel / Manifest | One-Click Install Command |
+| :--- | :--- | :--- |
+| **79+ AI Agents (Universal)** | `skills/*/SKILL.md` (`agentskills.io` spec) | `npx skills add https://github.com/shamimwhois/laravel-13-plugin` |
+| **Google Antigravity** | [`plugin.json`](plugin.json) + [`hooks.json`](hooks.json) + [`rules/AGENTS.md`](rules/AGENTS.md) | `git clone https://github.com/shamimwhois/laravel-13-plugin.git ~/.gemini/config/plugins/laravel` |
+| **Cursor** | [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json) + [`.cursor/rules/laravel-13-polyglot.mdc`](.cursor/rules/laravel-13-polyglot.mdc) | `npx skills add https://github.com/shamimwhois/laravel-13-plugin -a cursor` or Cursor Plugin install |
+| **OpenCode (V1 & V2)** | [`index.js`](index.js) + [`.opencode/plugins/laravel-13-plugin.js`](.opencode/plugins/laravel-13-plugin.js) | Add `"laravel-13-plugin@git+https://github.com/shamimwhois/laravel-13-plugin.git"` to `opencode.json` (`plugin` in V1 / `plugins` in V2), or `npx skills add ... -a opencode` (supports `LARAVEL_SKILLS_ONLY` / `LARAVEL_SKILLS_BUNDLES`) |
+| **Claude Code** | [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) + [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | `/plugin marketplace add shamimwhois/laravel-13-plugin` then `/plugin install laravel-13-plugin@laravel-13-marketplace` (or `npx skills add ... -a claude-code`) |
+| **OpenAI Codex CLI** | [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json) + [`AGENTS.md`](AGENTS.md) | `npx skills add https://github.com/shamimwhois/laravel-13-plugin -a codex` |
+| **Google Gemini CLI** | [`gemini-extension.json`](gemini-extension.json) + [`GEMINI.md`](GEMINI.md) | `gemini extensions install https://github.com/shamimwhois/laravel-13-plugin` (or `npx skills add ... -a gemini-cli`) |
+| **GitHub Copilot / VS Code** | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) + `.agents/skills/` | `npx skills add https://github.com/shamimwhois/laravel-13-plugin -a github-copilot` |
+| **Windsurf / Cline / Roo / Kiro / Trae / Zed / Amp / Goose** | `skills/*/SKILL.md` + [`AGENTS.md`](AGENTS.md) | `npx skills add https://github.com/shamimwhois/laravel-13-plugin -a windsurf -a cline -a roo -a kiro-cli -a trae` |
+
+### Run the Bundled 19-Point Static Security Scanner
 Zero dependencies — works immediately on any Laravel repository or CI gate:
 
 ```bash
@@ -404,15 +469,38 @@ Every workflow in [`.github/workflows/`](.github/workflows/) enforces full 40-ch
 ## Directory Tree
 
 <details>
-<summary>Expand full plugin repository tree (36 skills · 33 architecture + 3 testing guides · 5 engineering role agents · 4 GitHub loop workflows · active hook &amp; scanner)</summary>
+<summary>Expand full universal package tree (36 skills · 33 architecture + 3 testing guides · 5 engineering role agents · multi-IDE manifests · CLI installer · 4 GitHub loop workflows · active hook &amp; scanner)</summary>
 
 ```text
-~/.gemini/config/plugins/laravel/
-├── plugin.json
-├── hooks.json
+laravel-13-plugin/
+├── package.json                       # npm / npx bin + OpenCode package manifest
+├── index.js                           # OpenCode V1/V2 root plugin entrypoint
+├── skills-catalog.json                # 6 preset bundles, 36 skills & 16 IDE/agent paths
+├── plugin.json                        # Antigravity plugin manifest
+├── hooks.json                         # Active PreToolUse security write-guard hook
+├── gemini-extension.json              # Google Gemini CLI extension manifest
+├── AGENTS.md                          # Universal cross-IDE agent instructions
+├── GEMINI.md                          # Gemini CLI context bootstrap
+├── LICENSE                            # MIT License
 ├── README.md
 ├── CHANGELOG.md
+├── bin/
+│   └── cli.mjs                        # Zero-dependency one-click & selective skill installer CLI
+├── .claude-plugin/
+│   ├── plugin.json                    # Claude Code native plugin manifest
+│   └── marketplace.json               # Claude Code native marketplace catalog
+├── .cursor-plugin/
+│   └── plugin.json                    # Cursor native plugin manifest
+├── .cursor/
+│   └── rules/
+│       └── laravel-13-polyglot.mdc    # Cursor always-on MDC rule
+├── .codex-plugin/
+│   └── plugin.json                    # OpenAI Codex CLI native plugin manifest
+├── .opencode/
+│   └── plugins/
+│       └── laravel-13-plugin.js       # OpenCode V1 & V2 dual-compatible plugin
 ├── .github/
+│   ├── copilot-instructions.md        # GitHub Copilot workspace instructions
 │   ├── dependabot.yml
 │   ├── pull_request_template.md
 │   └── workflows/

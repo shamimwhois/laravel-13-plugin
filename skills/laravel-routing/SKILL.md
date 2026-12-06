@@ -1,6 +1,11 @@
 ---
 name: laravel-routing
-description: Master guide to Laravel 13 routing architecture: single-action invokable controllers, route groups & prefixes, route model binding & scoped bindings, parameter constraints (`whereUlid`, `whereUuid`), per-second rate limiting, and `/up` health checks.
+description: "Master guide to Laravel 13 routing architecture: single-action invokable controllers, route groups & prefixes, route model binding & scoped bindings, parameter constraints (`whereUlid`, `whereUuid`), per-second rate limiting, and `/up` health checks."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: core
 ---
 
 # Laravel 13 Routing Architecture Guide (Latest vs Traditional)

@@ -1,6 +1,11 @@
 ---
 name: laravel-for-go
-description: Master guide to Official Laravel for Go (`go.laravel.com` v0.2+, released Dec 2026) and Modern Go 1.25 / 1.26 / 1.27 architecture. Covers canonical project layout (`bootstrap/app.go`, `routes/`, `handlers/`, `models/`, `services/services.go`, `jobs/`, `commands/`, `database/`, `tests/feature/`), idiomatic `net/http` + goroutines, explicit `services.From(ctx)` wiring, typed `[]models.T` queries, `r.Validate` / `validation.For`, `auth.Session[models.User]`, durable workflows, Inertia v3 + Vite, OpenTelemetry tracing, `tests.New(t)` fakes, Go 1.27 generic methods / `encoding/json/v2` / `crypto/mldsa` / stdlib `uuid`, Go 1.26 `new(expr)` / self-referential generics / `errors.AsType`, Go 1.25 container-aware `GOMAXPROCS` / `testing/synctest`, and polyglot Laravel PHP <-> Go sidecar integration.
+description: "Master guide to Official Laravel for Go (`go.laravel.com` v0.2+, released Dec 2026) and Modern Go 1.25 / 1.26 / 1.27 architecture. Covers canonical project layout (`bootstrap/app.go`, `routes/`, `handlers/`, `models/`, `services/services.go`, `jobs/`, `commands/`, `database/`, `tests/feature/`), idiomatic `net/http` + goroutines, explicit `services.From(ctx)` wiring, typed `[]models.T` queries, `r.Validate` / `validation.For`, `auth.Session[models.User]`, durable workflows, Inertia v3 + Vite, OpenTelemetry tracing, `tests.New(t)` fakes, Go 1.27 generic methods / `encoding/json/v2` / `crypto/mldsa` / stdlib `uuid`, Go 1.26 `new(expr)` / self-referential generics / `errors.AsType`, Go 1.25 container-aware `GOMAXPROCS` / `testing/synctest`, and polyglot Laravel PHP <-> Go sidecar integration."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: polyglot-devops
 ---
 
 # Official Laravel for Go (`go.laravel.com` v0.2+) & Modern Go 1.25–1.27 Architecture

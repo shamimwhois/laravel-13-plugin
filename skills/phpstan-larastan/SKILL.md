@@ -1,6 +1,11 @@
 ---
 name: phpstan-larastan
-description: Configure, run, and resolve PHPStan and Larastan (Level 8 / max) static analysis in Laravel 13 & PHP 8.5+ applications. Use when configuring phpstan.neon, resolving static analysis errors, writing generic types for Eloquent, or adding CI verification.
+description: "Configure, run, and resolve PHPStan and Larastan (Level 8 / max) static analysis in Laravel 13 & PHP 8.5+ applications. Use when configuring phpstan.neon, resolving static analysis errors, writing generic types for Eloquent, or adding CI verification."
+license: MIT
+metadata:
+  author: shamimwhois
+  version: "5.0.0"
+  category: core
 ---
 
 # PHPStan & Larastan Guide (Level 8 / Max) for Laravel 13
