@@ -743,6 +743,23 @@ When building polyglot high-concurrency Go or ultra-low-latency Rust services al
 - **Bounded Iterative Agent Loops (Ralph Pattern)**: Every autonomous retry/fix loop MUST define a machine-verifiable completion predicate, hard `MAX_ITERATIONS` cap, failure-feedback injection, git checkpointing, stagnation escalation after 2 identical failures, and human approval gates before production release.
 - **5-Role Engineering Delegation**: Route deep domain audits to the appropriate specialized agent (`laravel-architect`, `laravel-security-auditor`, `polyglot-systems-architect`, `ai-ml-platform-engineer`, `staff-qa-sre-engineer`).
 
+---
+
+## 30. Modern Frontend & Full-Stack TypeScript Clean Code, Top-Level Imports & Typed Route Management
+
+Whenever writing or reviewing frontend or full-stack JavaScript/TypeScript code (**Vue 3.5+/3.6**, **Nuxt 4**, **React 19.3 + React Compiler 1.0**, **Next.js 16.4+**, **Svelte 5/SvelteKit**, **NestJS 12 ESM**, **T3 Stack (tRPC v11 + Drizzle + Tailwind v4)**, **TanStack Router/Start**, **Astro**, or **Inertia.js v3**), strictly enforce:
+
+- **Strict Top-Level Imports Only (Zero Inline Imports)**:
+  - Place ALL static and type imports strictly at the top of every `.ts`, `.tsx`, `.js`, `.vue` (`<script setup lang="ts">`), and `.svelte` file, grouped cleanly: (1) Node/runtime built-ins, (2) external packages, (3) `import type` statements (`verbatimModuleSyntax: true`), (4) internal `@/*` aliases, (5) relative siblings.
+  - NEVER write inline TypeScript type imports (`param: import('./types').User`) or scattered mid-file imports. Reserve dynamic `import()` exclusively for intentional code-splitting inside centralized route registries or top-level `lazy()` / `defineAsyncComponent()` constants.
+  - Strip every unused import and avoid circular `index.ts` re-export barrels.
+- **Centralized, Typed Frontend Route Management (Zero Hardcoded URL Strings)**:
+  - NEVER scatter hardcoded endpoint or page URL strings across UI components, composables, or hooks.
+  - On **Laravel 13 + Inertia.js v3**, use **Laravel Wayfinder** typed controller/route imports (`@/actions/...`, `@/routes/...`).
+  - On **React / Vue / Next.js / Nuxt / NestJS / T3**, manage routes via centralized typed registries (`TanStack Router`, `unplugin-vue-router` / `ROUTE_NAMES`, Next.js 16 `typedRoutes: true` + `proxy.ts`, Nuxt 4 `app/` typed pages, NestJS 12 versioned `@Controller()` + Standard Schema, or tRPC v11 routers).
+- **Latest Verified Language & Framework Standards**:
+  - Target strict TypeScript (`strict: true`, `verbatimModuleSyntax: true`, `noUncheckedIndexedAccess: true`), Node 24, Tailwind CSS v4 (`@theme`), React 19.3 (`<ViewTransition>`, `<Activity />`, `useEffectEvent`, React Compiler 1.0), Next.js 16.4+ (`proxy.ts`, `'use cache'`, Turbopack), Vue 3.5+/3.6 & Nuxt 4 (`app/`), NestJS 12 native ESM + Standard Schema (Zod/Valibot), and T3 Stack (`tRPC v11` + `Drizzle`).
+
 
 
 

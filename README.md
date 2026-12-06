@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/shamimwhois/laravel-13-plugin"><img src="https://img.shields.io/badge/GitHub-shamimwhois%2Flaravel--13--plugin-181717?style=flat&logo=github" alt="GitHub Repository" /></a>
   <a href="https://github.com/shamimwhois/laravel-13-plugin/actions/workflows/ci.yml"><img src="https://github.com/shamimwhois/laravel-13-plugin/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
-  <a href="https://github.com/shamimwhois/laravel-13-plugin/releases"><img src="https://img.shields.io/badge/version-4.0.0-FF2D20.svg" alt="Version 4.0.0" /></a>
+  <a href="https://github.com/shamimwhois/laravel-13-plugin/releases"><img src="https://img.shields.io/badge/version-4.1.0-FF2D20.svg" alt="Version 4.1.0" /></a>
   <a href="https://laravel.com"><img src="https://img.shields.io/badge/Laravel-13%20%7C%20Go%20%7C%20Rust-FF2D20?logo=laravel&logoColor=white" alt="Laravel 13 PHP, Go & Rust" /></a>
   <a href="https://php.net"><img src="https://img.shields.io/badge/PHP-8.5%2B%20%2F%208.6%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.5+ / 8.6+" /></a>
   <a href="https://go.dev"><img src="https://img.shields.io/badge/Go-1.27-00ADD8?logo=go&logoColor=white" alt="Go 1.27" /></a>
@@ -26,9 +26,9 @@
 <p align="center">
   <a href="#quick-installation">Quick Start</a> ·
   <a href="#core-capabilities">Capabilities</a> ·
-  <a href="#the-35-registered-skills">35 Skills</a> ·
-  <a href="#the-29-always-on-rules">29 Rules</a> ·
-  <a href="#the-32-master-architectural-guides">32 Guides</a> ·
+  <a href="#the-36-registered-skills">36 Skills</a> ·
+  <a href="#the-30-always-on-rules">30 Rules</a> ·
+  <a href="#the-33-master-architectural-guides">33 Guides</a> ·
   <a href="#polyglot-ecosystem-mindmap">Mindmap</a> ·
   <a href="#full-stack-frontend-architecture">Frontend</a> ·
   <a href="#ai-sdk--model-context-protocol">AI &amp; MCP</a> ·
@@ -43,25 +43,25 @@
 
 | Component | Count | Highlights |
 | :--- | :-: | :--- |
-| **Registered Skills** | **35** | Progressive-disclosure playbooks covering PHP 8.5/8.6, **Laravel Go (1.27)**, **Laravel Rust (2024)**, **AI SDK 1.x**, Pest 4, Inertia v3, Security, Payments, DB Mesh, System Design & GitHub Loops |
-| **Master Guides** | **32 + 3** | 32 deep-dive Architecture Guides + 3 Testing/Security Verification Guides with Mermaid ERDs, Mindmaps, and verified APIs |
-| **Always-On Quality Rules** | **29** | Version-gated PHP 8.5/8.6, Laravel 13, Go 1.27, Rust 2024, AI SDK 1.x, 19-point AppSec, System Design & GitHub Loop guardrails |
+| **Registered Skills** | **36** | Progressive-disclosure playbooks covering PHP 8.5/8.6, **Laravel Go (1.27)**, **Laravel Rust (2024)**, **AI SDK 1.x**, Pest 4, Inertia v3, **React 19.3 / Next.js 16 / Vue 3.6 / Nuxt 4 / NestJS 12 / T3 Stack**, Security, Payments, DB Mesh, System Design & GitHub Loops |
+| **Master Guides** | **33 + 3** | 33 deep-dive Architecture Guides + 3 Testing/Security Verification Guides with Mermaid ERDs, Mindmaps, and verified APIs |
+| **Always-On Quality Rules** | **30** | Version-gated PHP 8.5/8.6, Laravel 13, Go 1.27, Rust 2024, AI SDK 1.x, Top-Level TS Imports & Typed Routing, 19-point AppSec, System Design & GitHub Loop guardrails |
 | **Engineering Roles & Loops** | **5 Roles + 4 Loops** | 5 Staff/Principal role subagents, active `PreToolUse` write guard, 19-point static scanner, and 4 SHA-pinned GitHub Loop workflows |
 
-### Verified Stack Baseline (`v4.0.0`)
+### Verified Stack Baseline (`v4.1.0`)
 
 | Layer | Verified Target |
 | :--- | :--- |
-| **Polyglot Backends** | **Laravel 13** (PHP `8.5.0 GA` & `8.6.0 GA`, PHPStan Max, Pest 4/3) · **Laravel for Go** (`go.laravel.com v0.2.0`, Go `1.27`) · **Laravel for Rust** (`laravel-rust 0.2`, Rust `2024 Edition` `1.99`, Tokio/Axum `0.8`, `mimalloc`) |
+| **Polyglot Backends** | **Laravel 13** (PHP `8.5.0 GA` & `8.6.0 GA`, PHPStan Max, Pest 4/3) · **Laravel for Go** (`go.laravel.com v0.2.0`, Go `1.27`) · **Laravel for Rust** (`laravel-rust 0.2`, Rust `2024 Edition` `1.99`, Tokio/Axum `0.8`, `mimalloc`) · **NestJS 12** (native ESM + Standard Schema) |
 | **AI SDK & Protocols** | **`laravel/ai` `1.x`** (14 Attributes, Failover, Embeddings/Reranking/Classification/Image/Audio/Transcription, `SimilaritySearch`, `McpServerTool`, `AgentTool`, `HasSkills`, `Approvable`, `HasMiddleware`, `AgentPrompt`) · `laravel/mcp` |
-| **Distributed DB Mesh** | **MySQL 8.4 LTS** (Online DDL, ProxySQL, `RANGE COLUMNS`) · **PostgreSQL + `pgvector` HNSW** · **ClickHouse / DuckDB** OLAP · **Redis 7+** (3-DB Isolation) · Debezium CDC / Kafka / NATS |
-| **Frontend SPAs & UI** | **Inertia.js v3** (`@inertiajs/* v3.11.0`, `inertiajs/inertia-laravel v3.8.0`) · Vue 3 · **React 19+** · **Svelte 5+** · Blade · Livewire `v3 / v4` · Vite 7/8 |
+| **Distributed DB Mesh** | **MySQL 8.4 LTS** (Online DDL, ProxySQL, `RANGE COLUMNS`) · **PostgreSQL + `pgvector` HNSW** · **ClickHouse / DuckDB** OLAP · **Redis 7+** (Separate Instances per Eviction Policy) · Debezium CDC / Kafka / NATS |
+| **Frontend SPAs & Full-Stack TS** | **Inertia.js v3** (`v3.11.0` / `v3.8.0`) + **Laravel Wayfinder** · **React 19.3 + Compiler 1.0** · **Next.js 16.4+** (`proxy.ts`, `'use cache'`) · **Vue 3.5+/3.6** (Vapor) & **Nuxt 4** · **Svelte 5** · **T3 Stack** (`tRPC v11` + `Drizzle` + `Tailwind v4`) · **TanStack Router/Start** · **Astro 5+** · Blade & Livewire `v3/v4` |
 | **Security, QA & Loops** | Merged 19-point [`laravel-security-guard`](https://github.com/shamimwhois/laravel-security-guard) (`PreventRequestForgery` + TLS) · OWASP ASVS Verification · 4 SHA-pinned GitHub Loop Workflows (`CI`, `PR Triage`, `Release`, `Scheduled Audit`) |
 
-> **What's New in `v4.0.0`, `v3.4.0` & `v3.3.0`** ([Full Changelog](CHANGELOG.md)):
-> - **`v4.0.0` — Polyglot Laravel Ecosystem (PHP + Official Laravel Go + Official Laravel Rust), Complete `laravel/ai` 1.x Kit, System Design Mindmaps, 5 Engineering Roles & GitHub All-Loop Workflows**: Overhauled [`laravel-ai-sdk`](skills/laravel-ai-sdk/SKILL.md) & [`ai-sdk-and-llm-integration.md`](docs/architecture/ai-sdk-and-llm-integration.md) with all 14 official attributes, provider failover chains, multimodal APIs (`Classification`, `Embeddings`, `Reranking`, `Image`, `Audio`, `Transcription`), `Approvable` tools, `HasSkills`, `HasMiddleware`, `McpServerTool`, `AgentTool`, and `AgentPrompt` fakes; added 4 new skills + 4 new Master Guides ([`laravel-for-go`](skills/laravel-for-go/SKILL.md), [`laravel-for-rust`](skills/laravel-for-rust/SKILL.md), [`system-design-mindmaps-and-infrastructure`](skills/system-design-mindmaps-and-infrastructure/SKILL.md), [`github-loop-workflows`](skills/github-loop-workflows/SKILL.md)); expanded Engineering Roles from 2 → **5 subagents** (`polyglot-systems-architect`, `ai-ml-platform-engineer`, `staff-qa-sre-engineer`); added Rules #27–#29 (**29 Always-On Rules**); and shipped live SHA-pinned `.github/workflows/scheduled-audit-loop.yml` & `.github/workflows/pr-triage-loop.yml`.
+> **What's New in `v4.1.0`, `v4.0.0` & `v3.4.0`** ([Full Changelog](CHANGELOG.md)):
+> - **`v4.1.0` — Modern Frontend & Full-Stack TypeScript Clean Code, Top-Level Imports, Typed Routing & Latest 2026 Frameworks**: Added Skill #36 ([`modern-frontend-and-fullstack-ts`](skills/modern-frontend-and-fullstack-ts/SKILL.md)), Master Guide #33 ([`modern-frontend-and-fullstack-ts-frameworks.md`](docs/architecture/modern-frontend-and-fullstack-ts-frameworks.md)), and Always-On Rule #30 enforcing strictly top-of-file grouped imports (zero inline `import(...)` type annotations, `verbatimModuleSyntax: true`) and centralized typed route management (**Laravel Wayfinder**, TanStack Router, Vue Router typed routes, Next.js 16 `typedRoutes`/`proxy.ts`/`'use cache'`, Nuxt 4 `app/`, NestJS 12 ESM + Standard Schema, T3 Stack `tRPC v11` + `Drizzle` + `Tailwind v4`, React 19.3 + Compiler 1.0, Astro 5+), plus automated TS inline-import linting in `scripts/validate-plugin.mjs`.
+> - **`v4.0.0` — Polyglot Laravel Ecosystem (PHP + Official Laravel Go + Official Laravel Rust), Complete `laravel/ai` 1.x Kit, System Design Mindmaps, 5 Engineering Roles & GitHub All-Loop Workflows**: Overhauled [`laravel-ai-sdk`](skills/laravel-ai-sdk/SKILL.md) & [`ai-sdk-and-llm-integration.md`](docs/architecture/ai-sdk-and-llm-integration.md); added [`laravel-for-go`](skills/laravel-for-go/SKILL.md), [`laravel-for-rust`](skills/laravel-for-rust/SKILL.md), [`system-design-mindmaps-and-infrastructure`](skills/system-design-mindmaps-and-infrastructure/SKILL.md), [`github-loop-workflows`](skills/github-loop-workflows/SKILL.md), 3 new Engineering Role agents (`polyglot-systems-architect`, `ai-ml-platform-engineer`, `staff-qa-sre-engineer`), Rules #27–#29, and live SHA-pinned `.github/workflows/scheduled-audit-loop.yml` & `.github/workflows/pr-triage-loop.yml`.
 > - **`v3.4.0` — Complete Pest 4 / Pest 3 Full-Stack Testing & 19-Point Defensive Security Verification**: Overhauled [`pest-testing`](skills/pest-testing/SKILL.md), [`assertions.md`](docs/testing/assertions.md), [`database-testing.md`](docs/testing/database-testing.md), [`pest-security-tests.md`](skills/laravel-security-guard/references/pest-security-tests.md), added [`security-testing-and-verification.md`](docs/testing/security-testing-and-verification.md), and upgraded `pre-write-guard.mjs` + `laravel-security-scan.mjs` for Laravel 13 `PreventRequestForgery`.
-> - **`v3.3.0` — Enterprise Database Schema Design, Mermaid ERDs, MySQL 8.4 LTS, 4-Tier Polyglot AI & CI/CD**: Overhauled [`laravel-database-architecture`](skills/laravel-database-architecture/SKILL.md) & [`database-schema-design-and-indexing.md`](docs/architecture/database-schema-design-and-indexing.md), and added SHA-pinned CI/CD workflows + `scripts/validate-plugin.mjs`.
 
 ---
 
@@ -113,7 +113,7 @@ node ~/.gemini/config/plugins/laravel/skills/laravel-security-guard/scripts/lara
 
 ---
 
-## The 35 Registered Skills
+## The 36 Registered Skills
 
 Every skill follows progressive disclosure — loaded on demand only when relevant to your task.
 
@@ -131,14 +131,15 @@ Every skill follows progressive disclosure — loaded on demand only when releva
 | 8 | [`phpstan-larastan`](skills/phpstan-larastan/SKILL.md) | PHPStan / Larastan Level 8 & `max` rules, generic Eloquent/Collection annotations, and CI enforcement. |
 | 9 | [`pest-testing`](skills/pest-testing/SKILL.md) | Complete **Pest 4 / Pest 3** suite: Unit/Feature/RFC 7807, Arch Presets (`php`/`security`/`laravel`), Inertia v3 & Livewire `#[Locked]`, Playwright Browser (`visit()`, `assertNoSmoke()`), `expectsDatabaseQueryCount()`, Mutation (`--mutate`), Stressless (`stress()`), Type Coverage, Sharding & 19-point Defensive Security Testing. |
 
-### Full-Stack Frontend, Inertia.js v3 & Design Craft (4 Skills)
+### Full-Stack Frontend, Inertia.js v3, Modern TS Frameworks & Design Craft (5 Skills)
 
 | # | Skill | Purpose |
 | :-: | :--- | :--- |
-| 10 | [`laravel-inertia-spa`](skills/laravel-inertia-spa/SKILL.md) | **Inertia.js v3** (`v3.11` / `v3.8`) with Vue 3, React 19+, Svelte 5+, `@inertiajs/vite` Dev SSR, built-in XHR, `useHttp()`, Optimistic Updates, Instant Visits, Layout Props, `<Form>` Precognition & Live Props. |
+| 10 | [`laravel-inertia-spa`](skills/laravel-inertia-spa/SKILL.md) | **Inertia.js v3** (`v3.11` / `v3.8`) with Vue 3.5+/3.6, React 19.3+, Svelte 5+, `@inertiajs/vite` Dev SSR, built-in XHR, `useHttp()`, Optimistic Updates, Instant Visits, Layout Props, `<Form>` Precognition & Live Props. |
 | 11 | [`laravel-frontend-blade-livewire`](skills/laravel-frontend-blade-livewire/SKILL.md) | Atomic Blade components (`@props`, slots), Alpine.js, Livewire v3/v4 (`#[Locked]`, `#[Computed]`, Form Objects, `wire:stream`). |
 | 12 | [`laravel-frontend-layouts-and-pages`](skills/laravel-frontend-layouts-and-pages/SKILL.md) | Canonical 4-tier directory scoping (`layouts/`, `components/app/*`, `components/ui/*`, `components/error/*`, `errors/`, `pages/*`). |
 | 13 | [`laravel-frontend-design-craft`](skills/laravel-frontend-design-craft/SKILL.md) | Anti-AI-slop design craft (Impeccable, Taste Skill, Hallmark), Hero viewport invariant, asymmetric Bento grids & themed native surfaces. |
+| 36 | [`modern-frontend-and-fullstack-ts`](skills/modern-frontend-and-fullstack-ts/SKILL.md) | Strict top-level TS imports (zero inline `import()` types), centralized typed routing & **Laravel Wayfinder** across **React 19.3**, **Next.js 16.4+**, **Vue 3.5+/3.6**, **Nuxt 4**, **Svelte 5**, **NestJS 12 ESM**, **T3 Stack (tRPC v11 + Drizzle + Tailwind v4)**, **TanStack Router/Start** & **Astro 5+**. |
 
 ### 19-Point Security Guard, Error Handling & Resilience (7 Skills)
 
@@ -184,7 +185,7 @@ Every skill follows progressive disclosure — loaded on demand only when releva
 
 ---
 
-## The 29 Always-On Rules
+## The 30 Always-On Rules
 
 Automatically enforced across every generation, edit, and code review via [`rules/AGENTS.md`](rules/AGENTS.md):
 
@@ -193,11 +194,11 @@ Automatically enforced across every generation, edit, and code review via [`rule
 | **1–11 · PHP Typing, Laravel Core & Testing** | **1.** Strict typing (`declare(strict_types=1);`), zero inline backslashes, version-gated PHP 8.5/8.6 syntax · **2.** Thin controllers, mandatory Form Requests (`JsonSchema::rules()`), `JsonResource` · **3.** Canonical kebab-case/dot-notation routing · **4.** Strict RESTful HTTP semantics + RFC 7807 · **5.** Eloquent PHP 8 attributes & `casts(): array` · **6.** Anonymous typed migrations, ULIDs, explicit FKs · **7.** Idempotent factories & seeders · **8.** Strict eager loading (`preventLazyLoading`) · **9.** PHPStan Level 8 / `max` · **10.** Declarative `#[WithQueue]`, `#[RetryFor]`, `Cache::flexible()` & atomic locks · **11.** Pest 4 / Pest 3 full-stack testing (`LazilyRefreshDatabase`, `expectsDatabaseQueryCount()`, Arch Presets, Playwright Browser, Mutation `--mutate`, `--type-coverage`, Stressless & 19-point defensive security regression suite). |
 | **12–17 · Memory, Security, AI, CLI & ACID** | **12.** $O(1)$ `cursor()` / `chunkById()` & Octane state safety · **13.** 19-point Laravel Security Guard + strict outbound TLS · **14.** `laravel/ai` encapsulated agents, `<user_input>` boundaries & `Agent::fake()` · **15.** `laravel/mcp` canonical `app/Mcp/` & Sanctum-guarded SSE · **16.** `#[AsCommand]`, `Isolatable`, `DB::disableQueryLog()` · **17.** `DB::transaction(..., attempts: 3)`, `lockForUpdate()`, zero external HTTP inside transactions, `DB::afterCommit()`. |
 | **18–20 · Frontend, Directory Scoping & Hygiene** | **18.** Blade `@props`, Livewire v3/v4 `#[Locked]`/`wire:stream`, **Inertia.js v3** (`@inertiajs/vite` Dev SSR, built-in XHR, `useHttp()`, Optimistic UI, `<Form>` Precognition, `Inertia::optional()`/`live()`, Vue 3 / React 19+ / Svelte 5+) · **19.** 4-tier frontend directory organization (`layouts/`, `components/app/*`, `components/ui/*`, `pages/*`) · **20.** Zero dead code, zero commented-out code, delete legacy `Kernel.php`/`Handler.php` skeletons. |
-| **21–29 · Architecture, Fintech, DB, Polyglot & Loops** | **21.** Standardized architectural directory trees + `tests/Arch/` · **22.** Fintech payment security (`hash_equals()`, $\pm 300\text{s}$ replay guard, integer cents, ledger & FSM) · **23.** Physical Mermaid ERDs, MySQL 8.4 LTS InnoDB Dual-Key PKs / PostgreSQL ULIDs, zero-downtime Online DDL (`INSTANT`/`INPLACE`, Error 1553), Virtual JSON & ESR indexes, strict sargability, 1M+ pagination, SHA-256 hash-sharded media, `RANGE COLUMNS` partitioning, 4-tier Polyglot AI + Outbox, `pgvector`, ProxySQL & `MassPrunable` · **24.** Anti-AI-slop craft · **25.** Unified error handling (`withExceptions()` + `Inertia::handleExceptionsUsing()`), `400`–`504` pages & HTTP/HTTPS transport components · **26.** Inbound `X-Request-Id`/`Idempotency-Key`, outbound `Http::` Circuit Breakers, authoritative idempotency store & `failover` cache · **27.** Official Laravel for Go (`go 1.27`) & Laravel for Rust (`Rust 2024`) architecture rules · **28.** System Design mindmaps, capacity/SLO math, Distributed DB Mesh & K8s/OTel infrastructure · **29.** SHA-pinned GitHub Loop workflows, bounded Ralph agent loops & 5-role engineering delegation. |
+| **21–30 · Architecture, Fintech, DB, Polyglot, TS & Loops** | **21.** Standardized architectural directory trees + `tests/Arch/` · **22.** Fintech payment security (`hash_equals()`, $\pm 300\text{s}$ replay guard, integer cents, ledger & FSM) · **23.** Physical Mermaid ERDs, MySQL 8.4 LTS InnoDB Dual-Key PKs / PostgreSQL ULIDs, zero-downtime Online DDL (`INSTANT`/`INPLACE`, Error 1553), Virtual JSON & ESR indexes, strict sargability, 1M+ pagination, SHA-256 hash-sharded media, `RANGE COLUMNS` partitioning, 4-tier Polyglot AI + Outbox, `pgvector`, ProxySQL & `MassPrunable` · **24.** Anti-AI-slop craft · **25.** Unified error handling (`withExceptions()` + `Inertia::handleExceptionsUsing()`), `400`–`504` pages & HTTP/HTTPS transport components · **26.** Inbound `X-Request-Id`/`Idempotency-Key`, outbound `Http::` Circuit Breakers, authoritative idempotency store & `failover` cache · **27.** Official Laravel for Go (`go 1.27`) & Laravel for Rust (`Rust 2024`) architecture rules · **28.** System Design mindmaps, capacity/SLO math, Distributed DB Mesh & K8s/OTel infrastructure · **29.** SHA-pinned GitHub Loop workflows, bounded Ralph agent loops & 5-role engineering delegation · **30.** Strict top-level TS/JS imports (zero inline `import()` types), centralized typed frontend routing & Laravel Wayfinder across React 19.3, Next.js 16.4, Vue 3.5+/3.6, Nuxt 4, Svelte 5, NestJS 12 ESM & T3 Stack. |
 
 ---
 
-## The 32 Master Architectural Guides
+## The 33 Master Architectural Guides
 
 Located in [`docs/architecture/`](docs/architecture/) (plus [`docs/Route.md`](docs/Route.md), [`docs/api/design.md`](docs/api/design.md), [`docs/testing/assertions.md`](docs/testing/assertions.md), [`docs/testing/database-testing.md`](docs/testing/database-testing.md), and [`docs/testing/security-testing-and-verification.md`](docs/testing/security-testing-and-verification.md)):
 
@@ -215,13 +216,14 @@ Located in [`docs/architecture/`](docs/architecture/) (plus [`docs/Route.md`](do
 | 9 | [`oop-pillars-and-organization.md`](docs/architecture/oop-pillars-and-organization.md) | Modern OOP pillars, Composition over Inheritance & domain folder layout. |
 | 10 | [`namespace-import-class-standards.md`](docs/architecture/namespace-import-class-standards.md) | PSR-4, explicit top-level root imports, zero inline backslashes & Parameter DocComments. |
 
-### Frontend, Inertia.js v3 & Design Craft (4 Guides)
+### Frontend, Inertia.js v3, Modern TS Frameworks & Design Craft (5 Guides)
 | # | Guide | Focus |
 | :-: | :--- | :--- |
 | 11 | [`inertia-and-frontend-stacks.md`](docs/architecture/inertia-and-frontend-stacks.md) | **Inertia.js v3** (`v3.11.0` / `v3.8.0`) with Vue 3, React 19+, Svelte 5+, `@inertiajs/vite` Dev SSR, Built-in XHR, `useHttp()`, Optimistic Updates, Live Props & v2 → v3 runbook. |
 | 12 | [`blade-and-livewire.md`](docs/architecture/blade-and-livewire.md) | Blade components, slots, Alpine.js, Livewire v3/v4 & `wire:stream` AI streaming. |
 | 13 | [`frontend-layouts-components-and-pages.md`](docs/architecture/frontend-layouts-components-and-pages.md) | 4-tier frontend hierarchy, multi-tenant layout isolation & SVG icon primitives. |
 | 14 | [`frontend-design-craft-and-anti-ai-slop.md`](docs/architecture/frontend-design-craft-and-anti-ai-slop.md) | Anti-AI-slop rules, surface modes (`Persuade`/`Operate`/`Read`/`Experience`), Hero invariant & Impeccable CLI audits. |
+| 33 | [`modern-frontend-and-fullstack-ts-frameworks.md`](docs/architecture/modern-frontend-and-fullstack-ts-frameworks.md) | Strict `tsconfig.json` & ESLint top-level import hygiene, typed frontend route registries & **Laravel Wayfinder**, React 19.3, Next.js 16.4 (`proxy.ts`/`use cache`), Vue 3.5+/3.6 + Nuxt 4, NestJS 12 ESM + Standard Schema & T3 Stack (`tRPC v11` + `Drizzle` + `Tailwind v4`). |
 
 ### Security, Error Handling, Resilience & Maintenance (7 Guides)
 | # | Guide | Focus |
@@ -377,7 +379,7 @@ graph TD
 ## Directory Tree
 
 <details>
-<summary>Expand full plugin repository tree (35 skills · 32 architecture + 3 testing guides · 5 engineering role agents · 4 GitHub loop workflows · active hook &amp; scanner)</summary>
+<summary>Expand full plugin repository tree (36 skills · 33 architecture + 3 testing guides · 5 engineering role agents · 4 GitHub loop workflows · active hook &amp; scanner)</summary>
 
 ```text
 ~/.gemini/config/plugins/laravel/
@@ -437,6 +439,7 @@ graph TD
 │       ├── laravel-for-rust-and-modern-rust.md
 │       ├── mcp-and-ai-protocols.md
 │       ├── memory-safety-and-performance.md
+│       ├── modern-frontend-and-fullstack-ts-frameworks.md
 │       ├── namespace-import-class-standards.md
 │       ├── oop-pillars-and-organization.md
 │       ├── patterns.md
@@ -483,6 +486,7 @@ graph TD
     │   ├── SKILL.md
     │   ├── references/pest-security-tests.md
     │   └── scripts/laravel-security-scan.mjs
+    ├── modern-frontend-and-fullstack-ts/SKILL.md
     ├── pest-testing/SKILL.md
     ├── php-modern-syntax/SKILL.md
     ├── phpstan-larastan/SKILL.md

@@ -6,6 +6,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [4.1.0] - 2026-12-06
+
+### Added
+- **Modern Frontend & Full-Stack TypeScript Clean Code, Top-Level Imports, Typed Routing & Latest 2026 Frameworks**:
+  - Added Skill #36 (`skills/modern-frontend-and-fullstack-ts/SKILL.md`), Master Guide #33 (`docs/architecture/modern-frontend-and-fullstack-ts-frameworks.md`), and Always-On Rule #30 in `rules/AGENTS.md` (**30 Always-On Rules**).
+  - Enforced strict **top-of-file grouped imports** (zero inline `import(...)` type annotations, `verbatimModuleSyntax: true`, ESLint `@typescript-eslint/consistent-type-imports` with `disallowTypeAnnotations: true`, dynamic `import()` restricted to top-level code-splitting route registries) and **centralized typed frontend route management** (zero hardcoded URL strings).
+  - Covered latest verified 2026 stacks & Laravel 13 integrations: **Laravel Wayfinder** (type-safe TS route/controller actions), **React 19.3 + React Compiler 1.0** (`<ViewTransition>`, `<Activity />`, Fragment Refs, `useEffectEvent`), **Next.js 16.4+** (default Turbopack, Cache Components `'use cache'`, `proxy.ts`, `typedRoutes`), **Vue 3.5+/3.6** (Vapor Mode) & **Nuxt 4** (`app/`), **Svelte 5 + SvelteKit**, **NestJS 12** (native ESM + Standard Schema Zod/Valibot validation), **T3 Stack** (Next.js 16 + tRPC v11 + Drizzle ORM + Tailwind CSS v4 + TypeScript 5.9/6.0), **TanStack Router/Start**, and **Astro 5+**.
+  - Added automated TypeScript inline `import(...)` type-annotation detection across all `ts`/`tsx`/`js`/`jsx`/`vue`/`svelte` code fences in `scripts/validate-plugin.mjs`.
+  - Cross-linked top-level import & Wayfinder routing standards in `skills/laravel-inertia-spa/SKILL.md`, `skills/laravel-frontend-layouts-and-pages/SKILL.md`, `agents/polyglot-systems-architect.md`, `plugin.json` (`4.1.0`), and `README.md`.
+
+### Hardened (CodeRabbit CLI Review Findings Resolved — 8/8)
+- Registered `...tseslint.configs.recommended` and scoped TypeScript file patterns (`**/*.{ts,tsx,mts,cts}`) in the ESLint flat config blueprint in `docs/architecture/modern-frontend-and-fullstack-ts-frameworks.md`.
+- Added an explicit tenant predicate (`and(eq(orders.id, input.id), eq(orders.tenantId, ctx.session.user.tenantId))`) to the tRPC v11 `ordersRouter.byId` query to prevent cross-tenant IDOR.
+- Documented Next.js 16 `proxy.ts` cookie checks strictly as optimistic UX redirects and added an authoritative `requireAuthenticatedUser()` server-side verification helper calling Laravel's `/api/v1/auth/me` at the data boundary.
+- Refined the TypeScript inline `import()` type detector in `scripts/validate-plugin.mjs` with built-in self-tests to catch direct annotations, nested generic types (`Promise<import(...).User>`), type aliases, and `typeof import(...)` while permitting runtime code-splitting dynamic imports (`lazy(() => compact ? import(...) : import(...))`).
+- Updated the React 19.3 + Wayfinder example in `skills/modern-frontend-and-fullstack-ts/SKILL.md` to link "New Order" to `createOrder.url()`, place it outside `<Activity mode={showFilters ? 'visible' : 'hidden'}>`, and invoke `useEffectEvent` strictly inside `useEffect()`.
+
+---
+
 ## [4.0.0] - 2026-12-06
 
 ### Added

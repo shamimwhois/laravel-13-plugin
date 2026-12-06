@@ -7,7 +7,8 @@ description: Production guide for building Laravel 13 Single-Page Applications (
 
 This skill governs the architecture, data delivery, frontend hydration, SSR, and testing of Single-Page Applications (SPAs) built with **Inertia.js v3** (`@inertiajs/{vue3,react,svelte,vite}` **v3.11.0** & `inertiajs/inertia-laravel` **v3.8.0**) on **Laravel 13** & **PHP 8.5+ / 8.6+**, supporting **Vue 3 (TypeScript)**, **React 19+ (TypeScript)**, and **Svelte 5+ (Runes)**.
 
-> **Minimum Ecosystem Baseline (Inertia v3)**: PHP `^8.2` (PHP 8.6 supported in `v3.8.0`), Laravel `^11.35|^12|^13`, **React `^19.0`** (React 18 dropped), **Svelte `^5.0`** (Svelte 4 & SvelteKit dropped), **Vue `^3.0`**, **Vite `^7|^8`**, **Node.js 22+** for SSR, **ES2022 / ESM-only** (`"type": "module"`).
+> **Minimum Ecosystem Baseline (Inertia v3)**: PHP `^8.2` (PHP 8.6 supported in `v3.8.0`), Laravel `^11.35|^12|^13`, **React `^19.0`** (`19.3` + React Compiler `1.0`), **Svelte `^5.0`**, **Vue `^3.5` / `3.6`** (Vapor Mode), **Vite `^7|^8`**, **Node.js 24+** for SSR, **ES2022 / ESM-only** (`"type": "module"`).
+> **Top-Level Imports & Typed Route Management**: Always keep all TS/Vue/React imports strictly at the top of the file (zero inline `import(...)` type annotations; `verbatimModuleSyntax: true`) and route via **Laravel Wayfinder** typed imports rather than hardcoded URL strings — see [`skills/modern-frontend-and-fullstack-ts/SKILL.md`](../modern-frontend-and-fullstack-ts/SKILL.md) for decoupled Next.js 16, Nuxt 4, NestJS 12 & T3 Stack patterns.
 
 ---
 

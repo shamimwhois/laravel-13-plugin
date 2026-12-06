@@ -115,6 +115,26 @@ walkMarkdown(ROOT);
 let relativeLinksChecked = 0;
 let mermaidErDiagrams = 0;
 
+// Inline TS import() type detector: matches direct annotations, compound generic types,
+// type aliases, and `typeof import(...)` while permitting runtime code-splitting `import('./Page')`.
+const INLINE_TS_IMPORT_TYPE_RE =
+  /(?:\btypeof\s+import\s*\(\s*['"][^'"]+['"]\s*\)|\bimport\s*\(\s*['"][^'"]+['"]\s*\)\s*\.\s*[A-Za-z_$])/;
+
+function hasInlineTsImportType(line) {
+  if (/^\s*(\/\/|\/\*|\*)/.test(line)) return false;
+  return INLINE_TS_IMPORT_TYPE_RE.test(line);
+}
+
+// Self-test inline TS import type detector (catches inline types, allows runtime lazy imports)
+assert(hasInlineTsImportType("const u: import('./types').User = x;"), 'TS detector missed direct annotation');
+assert(hasInlineTsImportType("function load(): Promise<import('./types').User>"), 'TS detector missed nested generic type');
+assert(hasInlineTsImportType("type User = import('./types').User;"), 'TS detector missed type alias');
+assert(hasInlineTsImportType("type Store = ReturnType<typeof import('./store').useAuth>;"), 'TS detector missed typeof import()');
+assert(
+  !hasInlineTsImportType("const Page = lazy(() => compact ? import('./Compact') : import('./Full'));"),
+  'TS detector falsely rejected runtime conditional dynamic import()'
+);
+
 for (const file of mdFiles) {
   const rel = path.relative(ROOT, file).split(path.sep).join('/');
   const txt = fs.readFileSync(file, 'utf8');
@@ -143,6 +163,12 @@ for (const file of mdFiles) {
       }
       if (!/^\s*(\/\/|\/\*|\*)/.test(line) && /\bnew\s+\\[A-Z]/.test(line)) {
         errors.push(`Inline backslash new FQCN in ${rel}:${i + 1}: ${line.trim()}`);
+      }
+    }
+
+    if (inFence && ['ts', 'tsx', 'js', 'jsx', 'vue', 'svelte'].includes(fenceLang)) {
+      if (hasInlineTsImportType(line)) {
+        errors.push(`Inline TypeScript import() type annotation in ${rel}:${i + 1}: ${line.trim()}`);
       }
     }
 
