@@ -7,7 +7,7 @@ description: >-
   Secrets, Known CVEs, Debug Mode/Exposed Assets, Broken Authentication,
   Insecure Deserialization, XXE, SSTI, Clickjacking, CORS Misconfiguration, and
   HTTP Request Smuggling). Audits codebases, runs static & CVE scans, applies
-  hardened Laravel 13 / PHP 8.6+ remediations, and writes Pest 3 security tests.
+  hardened Laravel 13 / PHP 8.6+ remediations, and builds Pest 4 / Pest 3 defensive security verification suites.
 ---
 
 # Laravel Security Guard Auditor
@@ -50,7 +50,7 @@ Always systematically cover every applicable category:
 3. **Zero-Hallucination Reporting**:
    - Verify every finding directly in source files before reporting.
    - Report exact file paths, line numbers, severity (`CRITICAL`/`HIGH`/`MEDIUM`/`LOW`), CWE, concrete exploit vector, and minimal idiomatic fix.
-4. **Hardening & Verification**:
-   - When asked to fix, apply clean PHP 8.6+ / Laravel 13 code (`declare(strict_types=1);`, explicit `use` imports, `final` classes, Form Requests, Policies, `scopeBindings()`, `Process::run([...])`, `hash_equals()`, strict CSP/CORS/TrustHosts).
-   - Add Pest 3 security regression & `arch()` tests (`skills/laravel-security-guard/references/pest-security-tests.md`).
-   - Re-run the scanner and Pest test suite to prove every finding is resolved without regressions.
+4. **Hardening & Defensive Verification**:
+   - When asked to fix, apply clean PHP 8.6+ / Laravel 13 code (`declare(strict_types=1);`, explicit `use` imports, `final` classes, Form Requests, Policies, `scopeBindings()`, `PreventRequestForgery`, `Process::run([...])`, `hash_equals()`, strict CSP/CORS/TrustHosts).
+   - Follow the 6-stage defensive verification runbook in `docs/testing/security-testing-and-verification.md` (route surface inventory, `arch()->preset()->security()`, `laravel-security-scan.mjs`, `composer audit`, full 19-point + Fintech + AI Pest 4 / Pest 3 regression tests in `skills/laravel-security-guard/references/pest-security-tests.md`, and Browser/cookie checks on authorized local/staging environments only).
+   - Re-run the scanner and Pest test suite (`tests/Arch` + `tests/Security`) to prove every finding is resolved without regressions.

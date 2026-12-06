@@ -7,11 +7,11 @@
 <p align="center">
   <a href="https://github.com/shamimwhois/laravel-13-plugin"><img src="https://img.shields.io/badge/GitHub-shamimwhois%2Flaravel--13--plugin-181717?style=flat&logo=github" alt="GitHub Repository" /></a>
   <a href="https://github.com/shamimwhois/laravel-13-plugin/actions/workflows/ci.yml"><img src="https://github.com/shamimwhois/laravel-13-plugin/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
-  <a href="https://github.com/shamimwhois/laravel-13-plugin/releases"><img src="https://img.shields.io/badge/version-3.3.0-FF2D20.svg" alt="Version 3.3.0" /></a>
+  <a href="https://github.com/shamimwhois/laravel-13-plugin/releases"><img src="https://img.shields.io/badge/version-3.4.0-FF2D20.svg" alt="Version 3.4.0" /></a>
   <a href="https://laravel.com"><img src="https://img.shields.io/badge/Laravel-13.x-FF2D20?logo=laravel&logoColor=white" alt="Laravel 13" /></a>
   <a href="https://php.net"><img src="https://img.shields.io/badge/PHP-8.5%2B%20%2F%208.6%2B-777BB4?logo=php&logoColor=white" alt="PHP 8.5+ / 8.6+" /></a>
   <a href="https://inertiajs.com"><img src="https://img.shields.io/badge/Inertia.js-v3-8B5CF6" alt="Inertia.js v3" /></a>
-  <a href="https://pestphp.com"><img src="https://img.shields.io/badge/Pest-3-9333EA" alt="Pest 3" /></a>
+  <a href="https://pestphp.com"><img src="https://img.shields.io/badge/Pest-4%20%2F%203-9333EA" alt="Pest 4 / 3" /></a>
   <a href="https://phpstan.org"><img src="https://img.shields.io/badge/PHPStan-Level%208%20%2F%20Max-10B981" alt="PHPStan Level 8 / Max" /></a>
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-laravel%2Fmcp-2563EB" alt="Model Context Protocol" /></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-MIT-22C55E" alt="MIT License" /></a>
@@ -45,20 +45,20 @@
 | **Always-On Quality Rules** | **26** | Version-gated PHP 8.5/8.6 typing, Laravel 13 architecture, 19-point AppSec guardrails, and resilience rules |
 | **Autonomous Agents & Guards** | **2 + Hook** | `laravel-architect` + `laravel-security-auditor` subagents, active `PreToolUse` write guard, and zero-dependency static scanner |
 
-### Verified Stack Baseline (`v3.3.0`)
+### Verified Stack Baseline (`v3.4.0`)
 
 | Layer | Verified Target |
 | :--- | :--- |
-| **Backend** | Laravel `13.x` · PHP `8.5.0 GA` & `8.6.0 GA` · PHPStan / Larastan Level 8 / `max` · Pest 3 |
+| **Backend & Testing** | Laravel `13.x` · PHP `8.5.0 GA` & `8.6.0 GA` · PHPStan / Larastan Level 8 / `max` · **Pest 4 / Pest 3** (Playwright Browser, Mutation, Stressless, Arch Presets, Type Coverage, Sharding) |
 | **Database & Polyglot AI** | **MySQL 8.4 LTS** (InnoDB Online DDL, ProxySQL, `RANGE COLUMNS`) · **PostgreSQL + `pgvector` HNSW** · **Redis 7+** (3-DB Isolation) · Debezium CDC / Horizon Outbox |
 | **Frontend SPAs** | **Inertia.js v3** (`@inertiajs/* v3.11.0`, `inertiajs/inertia-laravel v3.8.0`) · Vue 3 · **React 19+** · **Svelte 5+** (Runes) · Vite 7/8 · Node 22+ SSR |
 | **Server-Driven UI** | Blade Components (`@props`, `<x-inertia::head>`, `<x-inertia::app />`) · Livewire `v3 / v4` (`#[Locked]`, `wire:stream`) · Alpine.js |
-| **AI & Security** | `laravel/ai` · `laravel/mcp` · Merged 19-point [`laravel-security-guard`](https://github.com/shamimwhois/laravel-security-guard) + TLS guard |
+| **AI & Defensive Security** | `laravel/ai` · `laravel/mcp` · Merged 19-point [`laravel-security-guard`](https://github.com/shamimwhois/laravel-security-guard) (Laravel 13 `PreventRequestForgery` + TLS guard) + OWASP ASVS Verification Suite |
 
-> **What's New in `v3.3.0`, `v3.2.0` & `v3.1.0`** ([Full Changelog](CHANGELOG.md)):
-> - **`v3.3.0` — Enterprise Database Schema Design, Mermaid ERDs, MySQL 8.4 LTS & 4-Tier Polyglot AI**: Overhauled [`laravel-database-architecture`](skills/laravel-database-architecture/SKILL.md), [`database-schema-design-and-indexing.md`](docs/architecture/database-schema-design-and-indexing.md), Rule #23, and `laravel-architect` with Dual-Key Hybrid InnoDB PK physics (`BIGINT` + `BINARY(16)` UUID) vs PostgreSQL ULID/UUIDv7, 2 production Mermaid `erDiagram` blueprints, zero-downtime Online DDL (`ALGORITHM=INSTANT`/`INPLACE, LOCK=NONE`, Error 1553 FK swap, Expand → Migrate → Contract), Virtual Generated JSON B-Tree indexes, strict sargability, 1M+ Keyset Cursor & Deferred Join pagination, tenant-scoped SHA-256 hash-sharded media (`StoreHashedMediaAction`), monthly `RANGE COLUMNS` partitioning (`ERROR 1506` FK rules), 4-tier Polyglot AI + Transactional Outbox (`Debezium` / Horizon), ProxySQL `'sticky' => true` pooling, 3-tier Redis isolation, `MassPrunable` pruning, and `EXPLAIN ANALYZE` / `performance_schema` / `mysqlsh` ops.
-> - **`v3.2.0` — Inertia.js v3 (`v3.11.0` / `inertia-laravel v3.8.0`)**: `@inertiajs/vite` zero-config & Dev SSR, built-in XHR client & `http` interceptors (Axios removed), `useHttp()`, Optimistic Updates, Instant Visits, Layout Props (`setLayoutProps`), `<Form>` with built-in Precognition, `Inertia::optional()`, `Inertia::defer(..., rescue: true)`, `Inertia::live()` (`PrivateChannel` + `configureEcho`), `QUERY` method, `<InfiniteScroll>`, `<WhenMounted>`, `Inertia::handleExceptionsUsing()`, and `<x-inertia::head>` / `<x-inertia::app />`.
-> - **`v3.1.0` — Verified PHP 8.5.0 GA & PHP 8.6.0 GA**: Complete syntax & cumulative `8.4 → 8.5 → 8.6` migration guide (PFA `?`/`...`, `clamp()`, Readonly defaults, `#[Override]` on constants/enum cases, `Time\Duration`, global `SortDirection`, `Io\Poll\Context`, `StreamErrorMode::Exception`, Parameter DocComments, Pipe `|>`, `clone($obj, [...])`, `#[NoDiscard]` + `(void)`, `Uri\Rfc3986\Uri` / `Uri\WhatWg\Url`, Sodium IPcrypt/XOF/PQ-KEM) and repo-wide zero-inline-backslash hygiene.
+> **What's New in `v3.4.0`, `v3.3.0` & `v3.2.0`** ([Full Changelog](CHANGELOG.md)):
+> - **`v3.4.0` — Complete Pest 4 / Pest 3 Testing & 19-Point Defensive Security Verification Overhaul**: Overhauled [`pest-testing`](skills/pest-testing/SKILL.md), [`assertions.md`](docs/testing/assertions.md), [`database-testing.md`](docs/testing/database-testing.md), [`pest-security-tests.md`](skills/laravel-security-guard/references/pest-security-tests.md), Rule #11, and both subagents, and added the new **[`security-testing-and-verification.md`](docs/testing/security-testing-and-verification.md)** 6-stage OWASP ASVS defensive verification runbook — covering Pest v4 Playwright Browser testing (`visit()`, `on()->mobile()`, `inDarkMode()`, `assertNoSmoke()`, `assertScreenshotMatches()`), Native Mutation Testing (`--mutate`, `covers()`), Arch Presets (`php`/`security`/`laravel`), Stressless local load testing (`stress()`), Inertia v3 & Livewire `#[Locked]` tests, `expectsDatabaseQueryCount()` N+1 guards, sharded CI quality gates (`--shard`, `--type-coverage`), and **Laravel 13 `PreventRequestForgery`** (`Sec-Fetch-Site`) detection in both `pre-write-guard.mjs` and `laravel-security-scan.mjs`.
+> - **`v3.3.0` — Enterprise Database Schema Design, Mermaid ERDs, MySQL 8.4 LTS, 4-Tier Polyglot AI & CI/CD**: Overhauled [`laravel-database-architecture`](skills/laravel-database-architecture/SKILL.md), [`database-schema-design-and-indexing.md`](docs/architecture/database-schema-design-and-indexing.md), Rule #23, and `laravel-architect`, and added SHA-pinned GitHub Actions CI/CD workflows (`.github/workflows/ci.yml`, `release.yml`, `dependabot.yml`, `scripts/validate-plugin.mjs`).
+> - **`v3.2.0` — Inertia.js v3 (`v3.11.0` / `inertia-laravel v3.8.0`)**: `@inertiajs/vite` zero-config & Dev SSR, built-in XHR client & `http` interceptors, `useHttp()`, Optimistic Updates, Instant Visits, Layout Props, `<Form>` Precognition, `Inertia::optional()`/`defer()`/`live()`, `<InfiniteScroll>`, `Inertia::handleExceptionsUsing()`, and `<x-inertia::head>` / `<x-inertia::app />`.
 
 ---
 
@@ -102,7 +102,7 @@ node ~/.gemini/config/plugins/laravel/skills/laravel-security-guard/scripts/lara
 | :--- | :--- |
 | **Modern PHP 8.5 & 8.6 GA** | `declare(strict_types=1);`, zero inline leading backslashes, version-gated PHP 8.6 PFA (`?`/`...`), `clamp()`, Readonly defaults, `#[Override]` on props/constants/enum cases, `Time\Duration`, `SortDirection`, `Io\Poll\*`, `StreamErrorMode::Exception`, PHP 8.5 `|>`, `clone($obj, [...])`, `#[NoDiscard]` + `(void)`, `Uri\*`, and `8.4 → 8.5 → 8.6` deprecation hygiene. |
 | **Inertia.js v3, Livewire & Design Craft** | Inertia v3 (`@inertiajs/vite` Dev SSR, built-in XHR, `useHttp()`, Optimistic Updates, Instant Visits, Layout Props, `<Form>` Precognition, Live Props), Blade/Livewire v3–v4 (`#[Locked]`, `wire:stream`), strict **4-tier frontend directory scoping**, and anti-AI-slop design craft (Impeccable, Taste Skill, Hallmark). |
-| **19-Point Security Guard & Resilience** | Active `PreToolUse` write guard (`hooks.json`), static scanner, `laravel-security-auditor`, all 19 OWASP/Laravel vulnerability classes + TLS checks, unified `bootstrap/app.php` + `Inertia::handleExceptionsUsing()`, RFC 7807 Problem Details, `400`–`504` error pages, HTTP/HTTPS transport components, `Idempotency-Key`, Circuit Breakers, and `failover` cache stores. |
+| **19-Point Security Guard, Testing & Resilience** | Active `PreToolUse` write guard (`hooks.json`, including Laravel 13 `PreventRequestForgery`), static scanner, `laravel-security-auditor`, complete **Pest 4 / Pest 3 testing & OWASP ASVS defensive verification suite** (Browser/Playwright `visit()`, Mutation `--mutate`, Arch Presets, Stressless, `expectsDatabaseQueryCount()`, Type Coverage & 19-point regression tests), unified `bootstrap/app.php` + `Inertia::handleExceptionsUsing()`, RFC 7807 Problem Details, `400`–`504` error pages, `Idempotency-Key`, Circuit Breakers, and `failover` cache stores. |
 | **First-Party AI SDK & MCP** | Complete `laravel/ai` architecture (Prompts, Context, Tools, Provider Tools, `HasStructuredOutput`, `JsonSchema::rules()`, SSE Streaming, Queues, Multimodal Attachments, XML prompt injection guards) and `laravel/mcp` servers (Tools, Resources, Prompts, Web SSE, stdio). |
 | **ERD, MySQL 8.4 & Fintech Payments** | Physical Mermaid ERDs, MySQL 8.4 LTS InnoDB Dual-Key PKs (`BIGINT` + `BINARY(16)` UUID) vs PostgreSQL ULID/UUIDv7, zero-downtime Online DDL (`INSTANT`/`INPLACE`, Error 1553 FK swap), Virtual JSON B-Tree indexes, strict sargability, 1M+ Keyset/Deferred Join pagination, SHA-256 hash-sharded media, `RANGE COLUMNS` partitioning, 4-Tier Polyglot AI + Outbox, `pgvector` HNSW, ProxySQL + Multi-DB Redis, plus Top 10 payment gateways (Stripe, bKash, Binance Pay, PayPal, Razorpay, Paddle, Mollie, Adyen, Square, SSLCommerz) with HMAC replay defense, double-entry ledgers & payment FSMs. |
 | **Architecture, Performance & Hygiene** | 6 base directory tree blueprints (Action-Driven, Service-Oriented, Modular Monolith, DDD, Hexagonal, CQRS), $O(1)$ `cursor()`/`chunkById()` memory safety, Octane concurrency safety, `#[WithQueue]`/`#[RetryFor]`, `Cache::flexible()`, and Rector/Pint/Pest 3 dead-code elimination. |
@@ -125,7 +125,7 @@ Every skill follows progressive disclosure — loaded on demand only when releva
 | 6 | [`laravel-scaffolding`](skills/laravel-scaffolding/SKILL.md) | End-to-end 6-layer feature blueprint (Migration → Model → Factory → Seeder → Controller/Request/Resource → Route). |
 | 7 | [`artisan-make-commands`](skills/artisan-make-commands/SKILL.md) | Exhaustive catalog of 30+ `php artisan make:*` commands with modern PHP 8.5+/8.6+ stubs and flags. |
 | 8 | [`phpstan-larastan`](skills/phpstan-larastan/SKILL.md) | PHPStan / Larastan Level 8 & `max` rules, generic Eloquent/Collection annotations, and CI enforcement. |
-| 9 | [`pest-testing`](skills/pest-testing/SKILL.md) | Pest 3 feature tests, datasets, fakes, and architectural boundary enforcement (`arch()`). |
+| 9 | [`pest-testing`](skills/pest-testing/SKILL.md) | Complete **Pest 4 / Pest 3** suite: Unit/Feature/RFC 7807, Arch Presets (`php`/`security`/`laravel`), Inertia v3 & Livewire `#[Locked]`, Playwright Browser (`visit()`, `assertNoSmoke()`), `expectsDatabaseQueryCount()`, Mutation (`--mutate`), Stressless (`stress()`), Type Coverage, Sharding & 19-point Defensive Security Testing. |
 
 ### Full-Stack Frontend, Inertia.js v3 & Design Craft (4 Skills)
 
@@ -177,7 +177,7 @@ Automatically enforced across every generation, edit, and code review via [`rule
 
 | Group | Rules Enforced |
 | :--- | :--- |
-| **1–11 · PHP Typing, Laravel Core & Testing** | **1.** Strict typing (`declare(strict_types=1);`), zero inline backslashes, version-gated PHP 8.5/8.6 syntax · **2.** Thin controllers, mandatory Form Requests (`JsonSchema::rules()`), `JsonResource` · **3.** Canonical kebab-case/dot-notation routing · **4.** Strict RESTful HTTP semantics + RFC 7807 · **5.** Eloquent PHP 8 attributes & `casts(): array` · **6.** Anonymous typed migrations, ULIDs, explicit FKs · **7.** Idempotent factories & seeders · **8.** Strict eager loading (`preventLazyLoading`) · **9.** PHPStan Level 8 / `max` · **10.** Declarative `#[WithQueue]`, `#[RetryFor]`, `Cache::flexible()` & atomic locks · **11.** Pest 3 `arch()` tests. |
+| **1–11 · PHP Typing, Laravel Core & Testing** | **1.** Strict typing (`declare(strict_types=1);`), zero inline backslashes, version-gated PHP 8.5/8.6 syntax · **2.** Thin controllers, mandatory Form Requests (`JsonSchema::rules()`), `JsonResource` · **3.** Canonical kebab-case/dot-notation routing · **4.** Strict RESTful HTTP semantics + RFC 7807 · **5.** Eloquent PHP 8 attributes & `casts(): array` · **6.** Anonymous typed migrations, ULIDs, explicit FKs · **7.** Idempotent factories & seeders · **8.** Strict eager loading (`preventLazyLoading`) · **9.** PHPStan Level 8 / `max` · **10.** Declarative `#[WithQueue]`, `#[RetryFor]`, `Cache::flexible()` & atomic locks · **11.** Pest 4 / Pest 3 full-stack testing (`LazilyRefreshDatabase`, `expectsDatabaseQueryCount()`, Arch Presets, Playwright Browser, Mutation `--mutate`, `--type-coverage`, Stressless & 19-point defensive security regression suite). |
 | **12–17 · Memory, Security, AI, CLI & ACID** | **12.** $O(1)$ `cursor()` / `chunkById()` & Octane state safety · **13.** 19-point Laravel Security Guard + strict outbound TLS · **14.** `laravel/ai` encapsulated agents, `<user_input>` boundaries & `Agent::fake()` · **15.** `laravel/mcp` canonical `app/Mcp/` & Sanctum-guarded SSE · **16.** `#[AsCommand]`, `Isolatable`, `DB::disableQueryLog()` · **17.** `DB::transaction(..., attempts: 3)`, `lockForUpdate()`, zero external HTTP inside transactions, `DB::afterCommit()`. |
 | **18–20 · Frontend, Directory Scoping & Hygiene** | **18.** Blade `@props`, Livewire v3/v4 `#[Locked]`/`wire:stream`, **Inertia.js v3** (`@inertiajs/vite` Dev SSR, built-in XHR, `useHttp()`, Optimistic UI, `<Form>` Precognition, `Inertia::optional()`/`live()`, Vue 3 / React 19+ / Svelte 5+) · **19.** 4-tier frontend directory organization (`layouts/`, `components/app/*`, `components/ui/*`, `pages/*`) · **20.** Zero dead code, zero commented-out code, delete legacy `Kernel.php`/`Handler.php` skeletons. |
 | **21–26 · Architecture, Fintech, DB & Resilience** | **21.** Standardized architectural directory trees + `tests/Arch/` · **22.** Fintech payment security (`hash_equals()`, $\pm 300\text{s}$ replay guard, integer cents, ledger & FSM) · **23.** Physical Mermaid ERDs, MySQL 8.4 LTS InnoDB Dual-Key PKs / PostgreSQL ULIDs, zero-downtime Online DDL (`INSTANT`/`INPLACE`, Error 1553), Virtual JSON & ESR indexes, strict sargability, 1M+ pagination, SHA-256 hash-sharded media, `RANGE COLUMNS` partitioning, 4-tier Polyglot AI + Outbox, `pgvector`, ProxySQL & `MassPrunable` · **24.** Anti-AI-slop craft (Hero viewport invariant, no cliché gradients/eyebrows/3-card dumps, themed browser surfaces) · **25.** Unified error handling (`withExceptions()` + `Inertia::handleExceptionsUsing()`), `400`–`504` pages & HTTP/HTTPS transport components · **26.** Inbound `X-Request-Id`/`Idempotency-Key`, outbound `Http::` Circuit Breakers, authoritative idempotency store & `failover` cache. |
@@ -186,7 +186,7 @@ Automatically enforced across every generation, edit, and code review via [`rule
 
 ## The 28 Master Architectural Guides
 
-Located in [`docs/architecture/`](docs/architecture/) (plus [`docs/Route.md`](docs/Route.md), [`docs/api/design.md`](docs/api/design.md), [`docs/testing/assertions.md`](docs/testing/assertions.md), and [`docs/testing/database-testing.md`](docs/testing/database-testing.md)):
+Located in [`docs/architecture/`](docs/architecture/) (plus [`docs/Route.md`](docs/Route.md), [`docs/api/design.md`](docs/api/design.md), [`docs/testing/assertions.md`](docs/testing/assertions.md), [`docs/testing/database-testing.md`](docs/testing/database-testing.md), and [`docs/testing/security-testing-and-verification.md`](docs/testing/security-testing-and-verification.md)):
 
 ### Modern PHP, Core Architecture & Code Craft (10 Guides)
 | # | Guide | Focus |
@@ -370,7 +370,8 @@ graph TD
 │   │   └── design.md
 │   ├── testing/
 │   │   ├── assertions.md
-│   │   └── database-testing.md
+│   │   ├── database-testing.md
+│   │   └── security-testing-and-verification.md
 │   └── architecture/
 │       ├── Architectural.md
 │       ├── ai-sdk-and-llm-integration.md

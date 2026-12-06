@@ -6,6 +6,32 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [3.4.0] - 2026-12-06
+
+### Added
+- **Complete Pest 4 / Pest 3 Full-Stack Testing & Defensive Security Verification Overhaul**:
+  - Overhauled `skills/pest-testing/SKILL.md` into a 16-pillar testing encyclopedia covering `tests/Pest.php` strict defaults (`LazilyRefreshDatabase`, `Model::preventLazyLoading()`, `Model::preventSilentlyDiscardingAttributes()`, `Http::preventStrayRequests()`), PHP 8.5+/8.6+ Unit/DTO/Property-Hook tests, RFC 7807 & `Idempotency-Key` Feature/API tests, **Pest Arch Presets** (`arch()->preset()->php()/security()/laravel()`), First-Party Fakes (`Process::fake()`, `Agent::fake()->preventStrayPrompts()`, `Http`, `Event`, `Queue`, `Storage`), **Inertia.js v3** (`loadDeferredProps()`, `assertInertiaFlash()`, `hasFlash()`) & **Livewire v3/v4** (`#[Locked]` immutability, `wire:stream`) & Blade tests, **Native Pest v4 Playwright Browser Testing** (`visit()`, `on()->mobile()`, `inDarkMode()`, `assertNoSmoke()`, `assertNoJavaScriptErrors()`, `assertNoConsoleLogs()`, `assertScreenshotMatches()`), `expectsDatabaseQueryCount()` N+1 query budgets, **Built-in Pest Mutation Testing** (`covers()`, `mutates()`, `--mutate --parallel --covered-only --min=80`), **Stressless Local/Staging Load Testing** (`stress()`, `$requests->failed->count`, `med`, `p95`), `--type-coverage --min=100`, and sharded CI pipelines (`--shard=1/4`).
+  - Added new Defensive Security Testing Master Runbook `docs/testing/security-testing-and-verification.md` covering a 6-stage authorized OWASP ASVS L2 self-verification pipeline: automated route surface & middleware inventory (`artisan route:list --json` + Pest `RouteSurfaceTest`), SAST/Arch/SCA gates (`laravel-security-scan.mjs`, `composer audit --abandoned=fail`, `npm audit`, `gitleaks`), complete 19-point + TLS + Fintech + AI verification matrix, Pest v4 Browser security checks, local/staging rate-limit load checks, and a ready-to-drop Laravel 13 GitHub Actions quality & security gate workflow.
+  - Expanded `skills/laravel-security-guard/references/pest-security-tests.md` to cover all **19/19** vulnerability classes + TLS + Livewire `#[Locked]` + Fintech HMAC/replay ($\pm 300\text{s}$) + Session Fixation regeneration + `Process::fake()` array-arg verification + `finfo` spoofed upload rejection + Monolog secret redaction + AI `<user_input>` boundary verification + `arch()->preset()->security()`.
+  - Upgraded `docs/testing/assertions.md` (adding `AssertableJson`, RFC 7807, Security Headers, Inertia v3, Livewire, Pest v4 Browser, Stressless, `Process::fake()`, and `Agent::fake()` assertions) and `docs/testing/database-testing.md` (adding `expectsDatabaseQueryCount()`, `Model::preventLazyLoading()`, `DB::afterCommit()`, MySQL 8.4 soft-delete uniqueness & tenant isolation, Keyset cursor pagination determinism, and `MassPrunable` pruning tests).
+  - Upgraded **Laravel 13 `PreventRequestForgery` CSRF Guard & Scanner**: updated `scripts/pre-write-guard.mjs` (`#3 CSRF Bypass`), `skills/laravel-security-guard/scripts/laravel-security-scan.mjs` (`CSRF-001` & `CSRF-002`), and `scripts/validate-plugin.mjs` smoke tests to detect wildcard CSRF exemptions in Laravel 13's `preventRequestForgery(except: ['*'])` and `PreventRequestForgery.php` alongside `validateCsrfTokens` / `VerifyCsrfToken.php`.
+  - Synced `rules/AGENTS.md` (Sections 11 & 13), `agents/laravel-architect.md` (Section 10), `agents/laravel-security-auditor.md`, `plugin.json` (`3.4.0`), and `README.md`.
+
+### Fixed
+- Replaced invalid `$this->withoutMiddleware([])` CSRF test pattern in `skills/laravel-security-guard/references/pest-security-tests.md` (Laravel skips CSRF during `runningUnitTests()`) with route middleware verification (`PreventRequestForgery::class`) plus direct `PreventRequestForgery` `TokenMismatchException` / cross-site `Sec-Fetch-Site` testing.
+- Fixed section numbering (missing Section 7), replaced hardcoded absolute `file:///` links with portable relative links, and added explicit top-level `use` imports across `skills/pest-testing/SKILL.md`.
+
+### Hardened (CodeRabbit CLI Review Findings Resolved — 10/10)
+- Updated `Agent::assertPrompted(...)` callbacks across `docs/testing/assertions.md`, `skills/pest-testing/SKILL.md`, and `skills/laravel-security-guard/references/pest-security-tests.md` to accept `Laravel\Ai\Prompts\AgentPrompt` and use `$prompt->contains(...)`.
+- Resolved route middleware groups via `app('router')->gatherRouteMiddleware($route)` before asserting `PreventRequestForgery::class` in `pest-security-tests.md`, `pest-testing/SKILL.md`, and `docs/testing/security-testing-and-verification.md`.
+- Updated `docs/testing/assertions.md` to fake both `SendEmailJob` and `DeleteAccountJob` when asserting `Queue::assertNotPushed(DeleteAccountJob::class)`.
+- Updated `docs/testing/database-testing.md` to hydrate a multi-record collection for `LazyLoadingViolationException` testing (avoiding recently-created model exemption) and wrapped duplicate-insert tests in a nested `DB::transaction()` savepoint so PostgreSQL does not abort the outer `LazilyRefreshDatabase` transaction.
+- Hardened `skills/laravel-security-guard/references/pest-security-tests.md` to pass `HTTP_STRIPE_SIGNATURE` and `CONTENT_TYPE` via `call()`'s `$server` argument (preserving raw webhook bytes) and reuse the pre-login session cookie via `withCookie(session()->getName(), $oldSessionId)` when verifying session fixation protection.
+- Separated the DB-writing `CreateOrderAction` test (`tests/Feature/Orders/CreateOrderActionTest.php`) from the pure in-memory property-hook test (`tests/Unit/Models/ArticleReadingMinutesTest.php`) in `skills/pest-testing/SKILL.md`.
+- Required both `SQLI-001` and `CSRF-001` explicitly in `scripts/validate-plugin.mjs` scanner smoke tests.
+
+---
+
 ## [3.3.0] - 2026-12-04
 
 ### Added

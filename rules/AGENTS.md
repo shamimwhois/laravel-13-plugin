@@ -289,20 +289,36 @@ All generated code must be fully compliant with PHPStan / Larastan at Level 8 or
 
 ---
 
-## 11. Testing with Pest 3
+## 11. Testing with Pest 4 / Pest 3 & Defensive Security Verification
 
-- Use Pest 3 as the primary test framework.
-- Always include architectural boundary enforcement tests:
-  ```php
-  arch('controllers are invokable and thin')
-      ->expect('App\Http\Controllers')
-      ->toHaveSuffix('Controller')
-      ->toBeInvokable();
+All Laravel 13 & PHP 8.5+ / 8.6+ applications MUST enforce a comprehensive, automated **Pest 4 / Pest 3** testing and defensive AppSec verification baseline:
 
-  arch('models extend eloquent')
-      ->expect('App\Models')
-      ->toExtend('Illuminate\Database\Eloquent\Model');
-  ```
+- **Global Strict Test Defaults (`tests/Pest.php`)**:
+  - Default to `LazilyRefreshDatabase` across `Feature`, `Browser`, and `Security` suites; enable `Model::preventLazyLoading()`, `Model::preventSilentlyDiscardingAttributes()`, and `Http::preventStrayRequests()` globally in `beforeEach()`.
+  - Freeze critical endpoints against N+1 regressions with `$this->expectsDatabaseQueryCount(int $expected)` and never invoke live AI providers (`Agent::fake([...])->preventStrayPrompts()`).
+- **Mandatory Architectural Presets & Boundaries (`tests/Arch/`)**:
+  - Always include Pest's official presets (`arch()->preset()->php()`, `arch()->preset()->security()`, `arch()->preset()->laravel()`) alongside custom structural rules (`toUseStrictTypes()`, invokable thin controllers, `final readonly` actions/DTOs, models declaring `#[Table]`/`#[UseEloquentBuilder]`, and `env()` restricted to `config/`):
+    ```php
+    arch()->preset()->php();
+    arch()->preset()->security();
+    arch()->preset()->laravel();
+
+    arch('controllers are invokable and thin')
+        ->expect('App\Http\Controllers')
+        ->toHaveSuffix('Controller')
+        ->toBeInvokable();
+
+    arch('models extend eloquent')
+        ->expect('App\Models')
+        ->toExtend('Illuminate\Database\Eloquent\Model');
+    ```
+- **Full-Stack UI, Browser (Playwright) & API Coverage**:
+  - Test Inertia.js v3 endpoints (`assertInertia()`, `loadDeferredProps()`, `hasFlash()`, `assertInertiaFlash()`), Livewire v3/v4 (`#[Locked]` tamper rejection, `wire:stream`), Blade escaping (`$this->blade(...)`), and RFC 7807 `application/problem+json` error contracts.
+  - On Pest v4+, run native Playwright Browser smoke tests (`visit([...])->assertNoSmoke()->assertNoJavaScriptErrors()->assertNoConsoleLogs()`, `on()->mobile()`, `inDarkMode()`, `assertScreenshotMatches()`) for critical user journeys.
+- **19-Point Defensive Security Regression Suite (`tests/Security/`)**:
+  - Maintain automated defensive Pest security regression tests covering all 19 vulnerability classes + TLS, Fintech webhook HMAC/replay ($\pm 300\text{s}$), session regeneration, route middleware coverage (`PreventRequestForgery` + `auth`), `Process::fake()` array-arg checks, `finfo` spoofed upload checks, and AI `<user_input>` boundary isolation (`docs/testing/security-testing-and-verification.md` & `skills/laravel-security-guard/references/pest-security-tests.md`).
+- **Mutation, Type Coverage, Stress & Sharded CI Gates**:
+  - Enforce `--parallel --coverage --min=85`, `--type-coverage --min=100`, native Mutation Testing (`covers()`/`mutates()` + `pest --mutate --parallel --covered-only --min=80`), sharding (`--shard=1/4`), and authorized local/staging Stressless checks (`stress()`). Never run load/security scanners against unauthorized hosts.
 
 ---
 
@@ -330,7 +346,7 @@ Whenever designing, writing, editing, or reviewing Laravel or PHP code, strictly
 
 1. **SQL Injection**: NEVER concatenate or interpolate variables into `DB::raw()`, `whereRaw()`, `selectRaw()`, `orderByRaw()`, `havingRaw()`, `groupByRaw()`, or `DB::select()`. Always use `?` or named PDO parameter bindings, and validate dynamic `orderBy()` columns/directions against a strict hardcoded allowlist.
 2. **Cross-Site Scripting (XSS)**: Default to escaped Blade `{{ $var }}`. NEVER render untrusted input with `{!! $var !!}`, `v-html`, or `dangerouslySetInnerHTML` without strict allowlist sanitization (HTML Purifier) and a nonce-based CSP. Serialize PHP into inline JS via `Js::from($data)` and validate `href`/`src` URLs against `https://`, `http://`, or safe relative paths.
-3. **Cross-Site Request Forgery (CSRF)**: Keep `ValidateCsrfToken` active on stateful web routes and include `@csrf` in every HTML form. NEVER add wildcard exclusions (`'*'`, `'api/*'` on cookie-auth routes) to `validateCsrfTokens(except: [...])`; exempt only HMAC-verified stateless webhooks. Never mutate state on `GET` routes; keep session cookies at `same_site => 'lax'` (or `'strict'`).
+3. **Cross-Site Request Forgery (CSRF)**: Keep Laravel 13's `PreventRequestForgery` (origin-aware `Sec-Fetch-Site` + CSRF token; legacy alias `ValidateCsrfToken`) active on stateful web routes and include `@csrf` in every HTML form. NEVER add wildcard exclusions (`'*'`, `'api/*'` on cookie-auth routes) to `preventRequestForgery(except: [...])` / `validateCsrfTokens(except: [...])`; exempt only HMAC-verified stateless webhooks. Never mutate state on `GET` routes; keep session cookies at `same_site => 'lax'` (or `'strict'`).
 4. **Broken Access Control (IDOR & Missing Authorization)**: Enforce authorization on EVERY sensitive endpoint via Form Request `authorize()`, Policies (`$this->authorize()` / `Gate::authorize()`), or `can:` middleware. Apply `->scopeBindings()` on all nested route parameters, use ULIDs/UUIDs for public resources, mark immutable Livewire public properties with `#[Locked]`, and re-authorize inside every Livewire action.
 5. **Server-Side Request Forgery (SSRF)**: Before fetching any user-supplied URL (`Http::`, Guzzle, cURL, `file_get_contents`), enforce an `https`/`http` scheme allowlist, resolve ALL DNS A/AAAA records, reject loopback, private, link-local, multicast, IPv6-mapped IPv4 (`::ffff:127.0.0.1`), and cloud metadata IPs (`169.254.169.254`, `fd00:ec2::254`, `100.100.100.200`), disable/re-validate redirects, and pin the validated IP (`CURLOPT_RESOLVE`).
 6. **Path Traversal & Zip Slip**: NEVER pass raw user input into `Storage::download()`, `response()->file()`, `file_get_contents()`, `include`/`require`, or filesystem deletes. Resolve paths via `basename()` or server-generated IDs (`Str::random(40)`), verify `realpath()` containment inside the base directory, inspect binary magic bytes via `finfo`, store uploads on private disks outside `public/`, and reject `..` entries when extracting archives.
