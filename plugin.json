@@ -32,6 +32,7 @@
     "Build a Laravel 13 AI SDK (laravel/ai 1.x) agent using native PHP attributes (#[Provider] failover, #[MaxSteps], #[CacheInstructions], #[Strict]), SimilaritySearch + Reranking RAG, Classification/Image/Audio/Transcription, HasSkills, Approvable tools, HasMiddleware, and AgentPrompt tests",
     "Architect a polyglot system design mindmap and cloud infrastructure combining Laravel 13 PHP, Official Laravel for Go (go.laravel.com v0.2 / Go 1.27), Official Laravel for Rust (laravel-rust 0.2 / Rust 2024), Distributed Database Mesh (MySQL 8.4 + pgvector + ClickHouse + CDC), and OpenTelemetry",
     "Build a clean TypeScript frontend or full-stack app with strictly top-level imports and centralized typed routing (Laravel Wayfinder, React 19.3 + Compiler, Next.js 16.4 proxy.ts/use cache, Vue 3.5+/3.6 + Nuxt 4, NestJS 12 ESM + Standard Schema, or T3 Stack tRPC v11 + Drizzle + Tailwind v4) integrated with Laravel 13",
-    "Set up SHA-pinned GitHub All-Loop CI/CD workflows (CI validation, PR triage loop, tag-verified release CD, weekly self-healing audit loop, and bounded Ralph iterative verification loops)"
+    "Set up SHA-pinned GitHub All-Loop CI/CD workflows (CI validation, PR triage loop, tag-verified release CD, weekly self-healing audit loop, and bounded Ralph iterative verification loops)",
+    "Install or configure selected Laravel 13 & Polyglot agent skills across Cursor, OpenCode, Claude Code, Codex, Antigravity, Gemini CLI, or GitHub Copilot using npx skills add or bin/cli.mjs"
   ]
 }
