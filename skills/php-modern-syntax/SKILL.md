@@ -4,7 +4,7 @@ description: "Authoritative Modern PHP 8.4, PHP 8.5.0 GA, and PHP 8.6.0 GA synta
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: core
 ---
 

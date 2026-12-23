@@ -1,7 +1,7 @@
 {
   "name": "laravel-13-plugin",
-  "version": "5.0.0",
-  "description": "Universal Polyglot Engineering Plugin for Laravel 13 (PHP 8.5/8.6), Official Laravel Go & Rust, Modern Frontend/TS (React 19.3, Next.js 16.4, Vue 3.6/Nuxt 4, NestJS 12, T3 Stack), Laravel AI SDK 1.x, Pest 4, 19-Point Security Guard, 36 Skills, 5 Engineering Role Subagents & Active PreToolUse Security Hook.",
+  "version": "5.1.0",
+  "description": "Universal Polyglot Engineering Plugin for Laravel 13 (PHP 8.5/8.6), Official Laravel Go & Rust, Modern Frontend/TS (React 19.3, Next.js 16.4, Vue 3.6/Nuxt 4, NestJS 12, T3 Stack), Laravel AI SDK 1.x, Pest 4, Zero-Trust Social OAuth + Gmail OTP + Magic Link Auth, 19-Point Security Guard, 37 Skills, 5 Engineering Role Subagents & Active PreToolUse Security Hook.",
   "author": {
     "name": "Shamim",
     "url": "https://github.com/shamimwhois"

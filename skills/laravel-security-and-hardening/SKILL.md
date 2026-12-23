@@ -4,7 +4,7 @@ description: "Enterprise security hardening and anti-hacking architecture for La
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: security-testing
 ---
 

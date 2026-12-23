@@ -4,7 +4,7 @@ description: "Production-grade RESTful API architecture for Laravel 13 & PHP 8.5
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: core
 ---
 

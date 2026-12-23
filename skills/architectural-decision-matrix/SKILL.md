@@ -4,7 +4,7 @@ description: "Comprehensive framework for evaluating and choosing software archi
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: core
 ---
 

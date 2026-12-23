@@ -4,7 +4,7 @@ description: "End-to-end blueprint for scaffolding fullstack Laravel 13 features
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: core
 ---
 

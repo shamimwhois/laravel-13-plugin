@@ -4,7 +4,7 @@ description: "Master blueprints, directory tree patterns, and canonical folder h
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: core
 ---
 

@@ -4,7 +4,7 @@ description: "Enterprise guide to Laravel 13 Blade component architecture, slots
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: frontend-ts
 ---
 

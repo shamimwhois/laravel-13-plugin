@@ -4,7 +4,7 @@ description: "Master guide to Laravel 13 routing architecture: single-action inv
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: core
 ---
 

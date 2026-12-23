@@ -4,7 +4,7 @@ description: "Complete catalog of all 30+ Laravel 13 `php artisan make:*` genera
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: core
 ---
 

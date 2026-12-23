@@ -1,6 +1,6 @@
 {
   "name": "laravel-13-plugin",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "repository": "https://github.com/shamimwhois/laravel-13-plugin",
   "npxSkillsCommand": "npx skills add https://github.com/shamimwhois/laravel-13-plugin",
   "bundles": [
@@ -47,6 +47,7 @@
         "laravel-request-and-cache-handling",
         "laravel-security-and-hardening",
         "laravel-security-guard",
+        "laravel-social-otp-magic-auth",
         "pest-testing"
       ]
     },
@@ -462,6 +463,12 @@
       "bundle": "security-testing",
       "path": "skills/laravel-security-guard",
       "description": "Master Laravel & PHP Security Guard orchestrator for auditing, hardening, and testing applications against 19 critical vulnerability classes: SQL Injection, XSS, CSRF, Broken Access Control (IDOR), SSRF, Path Traversal, Command Injection, Mass Assignment, Open Redirect, Leaked Secrets, Known Vulnerable Components (CVEs), Improper Assets Management (Debug Mode On), Broken Authentication, Insecure Deserialization, XXE, SSTI, Clickjacking, CORS Misconfiguration, and HTTP Request Smuggling. Use whenever the user asks to audit, harden, scan, or build a security guard for a Laravel application."
+    },
+    {
+      "slug": "laravel-social-otp-magic-auth",
+      "bundle": "security-testing",
+      "path": "skills/laravel-social-otp-magic-auth",
+      "description": "Zero-trust multi-method authentication blueprint for Laravel 13 (PHP 8.5/8.6 + Socialite) and Official Laravel for Rust (laravel-rust 0.4+): Google OIDC & GitHub OAuth 2.0 with dynamic AES-256-GCM Admin credentials, Pre-Account-Takeover (Pre-ATO) verified-email password rotation, unbiased CSPRNG 6-digit Gmail/Email OTP with constant-time HMAC lockout, scanner-safe two-step Magic Links (GET read-only + POST atomic consumption with Referrer-Policy: no-referrer), and React/Inertia v3 Login + Modal UX."
     },
     {
       "slug": "modern-frontend-and-fullstack-ts",

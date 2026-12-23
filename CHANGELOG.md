@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [5.1.0] - 2026-12-23
+
+### Added
+- **Zero-Trust Multi-Method Authentication Skill, Master Guide & Rule #31 (`laravel-social-otp-magic-auth`)**:
+  - Added Skill #37 (`skills/laravel-social-otp-magic-auth/SKILL.md`), Master Architectural Guide #34 (`docs/architecture/social-oauth-otp-and-magic-link-auth.md`), and Always-On Rule #31 in `rules/AGENTS.md` (**37 Skills · 34+3 Master Guides · 31 Always-On Rules**).
+  - Covers **Google OIDC & GitHub OAuth 2.0** (dynamic AES-256-GCM encrypted Admin credentials + `.env` fallback, PKCE S256, optional Google Workspace `hd` domain restriction, and multi-provider `user_social_accounts` linking/unlinking).
+  - Enforces **Pre-Account-Takeover (Pre-ATO) Defense**: strictly requires provider-verified email before matching local users and automatically rotates any unverified squatted local password to 48-byte CSPRNG entropy before linking.
+  - Covers **Unbiased CSPRNG 6-Digit Gmail/Email OTP** (stored strictly as peppered `HMAC-SHA256`, constant-time verification, per-IP/email rate limits, 5-attempt lockout, and atomic single-use conditional `UPDATE`).
+  - Covers **Scanner-Safe Two-Step Magic Links** (Split 16B Selector + 32B 256-bit Verifier, read-only `GET /auth/magic/verify` with `Referrer-Policy: no-referrer` immune to SafeLinks/Gmail pre-fetchers, and CSRF-protected atomic `POST /auth/magic/consume`).
+  - Covers **Inertia.js v3 + React 19 Auth UX** sharing `auth_methods` globally across standalone `/login`, `/register`, `/auth/magic/verify`, Workspace Settings Connected Accounts, Admin OAuth Console (`/admin?tab=auth`), and inline navbar `AuthModal` dialogs.
+  - Synced all 8 cross-IDE manifests (`plugin.json`, `package.json`, `skills-catalog.json`, `.claude-plugin/*`, `.cursor-plugin/*`, `.codex-plugin/*`, `gemini-extension.json`) and all 37 `skills/*/SKILL.md` frontmatter versions to `5.1.0`.
+
+---
+
 ## [5.0.0] - 2026-12-06
 
 ### Added

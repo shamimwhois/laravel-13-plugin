@@ -760,6 +760,24 @@ Whenever writing or reviewing frontend or full-stack JavaScript/TypeScript code 
 - **Latest Verified Language & Framework Standards**:
   - Target strict TypeScript (`strict: true`, `verbatimModuleSyntax: true`, `noUncheckedIndexedAccess: true`), Node 24, Tailwind CSS v4 (`@theme`), React 19.3 (`<ViewTransition>`, `<Activity />`, `useEffectEvent`, React Compiler 1.0), Next.js 16.4+ (`proxy.ts`, `'use cache'`, Turbopack), Vue 3.5+/3.6 & Nuxt 4 (`app/`), NestJS 12 native ESM + Standard Schema (Zod/Valibot), and T3 Stack (`tRPC v11` + `Drizzle`).
 
+---
+
+## 31. Zero-Trust Multi-Method Authentication: Social OAuth (Google & GitHub), Gmail/Email OTP & Scanner-Safe Magic Links
+
+Whenever implementing or auditing Social Login (Google/GitHub), Email/Gmail OTP, or Passwordless Magic Link authentication in Laravel 13 (PHP) or Official Laravel for Rust (`laravel-rust 0.4+`), strictly enforce:
+
+- **Multi-Provider Linkage & Pre-Account-Takeover (Pre-ATO) Defense**:
+  - Store OAuth identities in a dedicated `user_social_accounts` table with `UNIQUE(provider, provider_user_id)` and `UNIQUE(user_id, provider)` so one user can link BOTH Google and GitHub cleanly.
+  - ALWAYS look up `(provider, provider_user_id)` first. NEVER link an existing local user by email unless the OAuth provider explicitly confirmed `email_verified === true`.
+  - Before linking a verified OAuth or OTP/Magic identity to an existing local account whose `email_verified_at` is `NULL`, immediately rotate `users.password` to a fresh 48-byte CSPRNG hash, clear `remember_token`, and mark `email_verified_at = now()` to neutralize pre-registration account takeover.
+- **Unbiased CSPRNG OTP & Atomic Lockout**:
+  - Generate 6-digit OTPs with unbiased CSPRNG (`random_int(0, 999_999)` / rejection-sampled `getrandom`), store ONLY peppered `HMAC-SHA256` digests (never plaintext), compare with `hash_equals()` / `subtle::ConstantTimeEq`, lock out after `max_attempts` (default `5`), invalidate prior open OTPs on resend, and consume atomically via `UPDATE ... SET consumed_at = ? WHERE id = ? AND consumed_at IS NULL AND expires_at > ?`.
+- **Scanner-Safe Two-Step Magic Links & Referrer Protection**:
+  - Use Split Selector (16B hex) + Verifier (32B base64url, 256-bit) Magic Links storing only `HMAC-SHA256(verifier)`.
+  - Keep `GET /auth/magic/verify` strictly read-only with `Referrer-Policy: no-referrer` and `Cache-Control: private, no-store` (ensuring security middleware never overwrites a stricter handler `Referrer-Policy`!) so email link pre-fetchers cannot burn tokens; consume tokens exclusively via CSRF-protected `POST /auth/magic/consume`.
+- **Encrypted Admin OAuth Vault & Global Inertia Sharing**:
+  - Store Google/GitHub Client Secrets encrypted at rest (AES-256-GCM / Laravel `Crypt`), expose only masked hints in Admin APIs, redact OAuth/OTP secrets from activity logs, and share public `auth_methods` globally in `HandleInertiaRequests` so standalone auth pages and inline `AuthModal` dialogs stay 100% aligned.
+
 
 
 

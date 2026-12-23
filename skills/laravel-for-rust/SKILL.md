@@ -4,7 +4,7 @@ description: "Master guide to Official Laravel for Rust (`laravel-rust` 0.2+, `g
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: polyglot-devops
 ---
 

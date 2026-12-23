@@ -4,7 +4,7 @@ description: "Comprehensive master guide to testing Laravel 13 & PHP 8.5+ / 8.6+
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: security-testing
 ---
 

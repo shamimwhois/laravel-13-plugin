@@ -4,7 +4,7 @@ description: "Configure, run, and resolve PHPStan and Larastan (Level 8 / max) s
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: core
 ---
 

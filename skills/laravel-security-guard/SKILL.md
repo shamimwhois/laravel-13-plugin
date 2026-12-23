@@ -4,7 +4,7 @@ description: "Master Laravel & PHP Security Guard orchestrator for auditing, har
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: security-testing
 ---
 

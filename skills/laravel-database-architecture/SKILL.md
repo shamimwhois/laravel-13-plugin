@@ -4,7 +4,7 @@ description: "Master guide to enterprise database schema design, Mermaid ERD mod
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: database-fintech
 ---
 

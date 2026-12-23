@@ -4,7 +4,7 @@ description: "Master guide and unified multi-driver architecture for integrating
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: database-fintech
 ---
 

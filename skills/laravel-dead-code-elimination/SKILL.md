@@ -4,7 +4,7 @@ description: "Master guide and automated toolkit for dead code elimination, zomb
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: core
 ---
 

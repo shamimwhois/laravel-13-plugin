@@ -4,7 +4,7 @@ description: "Master guide to Model Context Protocol (MCP) in Laravel 13 & PHP 8
 license: MIT
 metadata:
   author: shamimwhois
-  version: "5.0.0"
+  version: "5.1.0"
   category: ai-mcp
 ---
 
